@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- New stock endpoints: `auction_summary` (竞价汇总) for daily auction turnover and advance/decline summaries, and `abnormal_trading_details_full` (龙虎榜个股全量明细) for paginated reason-group records with nested top buyer/seller seats.
 - New sector knowledge endpoints: `sector_knowledge_facts` (板块事实检索) and `sector_knowledge_insights` (板块洞察检索) with keyword/expression, category, date, score and sort filters plus pagination; `sector_knowledge_sectors` (板块描述列表) and `sector_knowledge_search_options` (板块知识检索选项) for name and enum discovery.
 - New `futures_dominant_mapping` (期货主力合约映射) endpoint returning each exchange/variety's dominant contract for a trade date, with the `v1`–`v4` rule selection.
 - New limit-up and sentiment endpoints: `limit_ladder_daily` (连板天梯明细), `limit_ladder_summary` (连板天梯汇总) and `market_sentiment` (市场情绪) for daily limit-up tiers, board distribution, promotion/break rates and previous-day limit-up performance.
@@ -15,10 +16,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New parsed research report endpoints: `parsed_stock_reports` / `parsed_industry_reports` list, `_preview` for content preview and `_download` for ZIP packages with `ETag` conditional download.
 
 ### Changed
+- `limit_ladder_daily`, `limit_ladder_summary`, `market_sentiment`, `hk_market_announcements`, and `hk_periodic_announcements` now use their documented `v1` routes.
+- Renamed request parameters to the current contracts: `futures_code` for `member_build_process`, `member_position_ranking`, `ft_limit`, and `fut_settle`; `stock_code` for the affected stock/AH endpoints; `board_code`/`index_code` for TDX boards; and `stock_name` for TDX constituents. `stk_surv`, `stk_shock`, and `stk_alert_broker` now enforce the documented 1000-row page cap.
+- Removed the unsupported `report_type` list filter from `parsed_stock_reports`; parsed stock/industry report URLs are now documented as relative paths that may be `null` in list rows, and previews include `analyst_names` and `page_count`.
 - `ashare_news_sentiment_factors` now accepts the documented single-day `date` parameter; `start_date`/`end_date` must be passed together and span no more than 31 days, and omitting all dates queries the current prediction day.
 - `ashare_rating_factor_snapshot` is now paginated (`page`/`page_size` with the documented 500-row cap, plus `limit`/`all_pages`/`max_pages`); `trade_code` is optional for full-market queries and `top_k` is capped at 10 by the service.
 
 ### Fixed
+- `report_announcement_summary` now unwraps its single `data` object consistently, including the documented `stock_code` and `stock_name` fields.
+- `stock_factor` response examples and fixtures now use the current `stock_code` security-code field (the request parameter remains `symbol`).
+- Synchronized response/docstring details for auction results, market sentiment dates, member volume rankings, optional SW industry levels, and stock unlock queries.
 - 24 paginated endpoints exposed only `page`/`page_size`; they now also accept `limit`, `all_pages`, and `max_pages`.
 - `bse_mapping` endpoint metadata now records its `page`/`page_size` parameters and documented 500-row page cap.
 - Documented per-endpoint `page_size` caps (up to 4000) are now validated client-side.

@@ -33,7 +33,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '解析后个股研报',
         'doc_file': '解析后个股研报.md',
         'original_api': 'stock_reports_v3',
-        'params': ('stock_code', 'start_date', 'end_date', 'report_type', 'download_url', 'page', 'page_size'),
+        'params': ('stock_code', 'start_date', 'end_date', 'download_url', 'page', 'page_size'),
     },
     'parsed_stock_reports_preview': {
         'path': 'api/v3/market/data/stock-reports/preview',

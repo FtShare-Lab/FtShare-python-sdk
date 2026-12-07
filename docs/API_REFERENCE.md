@@ -6,13 +6,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 266 |
+| SDK 方法总数 | 268 |
 
 ## 专题分布
 
 | ftshare-doc 专题 | SDK 方法数 | API mixin 模块 | Endpoint 模块 |
 |---|---:|---|---|
-| 股票数据 | 138 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
+| 股票数据 | 140 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
 | 港股数据 | 5 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
 | 美股数据 | 2 | `ftshare.apis.us` | `ftshare.endpoints.us` |
 | 指数专题 | 16 | `ftshare.apis.index` | `ftshare.endpoints.index` |
@@ -30,7 +30,7 @@
 ### 股票数据
 
 | [`eastmoney_all_board_daily_kline`](#api-eastmoney-all-board-daily-kline) | 东方财富全板块日线OHLC | `GET` | `api/v1/market/data/eastmoney-all-board-daily-ohlc` | `start_date`, `end_date`, `page`, `page_size` | `东方财富全板块日线OHLC.md` |
-| [`report_announcement_list`](#api-report-announcement-list) | 报告公告列表 | `GET` | `api/v1/market/data/report-announcements/list` | `date`, `sec_code`, `page`, `page_size` | `报告公告列表.md` |
+| [`report_announcement_list`](#api-report-announcement-list) | 报告公告列表 | `GET` | `api/v1/market/data/report-announcements/list` | `date`, `stock_code`, `page`, `page_size` | `报告公告列表.md` |
 | [`report_announcement_summary`](#api-report-announcement-summary) | 报告公告摘要 | `GET` | `api/v2/market/data/report-announcements/summary` | `announcement_id` | `报告公告摘要.md` |
 | [`stock_candlesticks_batch`](#api-stock-candlesticks-batch) | 批量股票K线 | `GET` | `api/v2/market/data/stock-candlesticks/batch` | `symbols`, `interval_unit`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit` | `批量股票K线.md` |
 | [`stock_dividends_effective`](#api-stock-dividends-effective) | 股票有效分红记录 | `GET` | `api/v2/market/data/stock-dividends-effective` | `symbol`, `since_date`, `until_date`, `page`, `page_size` | `股票有效分红记录.md` |
@@ -43,11 +43,13 @@
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
 | [`abnormal_trading_details`](#api-abnormal-trading-details) | 龙虎榜明细 | `GET` | `api/v1/market/data/abnormal-trading-details` | `date`, `page`, `page_size` | `龙虎榜明细.md` |
+| [`abnormal_trading_details_full`](#api-abnormal-trading-details-full) | 龙虎榜个股全量明细 | `GET` | `api/v1/market/data/abnormal-trading-details-full` | `trade_date`, `stock_code`, `page`, `page_size` | `龙虎榜个股全量明细.md` |
 | [`abnormal_trading_overview`](#api-abnormal-trading-overview) | 龙虎榜总览 | `GET` | `api/v1/market/data/abnormal-trading-overview` | `date`, `page`, `page_size` | `龙虎榜总览.md` |
 | [`ashare_interactions`](#api-ashare-interactions) | e互动 | `GET` | `api/v2/market/data/ashare-interactions` | `start_date`, `end_date`, `trade_code`, `company_name`, `industry_code`, `industry_name`, `data_source`, `page`, `page_size` | `e互动.md` |
 | [`ashare_news_sentiment_factors`](#api-ashare-news-sentiment-factors) | A股新闻情绪因子 | `GET` | `api/v3/market/data/ashare-news-sentiment-factors` | `trade_code`, `date`, `start_date`, `end_date`, `page`, `page_size` | `A股新闻情绪因子.md` |
 | [`ashare_rating_factor_snapshot`](#api-ashare-rating-factor-snapshot) | A股相关性 Top-K | `GET` | `api/v3/market/data/ashare-rating-factor-snapshot` | `trade_code`, `date`, `top_k`, `page`, `page_size` | `A股相关性 Top-K.md` |
-| [`auction_results`](#api-auction-results) | 集合竞价结果 | `GET` | `api/v2/market/data/auction-results` | `ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `集合竞价结果.md` |
+| [`auction_results`](#api-auction-results) | 集合竞价结果 | `GET` | `api/v2/market/data/auction-results` | `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `集合竞价结果.md` |
+| [`auction_summary`](#api-auction-summary) | 竞价汇总 | `GET` | `api/v2/market/data/auction-summary` | `trade_date` | `竞价汇总.md` |
 | [`balance`](#api-balance) | A股资产负债表 | `GET` | `api/v1/market/data/finance/balance` | `stock_code`, `year`, `report_type`, `page`, `page_size` | `A股资产负债表.md` |
 | [`block_trades`](#api-block-trades) | 大宗交易 | `GET` | `api/v1/market/data/block-trades` | `date`, `page`, `page_size` | `大宗交易.md` |
 | [`bse_mapping`](#api-bse-mapping) | 北交所映射 | `GET` | `api/v1/market/data/bse-mapping` | `o_code`, `n_code`, `page`, `page_size` | `北交所映射.md` |
@@ -74,13 +76,13 @@
 | [`income`](#api-income) | A股利润表 | `GET` | `api/v1/market/data/finance/income` | `stock_code`, `year`, `report_type`, `page`, `page_size` | `A股利润表.md` |
 | [`kline_pattern_annotations`](#api-kline-pattern-annotations) | K线形态标注 | `GET` | `api/v3/market/data/kline-pattern-annotations` | `date`, `trade_code`, `pattern`, `page`, `page_size` | `K线形态标注.md` |
 | [`limit_event_timeline_3s`](#api-limit-event-timeline-3s) | 涨跌停事件时间线 | `GET` | `api/v2/market/data/limit-event-timeline-3s` | `symbol`, `trade_date`, `page`, `page_size` | `涨跌停事件时间线.md` |
-| [`limit_ladder_daily`](#api-limit-ladder-daily) | 连板天梯明细 | `GET` | `api/v2/market/data/limit-ladder/daily` | `trade_date`, `stock_code`, `status`, `include_st`, `include_new`, `sort`, `page`, `page_size` | `连板天梯明细.md` |
-| [`limit_ladder_summary`](#api-limit-ladder-summary) | 连板天梯汇总 | `GET` | `api/v2/market/data/limit-ladder/summary` | `start_date`, `end_date` | `连板天梯汇总.md` |
+| [`limit_ladder_daily`](#api-limit-ladder-daily) | 连板天梯明细 | `GET` | `api/v1/market/data/limit-ladder/daily` | `trade_date`, `stock_code`, `status`, `include_st`, `include_new`, `sort`, `page`, `page_size` | `连板天梯明细.md` |
+| [`limit_ladder_summary`](#api-limit-ladder-summary) | 连板天梯汇总 | `GET` | `api/v1/market/data/limit-ladder/summary` | `start_date`, `end_date` | `连板天梯汇总.md` |
 | [`limit_list`](#api-limit-list) | 涨跌停池 | `GET` | `api/v1/market/data/limit-list` | `limit_type`, `trade_date` | `涨跌停池.md` |
 | [`limit_up_briefs`](#api-limit-up-briefs) | 涨停简报 | `GET` | `api/v3/market/data/limit-up-reports/briefs` | `date` | `涨停简报.md` |
 | [`limit_up_public_report`](#api-limit-up-public-report) | 涨停对外归因报告 | `GET` | `api/v3/market/data/limit-up-reports/public-report` | `date`, `security_code` | `涨停对外归因报告.md` |
 | [`margin_trading_details`](#api-margin-trading-details) | 融资融券明细 | `GET` | `api/v1/market/data/margin-trading-details` | `date`, `start_date`, `end_date`, `stock`, `page`, `page_size` | `融资融券明细.md` |
-| [`market_sentiment`](#api-market-sentiment) | 市场情绪 | `GET` | `api/v2/market/data/market-sentiment` | `trade_date` | `市场情绪.md` |
+| [`market_sentiment`](#api-market-sentiment) | 市场情绪 | `GET` | `api/v1/market/data/market-sentiment` | `trade_date` | `市场情绪.md` |
 | [`namechange`](#api-namechange) | 股票曾用名 | `GET` | `api/v1/market/data/namechange` | `trade_code`, `start_date`, `end_date` | `股票曾用名.md` |
 | [`news_reaction_snapshot`](#api-news-reaction-snapshot) | 消息量价共振 | `GET` | `api/v3/market/data/news-reaction-snapshot` | `symbol`, `start_date`, `end_date`, `lookback_hours`, `page`, `page_size` | `消息量价共振.md` |
 | [`nth_trade_date`](#api-nth-trade-date) | 第N个交易日 | `GET` | `api/v1/market/data/time/get-nth-trade-date` | `n` | `第N个交易日.md` |
@@ -91,7 +93,7 @@
 | [`risk_warning_stocks`](#api-risk-warning-stocks) | 风险警示股 | `GET` | `api/v1/market/data/risk-warning-stocks` | `date`, `page`, `page_size` | `风险警示股.md` |
 | [`search`](#api-search) | 标的搜索 | `GET` | `api/v1/market/security/search/` | `query`, `limit` | `标的搜索.md` |
 | [`southbound`](#api-southbound) | 南向资金交易 | `GET` | `api/v1/market/data/southbound` | `date` | `南向资金交易.md` |
-| [`stk_alert_broker`](#api-stk-alert-broker) | 交易所重点提示证券 | `GET` | `api/v2/market/data/stk-alert-broker` | `ts_code`, `start_date`, `end_date`, `page`, `page_size` | `交易所重点提示证券.md` |
+| [`stk_alert_broker`](#api-stk-alert-broker) | 交易所重点提示证券 | `GET` | `api/v2/market/data/stk-alert-broker` | `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `交易所重点提示证券.md` |
 | [`stk_code_change`](#api-stk-code-change) | A股代码变更 | `GET` | `api/v1/market/data/stk-code-change` | `trade_code`, `start_date`, `end_date` | `A股代码变更.md` |
 | [`stk_code_change_timeline`](#api-stk-code-change-timeline) | A股代码变更时间线 | `GET` | `api/v1/market/data/stk_code_change_timeline` | - | `A股代码变更时间线.md` |
 | [`stk_status_change`](#api-stk-status-change) | A股状态变更 | `GET` | `api/v1/market/data/stk-status-change` | `trade_code`, `change_date`, `change_type` | `A股状态变更.md` |
@@ -99,9 +101,9 @@
 | [`stk_manager_hold`](#api-stk-manager-hold) | 上市公司管理层持股 | `GET` | `api/v1/market/data/stk-manager-hold` | `trade_code`, `end_date` | `上市公司管理层持股.md` |
 | [`stk_manager_pay`](#api-stk-manager-pay) | 上市公司管理层薪酬 | `GET` | `api/v1/market/data/stk-manager-pay` | `trade_code`, `end_date` | `上市公司管理层薪酬.md` |
 | [`stk_managers`](#api-stk-managers) | 上市公司管理层 | `GET` | `api/v1/market/data/stk-managers` | `trade_code`, `candi_date`, `begin_date`, `end_date` | `上市公司管理层.md` |
-| [`stk_premarket`](#api-stk-premarket) | 盘前数据 | `GET` | `api/v2/market/data/stk-premarket` | `ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `盘前数据.md` |
-| [`stk_shock`](#api-stk-shock) | 个股异常波动 | `GET` | `api/v2/market/data/stk-shock` | `ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `个股异常波动.md` |
-| [`stk_surv`](#api-stk-surv) | 个股严重异常波动 | `GET` | `api/v2/market/data/stk-surv` | `ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `个股严重异常波动.md` |
+| [`stk_premarket`](#api-stk-premarket) | 盘前数据 | `GET` | `api/v2/market/data/stk-premarket` | `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `盘前数据.md` |
+| [`stk_shock`](#api-stk-shock) | 个股异常波动 | `GET` | `api/v2/market/data/stk-shock` | `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `个股异常波动.md` |
+| [`stk_surv`](#api-stk-surv) | 个股严重异常波动 | `GET` | `api/v2/market/data/stk-surv` | `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `个股严重异常波动.md` |
 | [`stock_adjust_factor`](#api-stock-adjust-factor) | 股票复权因子 | `GET` | `api/v1/market/data/stock-adjust-factor` | `symbol`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `股票复权因子.md` |
 | [`stock_candlesticks`](#api-stock-candlesticks) | 股票K线 | `GET` | `api/v1/market/data/stock-candlesticks` | `symbol`, `interval_unit`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit` | `股票K线.md` |
 | [`stock_candlesticks_daily`](#api-stock-candlesticks-daily) | 股票日K快照 | `GET` | `api/v1/market/data/stock-candlesticks-daily` | `trade_date`, `page`, `page_size` | `股票日K快照.md` |
@@ -152,9 +154,9 @@
 | [`supply_chain_subsubindustry_companies`](#api-supply-chain-subsubindustry-companies) | 供应链子子行业公司映射 | `GET` | `api/v3/market/data/supply-chain/subsubindustry-companies` | `subindustry_name` | `供应链子子行业公司映射.md` |
 | [`supply_chain_subsubindustry_parent_subindustries`](#api-supply-chain-subsubindustry-parent-subindustries) | 供应链子子行业父行业反查 | `GET` | `api/v3/market/data/supply-chain/subsubindustry-parent-subindustries` | `subindustry_name` | `供应链子子行业父行业反查.md` |
 | [`suspension_list`](#api-suspension-list) | 停牌列表 | `GET` | `api/v1/market/data/suspension-list` | `trade_date`, `page`, `page_size` | `停牌列表.md` |
-| [`tdx_board_daily`](#api-tdx-board-daily) | 通达信板块日线 | `GET` | `api/v1/market/data/tdx-board-daily` | `start_date`, `end_date`, `ts_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size` | `通达信板块日线.md` |
-| [`tdx_board_index`](#api-tdx-board-index) | 通达信板块指数最新快照 | `GET` | `api/v1/market/data/tdx-board-index` | `ts_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size` | `通达信板块指数最新快照.md` |
-| [`tdx_board_members`](#api-tdx-board-members) | 通达信板块成分股最新快照 | `GET` | `api/v1/market/data/tdx-board-members` | `ts_code`, `board_name`, `board_type`, `board_type_code`, `con_code`, `con_name`, `market`, `page`, `page_size` | `通达信板块成分股最新快照.md` |
+| [`tdx_board_daily`](#api-tdx-board-daily) | 通达信板块日线 | `GET` | `api/v1/market/data/tdx-board-daily` | `start_date`, `end_date`, `board_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size` | `通达信板块日线.md` |
+| [`tdx_board_index`](#api-tdx-board-index) | 通达信板块指数最新快照 | `GET` | `api/v1/market/data/tdx-board-index` | `index_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size` | `通达信板块指数最新快照.md` |
+| [`tdx_board_members`](#api-tdx-board-members) | 通达信板块成分股最新快照 | `GET` | `api/v1/market/data/tdx-board-members` | `board_code`, `board_name`, `board_type`, `board_type_code`, `stock_code`, `stock_name`, `market`, `page`, `page_size` | `通达信板块成分股最新快照.md` |
 | [`ths_board_kline`](#api-ths-board-kline) | 同花顺板块K线 | `GET` | `api/v1/market/data/ths-board-kline` | `board_code`, `page`, `page_size` | `同花顺板块K线.md` |
 | [`ths_board_constituents`](#api-ths-board-constituents) | 同花顺板块成分股 | `GET` | `api/v1/market/data/ths-board-constituents` | `board_code`, `board_name`, `board_type`, `date`, `page`, `page_size` | `同花顺板块成分股.md` |
 | [`stock_signal_latest_snapshot`](#api-stock-signal-latest-snapshot) | 信号最新快照 | `GET` | `api/v3/market/data/stock-signal-latest-snapshot` | `signal_type`, `page`, `page_size` | `信号最新快照.md` |
@@ -174,13 +176,13 @@
 ### 港股数据
 
 | [`hsi_daily_weight`](#api-hsi-daily-weight) | 恒生指数每日权重 | `GET` | `api/v1/market/data/hk/hsi-daily-weight` | `trade_date`, `start_date`, `end_date`, `index_slug`, `stock_code`, `page`, `page_size` | `恒生指数每日权重.md` |
-| [`stk_ah_comparison`](#api-stk-ah-comparison) | AH股对比 | `GET` | `api/v1/market/data/hk/stk-ah-comparison` | `hk_code`, `ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `AH股对比.md` |
+| [`stk_ah_comparison`](#api-stk-ah-comparison) | AH股对比 | `GET` | `api/v1/market/data/hk/stk-ah-comparison` | `hk_code`, `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `AH股对比.md` |
 
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
 | [`hk_candlesticks`](#api-hk-candlesticks) | 港股K线 | `GET` | `api/v2/market/data/hk/hk-candlesticks` | `trade_code`, `interval_unit`, `until_date`, `since_date`, `interval_value`, `limit`, `adjust_kind` | `港股K线.md` |
-| [`hk_market_announcements`](#api-hk-market-announcements) | 港股公告列表 | `GET` | `api/v2/market/data/announcements/hk-market-announcements` | `keyword`, `category`, `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `港股公告列表.md` |
-| [`hk_periodic_announcements`](#api-hk-periodic-announcements) | 港股定期公告列表 | `GET` | `api/v2/market/data/announcements/hk-periodic-announcements` | `keyword`, `report_type`, `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `港股定期公告列表.md` |
+| [`hk_market_announcements`](#api-hk-market-announcements) | 港股公告列表 | `GET` | `api/v1/market/data/announcements/hk-market-announcements` | `keyword`, `category`, `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `港股公告列表.md` |
+| [`hk_periodic_announcements`](#api-hk-periodic-announcements) | 港股定期公告列表 | `GET` | `api/v1/market/data/announcements/hk-periodic-announcements` | `keyword`, `report_type`, `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `港股定期公告列表.md` |
 
 ### 美股数据
 
@@ -261,16 +263,16 @@
 ### 期货数据
 
 | [`eastmoney_futures_strange`](#api-eastmoney-futures-strange) | 东方财富期货龙虎榜 | `GET` | `api/v1/market/data/eastmoney-futures-strange` | `exchange`, `variety`, `contract`, `trade_date` | `东方财富期货龙虎榜.md` |
-| [`member_build_process`](#api-member-build-process) | 会员建仓过程 | `GET` | `api/v2/market/data/member-build-process` | `exchange`, `member_name`, `instrument_id`, `start_date`, `end_date`, `contract_multiplier`, `page`, `page_size` | `会员建仓过程.md` |
-| [`member_position_ranking`](#api-member-position-ranking) | 会员持仓排名 | `GET` | `api/v2/market/data/member-position-ranking` | `exchange`, `instrument_id`, `trade_date`, `direction`, `page`, `page_size` | `会员持仓排名.md` |
+| [`member_build_process`](#api-member-build-process) | 会员建仓过程 | `GET` | `api/v2/market/data/member-build-process` | `exchange`, `member_name`, `futures_code`, `start_date`, `end_date`, `contract_multiplier`, `page`, `page_size` | `会员建仓过程.md` |
+| [`member_position_ranking`](#api-member-position-ranking) | 会员持仓排名 | `GET` | `api/v2/market/data/member-position-ranking` | `exchange`, `futures_code`, `trade_date`, `direction`, `page`, `page_size` | `会员持仓排名.md` |
 
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
 | [`china_futures_base_data`](#api-china-futures-base-data) | 中国期货基础数据 | `GET` | `api/v1/market/data/futures/futures-base-data` | `trade_date`, `symbol` | `中国期货基础数据.md` |
 | [`china_futures_lists`](#api-china-futures-lists) | 中国期货列表 | `GET` | `api/v1/market/data/futures/futures-lists` | `trade_date` | `中国期货列表.md` |
 | [`eastmoney_futures_position`](#api-eastmoney-futures-position) | 东方财富期货持仓 | `GET` | `api/v1/market/data/eastmoney-futures-position` | `exchange`, `variety_code`, `contract_code`, `trade_date`, `start_date`, `end_date`, `member_name_abbr`, `page`, `page_size` | `东方财富期货持仓.md` |
-| [`ft_limit`](#api-ft-limit) | 期货合约涨跌停价 | `GET` | `api/v1/market/data/futures/ft-limit` | `ts_code`, `trade_date`, `start_date`, `end_date`, `cont`, `exchange`, `page`, `page_size` | `期货合约涨跌停价.md` |
-| [`fut_settle`](#api-fut-settle) | 期货每日结算参数 | `GET` | `api/v1/market/data/futures/fut-settle` | `ts_code`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size` | `期货每日结算参数.md` |
+| [`ft_limit`](#api-ft-limit) | 期货合约涨跌停价 | `GET` | `api/v1/market/data/futures/ft-limit` | `futures_code`, `trade_date`, `start_date`, `end_date`, `cont`, `exchange`, `page`, `page_size` | `期货合约涨跌停价.md` |
+| [`fut_settle`](#api-fut-settle) | 期货每日结算参数 | `GET` | `api/v1/market/data/futures/fut-settle` | `futures_code`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size` | `期货每日结算参数.md` |
 | [`fut_weekly_detail`](#api-fut-weekly-detail) | 期货主要品种交易周报 | `GET` | `api/v1/market/data/futures/fut-weekly-detail` | `week`, `prd`, `start_week`, `end_week`, `exchange`, `page`, `page_size` | `期货主要品种交易周报.md` |
 | [`fut_wsr`](#api-fut-wsr) | 期货仓单日报 | `GET` | `api/v1/market/data/futures/fut-wsr` | `trade_date`, `start_date`, `end_date`, `symbol`, `exchange`, `page`, `page_size` | `期货仓单日报.md` |
 | [`futures_daily_kline`](#api-futures-daily-kline) | 期货官方日K与9999主连 | `GET` | `api/v1/market/data/futures/daily-kline` | `symbol`, `trade_date`, `start_date`, `end_date`, `rule_version`, `page`, `page_size` | `期货官方日K与9999主连.md` |
@@ -337,7 +339,7 @@
 | [`parsed_industry_reports`](#api-parsed-industry-reports) | 解析后行业研报 | `GET` | `api/v3/market/data/industry-reports` | `start_date`, `end_date`, `sw_l1_code`, `sw_l2_code`, `page`, `page_size` | `解析后行业研报.md` |
 | [`parsed_industry_reports_download`](#api-parsed-industry-reports-download) | 解析后行业研报下载 | `GET` | `api/v3/market/data/industry-reports/download` | `download_url`, `save_dir` | `解析后行业研报.md` |
 | [`parsed_industry_reports_preview`](#api-parsed-industry-reports-preview) | 解析后行业研报预览 | `GET` | `api/v3/market/data/industry-reports/preview` | `download_url` | `解析后行业研报.md` |
-| [`parsed_stock_reports`](#api-parsed-stock-reports) | 解析后个股研报 | `GET` | `api/v3/market/data/stock-reports` | `stock_code`, `start_date`, `end_date`, `report_type`, `download_url`, `page`, `page_size` | `解析后个股研报.md` |
+| [`parsed_stock_reports`](#api-parsed-stock-reports) | 解析后个股研报 | `GET` | `api/v3/market/data/stock-reports` | `stock_code`, `start_date`, `end_date`, `download_url`, `page`, `page_size` | `解析后个股研报.md` |
 | [`parsed_stock_reports_download`](#api-parsed-stock-reports-download) | 解析后个股研报下载 | `GET` | `api/v3/market/data/stock-reports/download` | `download_url`, `save_dir` | `解析后个股研报.md` |
 | [`parsed_stock_reports_preview`](#api-parsed-stock-reports-preview) | 解析后个股研报预览 | `GET` | `api/v3/market/data/stock-reports/preview` | `download_url` | `解析后个股研报.md` |
 | [`periodic_reports`](#api-periodic-reports) | 定期报告列表 | `GET` | `api/v2/market/data/announcements/periodic-reports` | `stock_code`, `report_type`, `report_year`, `document_variant`, `page`, `page_size` | `定期报告列表.md` |
@@ -386,6 +388,44 @@ Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``.
+```
+
+<h4 id="api-abnormal-trading-details-full"><code>abnormal_trading_details_full</code></h4>
+
+- 接口名称：龙虎榜个股全量明细
+- HTTP：`GET`
+- Path：`api/v1/market/data/abnormal-trading-details-full`
+- 参数：`trade_date`, `stock_code`, `page`, `page_size`
+- 来源文档：`龙虎榜个股全量明细.md`
+- 原始接口：`abnormal_trading_details_full`
+
+```text
+龙虎榜个股全量明细.
+
+Endpoint: ``api/v1/market/data/abnormal-trading-details-full``.
+Method: ``GET``.
+Documented endpoint: ``abnormal_trading_details_full``.
+
+Args:
+    trade_date: 交易日期，格式 ``YYYYMMDD``，兼容 ``YYYY-MM-DD`` (type: string; required: Y).
+    stock_code: 六位股票代码，可带 ``.SH`` / ``.SZ`` / ``.BJ`` 后缀，也可传裸码 (type: string; required: N).
+    page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+    page_size: 每页条数，默认 50，最大 200；超过 200 时服务端按 200 处理.
+    limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+    all_pages: Fetch and combine pages until the server reports the last page.
+    max_pages: Optional safety cap for ``all_pages``.
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when ``as_dataframe=False``,
+    raw JSON when ``raw=True``。每行对应一个“股票 × 原因组”，包含
+    ``group_type``、``reasons``、行情与组级榜金额，以及嵌套的
+    ``top_buyers`` / ``top_sellers`` 前五席位数组；席位包含 ``seat_name``、
+    ``seat_type``、``buy``、``sell`` 和 ``net``。响应 ``trade_date`` 格式为
+    ``YYYYMMDD``，金额字段为字符串，单位元。
 ```
 
 <h4 id="api-abnormal-trading-overview"><code>abnormal_trading_overview</code></h4>
@@ -461,19 +501,19 @@ A股相关性 Top-K.
 - 接口名称：集合竞价结果
 - HTTP：`GET`
 - Path：`api/v2/market/data/auction-results`
-- 参数：`ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 参数：`stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`集合竞价结果.md`
 - 原始接口：`auction_results`
 
 ```text
 集合竞价结果.
 
-Endpoint: ``api/v1/market/data/auction-results``.
+Endpoint: ``api/v2/market/data/auction-results``.
 Method: ``GET``.
 Documented endpoint: ``auction_results``.
 
 Args:
-    ts_code: 股票代码，如 000001.XSHE (type: string; required: N).
+    stock_code: 股票代码，如 000001.XSHE (type: string; required: N).
     trade_date: 交易日，格式 YYYYMMDD (type: string; required: N).
     start_date: 起始日期，格式 YYYYMMDD (type: string; required: N).
     end_date: 结束日期，格式 YYYYMMDD (type: string; required: N).
@@ -490,7 +530,40 @@ Args:
 Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
-    payloads when multi-page fetching is used with ``raw=True``.
+    payloads when multi-page fetching is used with ``raw=True``。响应中的
+    标的代码字段仍为 ``symbol``。
+```
+
+<h4 id="api-auction-summary"><code>auction_summary</code></h4>
+
+- 接口名称：竞价汇总
+- HTTP：`GET`
+- Path：`api/v2/market/data/auction-summary`
+- 参数：`trade_date`
+- 来源文档：`竞价汇总.md`
+- 原始接口：`auction_summary`
+
+```text
+竞价汇总.
+
+Endpoint: ``api/v2/market/data/auction-summary``.
+Method: ``GET``.
+Documented endpoint: ``auction_summary``.
+
+Args:
+    trade_date: 交易日期，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD``，最早 ``20200102`` (type: string; required: Y).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged.
+
+Returns:
+    默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
+    对象，包含 ``trade_date``（``YYYYMMDD``）、当日及前一交易日集合竞价
+    成交额、当日及前一交易日涨跌家数和前一交易日沪深 A 股成交额；金额
+    字段单位为千元。非交易日、未来日期、早于数据范围或数据尚未生成时，
+    服务端返回 ``200`` 且 ``data`` 为 ``None``，此时保留完整 JSON 信封。
+    ``raw=True`` 时始终返回完整 JSON 信封。
 ```
 
 <h4 id="api-balance"><code>balance</code></h4>
@@ -1327,7 +1400,7 @@ Returns:
 
 - 接口名称：连板天梯明细
 - HTTP：`GET`
-- Path：`api/v2/market/data/limit-ladder/daily`
+- Path：`api/v1/market/data/limit-ladder/daily`
 - 参数：`trade_date`, `stock_code`, `status`, `include_st`, `include_new`, `sort`, `page`, `page_size`
 - 来源文档：`连板天梯明细.md`
 - 原始接口：`limit_ladder_daily`
@@ -1335,7 +1408,7 @@ Returns:
 ```text
 连板天梯明细.
 
-Endpoint: ``api/v2/market/data/limit-ladder/daily``.
+Endpoint: ``api/v1/market/data/limit-ladder/daily``.
 Method: ``GET``.
 Documented endpoint: ``limit_ladder_daily``.
 
@@ -1367,7 +1440,7 @@ Returns:
 
 - 接口名称：连板天梯汇总
 - HTTP：`GET`
-- Path：`api/v2/market/data/limit-ladder/summary`
+- Path：`api/v1/market/data/limit-ladder/summary`
 - 参数：`start_date`, `end_date`
 - 来源文档：`连板天梯汇总.md`
 - 原始接口：`limit_ladder_summary`
@@ -1375,7 +1448,7 @@ Returns:
 ```text
 连板天梯汇总.
 
-Endpoint: ``api/v2/market/data/limit-ladder/summary``.
+Endpoint: ``api/v1/market/data/limit-ladder/summary``.
 Method: ``GET``.
 Documented endpoint: ``limit_ladder_summary``.
 
@@ -1473,7 +1546,7 @@ Returns:
 
 - 接口名称：市场情绪
 - HTTP：`GET`
-- Path：`api/v2/market/data/market-sentiment`
+- Path：`api/v1/market/data/market-sentiment`
 - 参数：`trade_date`
 - 来源文档：`市场情绪.md`
 - 原始接口：`market_sentiment`
@@ -1481,7 +1554,7 @@ Returns:
 ```text
 市场情绪.
 
-Endpoint: ``api/v2/market/data/market-sentiment``.
+Endpoint: ``api/v1/market/data/market-sentiment``.
 Method: ``GET``.
 Documented endpoint: ``market_sentiment``.
 
@@ -1498,7 +1571,8 @@ Returns:
     20240102 或当日数据尚未生成时，服务端返回 ``200`` 且 ``data`` 为
     ``None``；此时 SDK 不做解包，``as_dataframe=False`` 返回完整信封
     （``code`` / ``message`` / ``data``），默认 ``DataFrame`` 含
-    ``code`` / ``message`` / ``data`` 三列。
+    ``code`` / ``message`` / ``data`` 三列。成功响应中的 ``trade_date``
+    格式为 ``YYYYMMDD``。
 ```
 
 <h4 id="api-namechange"><code>namechange</code></h4>
@@ -1755,12 +1829,18 @@ Returns:
 - 接口名称：交易所重点提示证券
 - HTTP：`GET`
 - Path：`api/v2/market/data/stk-alert-broker`
-- 参数：`ts_code`, `start_date`, `end_date`, `page`, `page_size`
+- 参数：`stock_code`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`交易所重点提示证券.md`
 - 原始接口：`stk_alert_broker`
 
 ```text
 交易所重点提示证券.
+
+Args:
+    stock_code: 证券代码，精确匹配，例如 ``513310.SH`` (type: string; required: N).
+    start_date: 查询区间起始日期，格式 ``YYYYMMDD``，需与 ``end_date`` 一起传入 (type: string; required: N).
+    end_date: 查询区间结束日期，格式 ``YYYYMMDD``，需与 ``start_date`` 一起传入 (type: string; required: N).
+    page_size: 每页数量，默认 100，最大 1000.
 ```
 
 <h4 id="api-stk-limit"><code>stk_limit</code></h4>
@@ -1900,7 +1980,7 @@ Returns:
 - 接口名称：盘前数据
 - HTTP：`GET`
 - Path：`api/v2/market/data/stk-premarket`
-- 参数：`ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 参数：`stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`盘前数据.md`
 - 原始接口：`stk_premarket`
 
@@ -1912,9 +1992,9 @@ Method: ``GET``.
 Documented endpoint: ``stk_premarket``.
 
 Args:
-    ts_code: 股票代码，如 000001.SZ / 600519.SH (type: string; required: N).
+    stock_code: 股票代码，如 000001.SZ / 600519.SH (type: string; required: N).
     trade_date: 交易日 YYYYMMDD，查单日全市场时使用 (type: int32; required: N).
-    start_date: 单票历史区间起始日 YYYYMMDD（需配 ts_code） (type: int32; required: N).
+    start_date: 单票历史区间起始日 YYYYMMDD（需配 stock_code） (type: int32; required: N).
     end_date: 单票历史区间结束日 YYYYMMDD (type: int32; required: N).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
     page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
@@ -1937,12 +2017,19 @@ Returns:
 - 接口名称：个股异常波动
 - HTTP：`GET`
 - Path：`api/v2/market/data/stk-shock`
-- 参数：`ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 参数：`stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`个股异常波动.md`
 - 原始接口：`stk_shock`
 
 ```text
 个股异常波动.
+
+Args:
+    stock_code: 股票代码，精确匹配，例如 ``000779.SZ`` (type: string; required: N).
+    trade_date: 单个交易日，格式 ``YYYYMMDD``；与日期区间互斥 (type: string; required: N).
+    start_date: 区间起始日期，格式 ``YYYYMMDD``，需与 ``end_date`` 一起传入 (type: string; required: N).
+    end_date: 区间结束日期，格式 ``YYYYMMDD``，需与 ``start_date`` 一起传入 (type: string; required: N).
+    page_size: 每页数量，默认 100，最大 1000.
 ```
 
 <h4 id="api-stk-surv"><code>stk_surv</code></h4>
@@ -1950,12 +2037,19 @@ Returns:
 - 接口名称：个股严重异常波动
 - HTTP：`GET`
 - Path：`api/v2/market/data/stk-surv`
-- 参数：`ts_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 参数：`stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`个股严重异常波动.md`
 - 原始接口：`stk_surv`
 
 ```text
 个股严重异常波动.
+
+Args:
+    stock_code: 股票代码，精确匹配，例如 ``001896.SZ`` (type: string; required: N).
+    trade_date: 单个交易日，格式 ``YYYYMMDD``；与日期区间互斥 (type: string; required: N).
+    start_date: 区间起始日期，格式 ``YYYYMMDD``，需与 ``end_date`` 一起传入 (type: string; required: N).
+    end_date: 区间结束日期，格式 ``YYYYMMDD``，需与 ``start_date`` 一起传入 (type: string; required: N).
+    page_size: 每页数量，默认 100，最大 1000.
 ```
 
 <h4 id="api-stock-adjust-factor"><code>stock_adjust_factor</code></h4>
@@ -3208,12 +3302,12 @@ Args:
 ```text
 限售解禁.
 
-Endpoint: ``api/v1/market/data/unlock/stock-unlock``.
+Endpoint: ``api/v1/market/data/unlock/stock_unlock``.
 Method: ``GET``.
 Documented endpoint: ``stock_unlock_handler``.
 
 Args:
-    stock_code: 证券代码 (type: string; required: Y).
+    stock_code: 证券代码；与日期范围互斥 (type: string; required: N).
     start_date: 解禁日期起始值 (type: string; required: N).
     end_date: 解禁日期结束值 (type: string; required: N).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
@@ -3349,7 +3443,7 @@ Returns:
 - 接口名称：通达信板块日线
 - HTTP：`GET`
 - Path：`api/v1/market/data/tdx-board-daily`
-- 参数：`start_date`, `end_date`, `ts_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size`
+- 参数：`start_date`, `end_date`, `board_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size`
 - 来源文档：`通达信板块日线.md`
 - 原始接口：`tdx_board_daily`
 
@@ -3363,7 +3457,7 @@ Documented endpoint: ``tdx_board_daily``.
 Args:
     start_date: 开始日期，格式 YYYYMMDD (type: string; required: Y).
     end_date: 结束日期，格式 YYYYMMDD，不能早于 start_date (type: string; required: Y).
-    ts_code: TDX 板块代码，精确匹配 (type: string; required: N).
+    board_code: TDX 板块代码，精确匹配 (type: string; required: N).
     board_name: 板块名称，精确匹配 (type: string; required: N).
     board_type: 板块类型，精确匹配，常见值：`HY`、`HY2`、`GN`、`FG`、`DQ` (type: string; required: N).
     board_type_code: 板块类型枚举原始值，精确匹配，范围 0–255 (type: integer; required: N).
@@ -3389,7 +3483,7 @@ Returns:
 - 接口名称：通达信板块指数最新快照
 - HTTP：`GET`
 - Path：`api/v1/market/data/tdx-board-index`
-- 参数：`ts_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size`
+- 参数：`index_code`, `board_name`, `board_type`, `board_type_code`, `market`, `page`, `page_size`
 - 来源文档：`通达信板块指数最新快照.md`
 - 原始接口：`tdx_board_index`
 
@@ -3401,7 +3495,7 @@ Method: ``GET``.
 Documented endpoint: ``tdx_board_index``.
 
 Args:
-    ts_code: TDX 板块代码，精确匹配 (type: string; required: N).
+    index_code: TDX 板块代码，精确匹配 (type: string; required: N).
     board_name: 板块名称，精确匹配 (type: string; required: N).
     board_type: 板块类型，精确匹配，常见值：`HY`、`HY2`、`GN`、`FG`、`DQ` (type: string; required: N).
     board_type_code: 板块类型枚举原始值，精确匹配，范围 0–255 (type: integer; required: N).
@@ -3454,7 +3548,7 @@ Returns:
 - 接口名称：通达信板块成分股最新快照
 - HTTP：`GET`
 - Path：`api/v1/market/data/tdx-board-members`
-- 参数：`ts_code`, `board_name`, `board_type`, `board_type_code`, `con_code`, `con_name`, `market`, `page`, `page_size`
+- 参数：`board_code`, `board_name`, `board_type`, `board_type_code`, `stock_code`, `stock_name`, `market`, `page`, `page_size`
 - 来源文档：`通达信板块成分股最新快照.md`
 - 原始接口：`tdx_board_members`
 
@@ -3466,12 +3560,12 @@ Method: ``GET``.
 Documented endpoint: ``tdx_board_members``.
 
 Args:
-    ts_code: TDX 板块代码，精确匹配 (type: string; required: N).
+    board_code: TDX 板块代码，精确匹配 (type: string; required: N).
     board_name: 板块名称，精确匹配 (type: string; required: N).
     board_type: 板块类型，精确匹配，常见值：`HY`、`HY2`、`GN`、`FG`、`DQ` (type: string; required: N).
     board_type_code: 板块类型枚举原始值，精确匹配，范围 0–255 (type: integer; required: N).
-    con_code: 成分证券代码，精确匹配 (type: string; required: N).
-    con_name: 成分证券名称，精确匹配 (type: string; required: N).
+    stock_code: 成分证券代码，精确匹配 (type: string; required: N).
+    stock_name: 成分证券名称，精确匹配 (type: string; required: N).
     market: 成分证券市场，精确匹配：0=深交所、1=上交所、2=北交所 (type: integer; required: N).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
     page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
@@ -3889,7 +3983,7 @@ Returns:
 
 - 接口名称：港股公告列表
 - HTTP：`GET`
-- Path：`api/v2/market/data/announcements/hk-market-announcements`
+- Path：`api/v1/market/data/announcements/hk-market-announcements`
 - 参数：`keyword`, `category`, `stock_code`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`港股公告列表.md`
 - 原始接口：`hk_market_announcements`
@@ -3897,7 +3991,7 @@ Returns:
 ```text
 港股公告列表.
 
-Endpoint: ``api/v2/market/data/announcements/hk-market-announcements``.
+Endpoint: ``api/v1/market/data/announcements/hk-market-announcements``.
 Method: ``GET``.
 Documented endpoint: ``hk_market_announcements``.
 
@@ -3929,7 +4023,7 @@ Returns:
 
 - 接口名称：港股定期公告列表
 - HTTP：`GET`
-- Path：`api/v2/market/data/announcements/hk-periodic-announcements`
+- Path：`api/v1/market/data/announcements/hk-periodic-announcements`
 - 参数：`keyword`, `report_type`, `stock_code`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`港股定期公告列表.md`
 - 原始接口：`hk_periodic_announcements`
@@ -3937,7 +4031,7 @@ Returns:
 ```text
 港股定期公告列表.
 
-Endpoint: ``api/v2/market/data/announcements/hk-periodic-announcements``.
+Endpoint: ``api/v1/market/data/announcements/hk-periodic-announcements``.
 Method: ``GET``.
 Documented endpoint: ``hk_periodic_announcements``.
 
@@ -4325,7 +4419,7 @@ Method: ``GET``.
 Documented endpoint: ``sw_industry_daily_metrics``.
 
 Args:
-    level: 行业层级：1/2/3 (type: int; required: Y).
+    level: 行业层级：1/2/3；不传时由服务端根据 ``industry_code`` 自动匹配层级 (type: int; required: N).
     start_date: 起始日期，YYYYMMDD (type: string; required: Y).
     end_date: 截止日期，YYYYMMDD (type: string; required: Y).
     industry_code: 行业代码，带 .SI 后缀，如 801010.SI (type: string; required: Y).
@@ -5364,7 +5458,7 @@ Returns:
 - 接口名称：期货合约涨跌停价
 - HTTP：`GET`
 - Path：`api/v1/market/data/futures/ft-limit`
-- 参数：`ts_code`, `trade_date`, `start_date`, `end_date`, `cont`, `exchange`, `page`, `page_size`
+- 参数：`futures_code`, `trade_date`, `start_date`, `end_date`, `cont`, `exchange`, `page`, `page_size`
 - 来源文档：`期货合约涨跌停价.md`
 - 原始接口：`ft_limit`
 
@@ -5376,12 +5470,12 @@ Method: ``GET``.
 Documented endpoint: ``ft_limit``.
 
 Args:
-    ts_code: 不带交易所后缀的合约代码，如 ``A2609``、``CU2608``；请求不区分大小写并兼容 Tushare 短后缀，响应统一返回完整交易所后缀 (type: string; required: N).
+    futures_code: 不带交易所后缀的合约代码，如 ``A2609``、``CU2608``；请求不区分大小写，CZCE 真实合约必须使用四位年份代码（如 ``AP2612``）；传入时可省略 ``exchange`` (type: string; required: N).
     trade_date: 单个交易日，格式 `YYYYMMDD`；不能与日期区间同时使用。`trade_date` 与 `start_date`+`end_date` 至少提供一组。 (type: integer; required: N).
     start_date: 开始交易日，格式 `YYYYMMDD`；须与 `end_date` 同时提供。 (type: integer; required: N).
     end_date: 结束交易日，格式 `YYYYMMDD`；须与 `start_date` 同时提供。 (type: integer; required: N).
     cont: 品种代码，例如 `CU`、`A`。 (type: string; required: N).
-    exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`。 (type: string; required: Y).
+    exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`；不传 ``futures_code`` 时必填，传入时用于范围限制和一致性校验 (type: string; required: N).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
     page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
     limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -5403,7 +5497,7 @@ Returns:
 - 接口名称：期货每日结算参数
 - HTTP：`GET`
 - Path：`api/v1/market/data/futures/fut-settle`
-- 参数：`ts_code`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size`
+- 参数：`futures_code`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size`
 - 来源文档：`期货每日结算参数.md`
 - 原始接口：`fut_settle`
 
@@ -5415,11 +5509,11 @@ Method: ``GET``.
 Documented endpoint: ``fut_settle``.
 
 Args:
-    ts_code: 不带交易所后缀的合约代码，如 ``A2609``；请求不区分大小写，CZCE 真实合约必须使用四位年份代码（如 ``AP2612``） (type: string; required: N).
+    futures_code: 不带交易所后缀的合约代码，如 ``A2609``；请求不区分大小写，CZCE 真实合约必须使用四位年份代码（如 ``AP2612``） (type: string; required: N).
     trade_date: 单个交易日，格式 `YYYYMMDD`；不能与日期区间同时使用。 (type: integer; required: N).
     start_date: 开始交易日，格式 `YYYYMMDD`；必须与 `end_date` 同时传入，且日期区间跨度不超过 31 天。 (type: integer; required: N).
     end_date: 结束交易日，格式 `YYYYMMDD`；必须与 `start_date` 同时传入。 (type: integer; required: N).
-    exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`。 (type: string; required: Y).
+    exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`；不传 ``futures_code`` 时必填，传入时用于范围限制和一致性校验 (type: string; required: N).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
     page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
     limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -6961,7 +7055,7 @@ Returns:
 - 接口名称：解析后个股研报
 - HTTP：`GET`
 - Path：`api/v3/market/data/stock-reports`
-- 参数：`stock_code`, `start_date`, `end_date`, `report_type`, `download_url`, `page`, `page_size`
+- 参数：`stock_code`, `start_date`, `end_date`, `download_url`, `page`, `page_size`
 - 来源文档：`解析后个股研报.md`
 - 原始接口：`stock_reports_v3`
 
@@ -6976,8 +7070,7 @@ Args:
     stock_code: 股票代码，支持裸六码、``.SH`` / ``.SZ`` / ``.BJ`` 或 ``.XSHG`` / ``.XSHE`` / ``.BJSE`` 后缀 (type: string; required: N).
     start_date: 披露日期闭区间起点 YYYYMMDD (type: string; required: Y).
     end_date: 披露日期闭区间终点 YYYYMMDD，与 ``start_date`` 跨度不超过一年 (type: string; required: Y).
-    report_type: 研报类型，当前只支持 ``stock`` (type: string; required: N).
-    download_url: 解析包地址，精确匹配 (type: string; required: N).
+    download_url: 解析包相对路径，精确匹配 (type: string; required: N).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
     page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
     limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -6993,7 +7086,8 @@ Returns:
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``。日期
     严格使用 ``YYYYMMDD``；``rating_raw``、``rating_action`` 保留上游
-    原文，缺失时为 ``null``。
+    原文，缺失时为 ``null``。``download_url`` 为解析包相对路径；对象路径
+    校验失败时为 ``null``，此时该记录不可预览或下载。
 ```
 
 <h4 id="api-parsed-stock-reports-preview"><code>parsed_stock_reports_preview</code></h4>
@@ -7013,7 +7107,7 @@ Method: ``GET``.
 Documented endpoint: ``stock_reports_preview``.
 
 Args:
-    download_url: 列表返回的解析包地址，原样传回即可；服务端接受 ``http`` / ``https`` URL 或列表返回的相对路径 (type: string; required: Y).
+    download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可预览 (type: string; required: Y).
     raw: Return the decoded JSON payload without tabular extraction.
     fields: Optional field list or comma-separated field string applied after extraction.
     as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
@@ -7021,9 +7115,10 @@ Args:
 
 Returns:
     默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
-    对象（含摘要原文 ``snippet``、正文预览 ``content_preview``、解析包
-    大小 ``package_size_bytes`` 与素材数 ``asset_count``），``raw=True``
-    时返回完整 JSON 信封。
+    对象（含列表字段及分析师姓名 ``analyst_names``、摘要原文 ``snippet``、
+    正文预览 ``content_preview``、原 PDF 页数 ``page_count``、解析包大小
+    ``package_size_bytes`` 与素材数 ``asset_count``），成功预览的
+    ``download_url`` 为有效相对路径，``raw=True`` 时返回完整 JSON 信封。
 ```
 
 <h4 id="api-parsed-stock-reports-download"><code>parsed_stock_reports_download</code></h4>
@@ -7042,7 +7137,7 @@ Endpoint: ``api/v3/market/data/stock-reports/download``.
 Method: ``GET``.
 
 Args:
-    download_url: 列表返回的解析包地址 (type: string; required: Y).
+    download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可下载 (type: string; required: Y).
     save_dir: 保存目录（默认为当前目录），目录不存在时自动创建；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``。
 
 Returns:
@@ -7088,6 +7183,8 @@ Returns:
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``。行业
     筛选只支持代码；``sw_l1_name``、``sw_l2_name`` 只出现在响应中。
+    ``download_url`` 为解析包相对路径；对象路径校验失败时为 ``null``，
+    此时该记录不可预览或下载。
 ```
 
 <h4 id="api-parsed-industry-reports-preview"><code>parsed_industry_reports_preview</code></h4>
@@ -7107,7 +7204,7 @@ Method: ``GET``.
 Documented endpoint: ``industry_reports_preview``.
 
 Args:
-    download_url: 列表返回的解析包地址，原样传回即可；服务端接受 ``http`` / ``https`` URL 或列表返回的相对路径 (type: string; required: Y).
+    download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可预览 (type: string; required: Y).
     raw: Return the decoded JSON payload without tabular extraction.
     fields: Optional field list or comma-separated field string applied after extraction.
     as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
@@ -7115,9 +7212,10 @@ Args:
 
 Returns:
     默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
-    对象（含摘要原文 ``snippet``、正文预览 ``content_preview``、相关股票
-    ``relevant_stocks`` 与解析包规模信息），``raw=True`` 时返回完整 JSON
-    信封。
+    对象（含列表字段及分析师姓名 ``analyst_names``、摘要原文 ``snippet``、
+    正文预览 ``content_preview``、相关股票 ``relevant_stocks``、原 PDF
+    页数 ``page_count`` 与解析包规模信息），成功预览的 ``download_url``
+    为有效相对路径，``raw=True`` 时返回完整 JSON 信封。
 ```
 
 <h4 id="api-parsed-industry-reports-download"><code>parsed_industry_reports_download</code></h4>
@@ -7136,7 +7234,7 @@ Endpoint: ``api/v3/market/data/industry-reports/download``.
 Method: ``GET``.
 
 Args:
-    download_url: 列表返回的解析包地址 (type: string; required: Y).
+    download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可下载 (type: string; required: Y).
     save_dir: 保存目录（默认为当前目录），目录不存在时自动创建；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``。
 
 Returns:
@@ -7462,14 +7560,22 @@ Returns:
 <h4 id="api-report-announcement-list"><code>report_announcement_list</code></h4>
 
 - Path：`api/v1/market/data/report-announcements/list`
-- 参数：`date, sec_code, page, page_size`
+- 参数：`date`, `stock_code`, `page`, `page_size`
 - 来源文档：`报告公告列表.md`
+
+```text
+报告公告列表.
+```
 
 <h4 id="api-report-announcement-summary"><code>report_announcement_summary</code></h4>
 
 - Path：`api/v2/market/data/report-announcements/summary`
 - 参数：`announcement_id`
 - 来源文档：`报告公告摘要.md`
+
+```text
+报告公告摘要.
+```
 
 <h4 id="api-stock-candlesticks-batch"><code>stock_candlesticks_batch</code></h4>
 
@@ -7516,8 +7622,12 @@ Returns:
 <h4 id="api-stk-ah-comparison"><code>stk_ah_comparison</code></h4>
 
 - Path：`api/v1/market/data/hk/stk-ah-comparison`
-- 参数：`hk_code, ts_code, trade_date, start_date, end_date, page, page_size`
+- 参数：`hk_code`, `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
 - 来源文档：`AH股对比.md`
+
+```text
+AH股对比.
+```
 
 <h4 id="api-sw-index-history-minutes"><code>sw_index_history_minutes</code></h4>
 
@@ -7546,14 +7656,41 @@ Returns:
 <h4 id="api-member-build-process"><code>member_build_process</code></h4>
 
 - Path：`api/v2/market/data/member-build-process`
-- 参数：`exchange, member_name, instrument_id, start_date, end_date, contract_multiplier, page, page_size`
+- 参数：`exchange`, `member_name`, `futures_code`, `start_date`, `end_date`, `contract_multiplier`, `page`, `page_size`
 - 来源文档：`会员建仓过程.md`
+
+```text
+会员建仓过程.
+
+Args:
+    exchange: 交易所代码，如 ``SHFE``、``DCE``、``CZCE`` (type: string; required: Y).
+    member_name: 会员主体名称，末尾席位后缀会被去除 (type: string; required: Y).
+    futures_code: 期货合约代码，如 ``rb2601``，不带交易所后缀 (type: string; required: Y).
+    start_date: 起始日期，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD`` (type: string; required: N).
+    end_date: 结束日期，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD``，不得晚于今天 (type: string; required: N).
+    contract_multiplier: 合约乘数；显式传入时覆盖其他乘数来源 (type: number; required: N).
+```
 
 <h4 id="api-member-position-ranking"><code>member_position_ranking</code></h4>
 
 - Path：`api/v2/market/data/member-position-ranking`
-- 参数：`exchange, instrument_id, trade_date, direction, page, page_size`
+- 参数：`exchange`, `futures_code`, `trade_date`, `direction`, `page`, `page_size`
 - 来源文档：`会员持仓排名.md`
+
+```text
+会员持仓排名.
+
+Args:
+    exchange: 交易所代码，如 ``SHFE``、``DCE``、``CZCE`` (type: string; required: Y).
+    futures_code: 期货合约代码，如 ``a2605``，不带交易所后缀 (type: string; required: Y).
+    trade_date: 交易日，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD`` (type: string; required: Y).
+    direction: 排名方向：``long``、``short`` 或 ``volume``，支持文档所列常见别名 (type: string; required: Y).
+
+Returns:
+    分页排名记录。``direction=volume`` 时 ``oi`` / ``oi_chg`` 分别表示
+    成交量及其变化，``net_position`` 为 ``None``；响应包含不带交易所
+    后缀的 ``futures_code`` 和交易所会员编号 ``broker_id``。
+```
 
 <h4 id="api-cb-lists"><code>cb_lists</code></h4>
 

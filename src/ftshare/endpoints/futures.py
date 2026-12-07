@@ -120,7 +120,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '期货每日结算参数',
         'doc_file': '期货每日结算参数.md',
         'original_api': 'fut_settle',
-        'params': ('ts_code', 'trade_date', 'start_date', 'end_date', 'exchange', 'page', 'page_size'),
+        'params': ('futures_code', 'trade_date', 'start_date', 'end_date', 'exchange', 'page', 'page_size'),
         'max_page_size': 4000,
     },
 
@@ -129,7 +129,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '期货合约涨跌停价',
         'doc_file': '期货合约涨跌停价.md',
         'original_api': 'ft_limit',
-        'params': ('ts_code', 'trade_date', 'start_date', 'end_date', 'cont', 'exchange', 'page', 'page_size'),
+        'params': ('futures_code', 'trade_date', 'start_date', 'end_date', 'cont', 'exchange', 'page', 'page_size'),
     },
 
     'futures_nanhua_index_kline': {
@@ -160,14 +160,14 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '会员建仓过程',
         'doc_file': '会员建仓过程.md',
         'original_api': 'member_build_process',
-        'params': ('exchange', 'member_name', 'instrument_id', 'start_date', 'end_date', 'contract_multiplier', 'page', 'page_size'),
+        'params': ('exchange', 'member_name', 'futures_code', 'start_date', 'end_date', 'contract_multiplier', 'page', 'page_size'),
     },
     'member_position_ranking': {
         'path': 'api/v2/market/data/member-position-ranking',
         'title': '会员持仓排名',
         'doc_file': '会员持仓排名.md',
         'original_api': 'member_position_ranking',
-        'params': ('exchange', 'instrument_id', 'trade_date', 'direction', 'page', 'page_size'),
+        'params': ('exchange', 'futures_code', 'trade_date', 'direction', 'page', 'page_size'),
     },
     'futures_dominant_mapping': {
         'path': 'api/v1/market/data/futures/dominant-mapping',

@@ -938,7 +938,7 @@ class StockApiMixin:
 
     def auction_results(
         self,
-        ts_code: Any | None = None,
+        stock_code: Any | None = None,
         trade_date: Any | None = None,
         start_date: Any | None = None,
         end_date: Any | None = None,
@@ -955,12 +955,12 @@ class StockApiMixin:
     ) -> Any:
         """集合竞价结果.
 
-        Endpoint: ``api/v1/market/data/auction-results``.
+        Endpoint: ``api/v2/market/data/auction-results``.
         Method: ``GET``.
         Documented endpoint: ``auction_results``.
 
         Args:
-            ts_code: 股票代码，如 000001.XSHE (type: string; required: N).
+            stock_code: 股票代码，如 000001.XSHE (type: string; required: N).
             trade_date: 交易日，格式 YYYYMMDD (type: string; required: N).
             start_date: 起始日期，格式 YYYYMMDD (type: string; required: N).
             end_date: 结束日期，格式 YYYYMMDD (type: string; required: N).
@@ -977,9 +977,10 @@ class StockApiMixin:
         Returns:
             A pandas ``DataFrame`` by default, Python rows when
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
-            payloads when multi-page fetching is used with ``raw=True``.
+            payloads when multi-page fetching is used with ``raw=True``。响应中的
+            标的代码字段仍为 ``symbol``。
         """
-        request_params = {'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
+        request_params = {'stock_code': stock_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
         request_params.update(kwargs)
         path = ENDPOINTS['auction_results'].path
         return self.get_paginated(
@@ -2823,7 +2824,7 @@ class StockApiMixin:
 
     def stk_premarket(
         self,
-        ts_code: Any | None = None,
+        stock_code: Any | None = None,
         trade_date: Any | None = None,
         start_date: Any | None = None,
         end_date: Any | None = None,
@@ -2845,9 +2846,9 @@ class StockApiMixin:
         Documented endpoint: ``stk_premarket``.
 
         Args:
-            ts_code: 股票代码，如 000001.SZ / 600519.SH (type: string; required: N).
+            stock_code: 股票代码，如 000001.SZ / 600519.SH (type: string; required: N).
             trade_date: 交易日 YYYYMMDD，查单日全市场时使用 (type: int32; required: N).
-            start_date: 单票历史区间起始日 YYYYMMDD（需配 ts_code） (type: int32; required: N).
+            start_date: 单票历史区间起始日 YYYYMMDD（需配 stock_code） (type: int32; required: N).
             end_date: 单票历史区间结束日 YYYYMMDD (type: int32; required: N).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
             page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
@@ -2864,7 +2865,7 @@ class StockApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        request_params = {'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
+        request_params = {'stock_code': stock_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
         request_params.update(kwargs)
         path = ENDPOINTS['stk_premarket'].path
         return self.get_paginated(
@@ -4045,12 +4046,12 @@ class StockApiMixin:
     ) -> Any:
         """限售解禁.
 
-        Endpoint: ``api/v1/market/data/unlock/stock-unlock``.
+        Endpoint: ``api/v1/market/data/unlock/stock_unlock``.
         Method: ``GET``.
         Documented endpoint: ``stock_unlock_handler``.
 
         Args:
-            stock_code: 证券代码 (type: string; required: Y).
+            stock_code: 证券代码；与日期范围互斥 (type: string; required: N).
             start_date: 解禁日期起始值 (type: string; required: N).
             end_date: 解禁日期结束值 (type: string; required: N).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
@@ -4122,7 +4123,7 @@ class StockApiMixin:
 
     def tdx_board_index(
         self,
-        ts_code: Any | None = None,
+        index_code: Any | None = None,
         board_name: Any | None = None,
         board_type: Any | None = None,
         board_type_code: Any | None = None,
@@ -4145,7 +4146,7 @@ class StockApiMixin:
         Documented endpoint: ``tdx_board_index``.
 
         Args:
-            ts_code: TDX 板块代码，精确匹配 (type: string; required: N).
+            index_code: TDX 板块代码，精确匹配 (type: string; required: N).
             board_name: 板块名称，精确匹配 (type: string; required: N).
             board_type: 板块类型，精确匹配，常见值：`HY`、`HY2`、`GN`、`FG`、`DQ` (type: string; required: N).
             board_type_code: 板块类型枚举原始值，精确匹配，范围 0–255 (type: integer; required: N).
@@ -4165,7 +4166,7 @@ class StockApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        request_params = {'ts_code': ts_code, 'board_name': board_name, 'board_type': board_type, 'board_type_code': board_type_code, 'market': market}
+        request_params = {'index_code': index_code, 'board_name': board_name, 'board_type': board_type, 'board_type_code': board_type_code, 'market': market}
         request_params.update(kwargs)
         path = ENDPOINTS['tdx_board_index'].path
         return self.get_paginated(
@@ -4187,7 +4188,7 @@ class StockApiMixin:
         self,
         start_date: Any | None = None,
         end_date: Any | None = None,
-        ts_code: Any | None = None,
+        board_code: Any | None = None,
         board_name: Any | None = None,
         board_type: Any | None = None,
         board_type_code: Any | None = None,
@@ -4212,7 +4213,7 @@ class StockApiMixin:
         Args:
             start_date: 开始日期，格式 YYYYMMDD (type: string; required: Y).
             end_date: 结束日期，格式 YYYYMMDD，不能早于 start_date (type: string; required: Y).
-            ts_code: TDX 板块代码，精确匹配 (type: string; required: N).
+            board_code: TDX 板块代码，精确匹配 (type: string; required: N).
             board_name: 板块名称，精确匹配 (type: string; required: N).
             board_type: 板块类型，精确匹配，常见值：`HY`、`HY2`、`GN`、`FG`、`DQ` (type: string; required: N).
             board_type_code: 板块类型枚举原始值，精确匹配，范围 0–255 (type: integer; required: N).
@@ -4232,7 +4233,7 @@ class StockApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        request_params = {'start_date': start_date, 'end_date': end_date, 'ts_code': ts_code, 'board_name': board_name, 'board_type': board_type, 'board_type_code': board_type_code, 'market': market}
+        request_params = {'start_date': start_date, 'end_date': end_date, 'board_code': board_code, 'board_name': board_name, 'board_type': board_type, 'board_type_code': board_type_code, 'market': market}
         request_params.update(kwargs)
         path = ENDPOINTS['tdx_board_daily'].path
         return self.get_paginated(
@@ -4252,12 +4253,12 @@ class StockApiMixin:
 
     def tdx_board_members(
         self,
-        ts_code: Any | None = None,
+        board_code: Any | None = None,
         board_name: Any | None = None,
         board_type: Any | None = None,
         board_type_code: Any | None = None,
-        con_code: Any | None = None,
-        con_name: Any | None = None,
+        stock_code: Any | None = None,
+        stock_name: Any | None = None,
         market: Any | None = None,
         page: int | None = None,
         page_size: int | None = None,
@@ -4277,12 +4278,12 @@ class StockApiMixin:
         Documented endpoint: ``tdx_board_members``.
 
         Args:
-            ts_code: TDX 板块代码，精确匹配 (type: string; required: N).
+            board_code: TDX 板块代码，精确匹配 (type: string; required: N).
             board_name: 板块名称，精确匹配 (type: string; required: N).
             board_type: 板块类型，精确匹配，常见值：`HY`、`HY2`、`GN`、`FG`、`DQ` (type: string; required: N).
             board_type_code: 板块类型枚举原始值，精确匹配，范围 0–255 (type: integer; required: N).
-            con_code: 成分证券代码，精确匹配 (type: string; required: N).
-            con_name: 成分证券名称，精确匹配 (type: string; required: N).
+            stock_code: 成分证券代码，精确匹配 (type: string; required: N).
+            stock_name: 成分证券名称，精确匹配 (type: string; required: N).
             market: 成分证券市场，精确匹配：0=深交所、1=上交所、2=北交所 (type: integer; required: N).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
             page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
@@ -4299,7 +4300,7 @@ class StockApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        request_params = {'ts_code': ts_code, 'board_name': board_name, 'board_type': board_type, 'board_type_code': board_type_code, 'con_code': con_code, 'con_name': con_name, 'market': market}
+        request_params = {'board_code': board_code, 'board_name': board_name, 'board_type': board_type, 'board_type_code': board_type_code, 'stock_code': stock_code, 'stock_name': stock_name, 'market': market}
         request_params.update(kwargs)
         path = ENDPOINTS['tdx_board_members'].path
         return self.get_paginated(
@@ -4502,28 +4503,51 @@ class StockApiMixin:
         return self._call_endpoint('limit_list', raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
 
-    def stk_surv(self, ts_code: Any | None = None, trade_date: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: Any | None = None, page_size: Any | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
-        """个股严重异常波动."""
-        params = {'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
+    def stk_surv(self, stock_code: Any | None = None, trade_date: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: Any | None = None, page_size: Any | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+        """个股严重异常波动.
+
+        Args:
+            stock_code: 股票代码，精确匹配，例如 ``001896.SZ`` (type: string; required: N).
+            trade_date: 单个交易日，格式 ``YYYYMMDD``；与日期区间互斥 (type: string; required: N).
+            start_date: 区间起始日期，格式 ``YYYYMMDD``，需与 ``end_date`` 一起传入 (type: string; required: N).
+            end_date: 区间结束日期，格式 ``YYYYMMDD``，需与 ``start_date`` 一起传入 (type: string; required: N).
+            page_size: 每页数量，默认 100，最大 1000.
+        """
+        params = {'stock_code': stock_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
         params.update(kwargs)
         path = ENDPOINTS['stk_surv'].path
-        return self.get_paginated(path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+        return self.get_paginated(path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, max_page_size=ENDPOINTS['stk_surv'].max_page_size, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
 
-    def stk_shock(self, ts_code: Any | None = None, trade_date: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: Any | None = None, page_size: Any | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
-        """个股异常波动."""
-        params = {'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
+    def stk_shock(self, stock_code: Any | None = None, trade_date: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: Any | None = None, page_size: Any | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+        """个股异常波动.
+
+        Args:
+            stock_code: 股票代码，精确匹配，例如 ``000779.SZ`` (type: string; required: N).
+            trade_date: 单个交易日，格式 ``YYYYMMDD``；与日期区间互斥 (type: string; required: N).
+            start_date: 区间起始日期，格式 ``YYYYMMDD``，需与 ``end_date`` 一起传入 (type: string; required: N).
+            end_date: 区间结束日期，格式 ``YYYYMMDD``，需与 ``start_date`` 一起传入 (type: string; required: N).
+            page_size: 每页数量，默认 100，最大 1000.
+        """
+        params = {'stock_code': stock_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
         params.update(kwargs)
         path = ENDPOINTS['stk_shock'].path
-        return self.get_paginated(path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+        return self.get_paginated(path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, max_page_size=ENDPOINTS['stk_shock'].max_page_size, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
 
-    def stk_alert_broker(self, ts_code: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: Any | None = None, page_size: Any | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
-        """交易所重点提示证券."""
-        params = {'ts_code': ts_code, 'start_date': start_date, 'end_date': end_date}
+    def stk_alert_broker(self, stock_code: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: Any | None = None, page_size: Any | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+        """交易所重点提示证券.
+
+        Args:
+            stock_code: 证券代码，精确匹配，例如 ``513310.SH`` (type: string; required: N).
+            start_date: 查询区间起始日期，格式 ``YYYYMMDD``，需与 ``end_date`` 一起传入 (type: string; required: N).
+            end_date: 查询区间结束日期，格式 ``YYYYMMDD``，需与 ``start_date`` 一起传入 (type: string; required: N).
+            page_size: 每页数量，默认 100，最大 1000.
+        """
+        params = {'stock_code': stock_code, 'start_date': start_date, 'end_date': end_date}
         params.update(kwargs)
         path = ENDPOINTS['stk_alert_broker'].path
-        return self.get_paginated(path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+        return self.get_paginated(path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, max_page_size=ENDPOINTS['stk_alert_broker'].max_page_size, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
 
     def limit_up_public_report(self, date: Any | None = None, security_code: Any | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
@@ -4768,9 +4792,9 @@ class StockApiMixin:
         params.update(kwargs)
         return self.get_paginated(ENDPOINTS['stock_ggmx'].path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
-    def report_announcement_list(self, date: Any | None = None, sec_code: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+    def report_announcement_list(self, date: Any | None = None, stock_code: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
         """报告公告列表."""
-        params = {'date': date, 'sec_code': sec_code}
+        params = {'date': date, 'stock_code': stock_code}
         params.update(kwargs)
         return self.get_paginated(ENDPOINTS['report_announcement_list'].path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
@@ -4778,7 +4802,7 @@ class StockApiMixin:
         """报告公告摘要."""
         params = {'announcement_id': announcement_id}
         params.update(kwargs)
-        return self._call_endpoint('report_announcement_summary', raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+        return self.get(ENDPOINTS['report_announcement_summary'].path, raw=raw, fields=fields, as_dataframe=as_dataframe, unwrap_bare_data=True, **params)
 
     def stock_intraday_auction_volume_symbol(self, symbol: Any | None = None, trade_date: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
         """单标的连续竞价成交量."""
@@ -5128,7 +5152,7 @@ class StockApiMixin:
     ) -> Any:
         """连板天梯明细.
 
-        Endpoint: ``api/v2/market/data/limit-ladder/daily``.
+        Endpoint: ``api/v1/market/data/limit-ladder/daily``.
         Method: ``GET``.
         Documented endpoint: ``limit_ladder_daily``.
 
@@ -5190,7 +5214,7 @@ class StockApiMixin:
     ) -> Any:
         """连板天梯汇总.
 
-        Endpoint: ``api/v2/market/data/limit-ladder/summary``.
+        Endpoint: ``api/v1/market/data/limit-ladder/summary``.
         Method: ``GET``.
         Documented endpoint: ``limit_ladder_summary``.
 
@@ -5228,7 +5252,7 @@ class StockApiMixin:
     ) -> Any:
         """市场情绪.
 
-        Endpoint: ``api/v2/market/data/market-sentiment``.
+        Endpoint: ``api/v1/market/data/market-sentiment``.
         Method: ``GET``.
         Documented endpoint: ``market_sentiment``.
 
@@ -5245,7 +5269,8 @@ class StockApiMixin:
             20240102 或当日数据尚未生成时，服务端返回 ``200`` 且 ``data`` 为
             ``None``；此时 SDK 不做解包，``as_dataframe=False`` 返回完整信封
             （``code`` / ``message`` / ``data``），默认 ``DataFrame`` 含
-            ``code`` / ``message`` / ``data`` 三列。
+            ``code`` / ``message`` / ``data`` 三列。成功响应中的 ``trade_date``
+            格式为 ``YYYYMMDD``。
         """
         params = {'trade_date': trade_date}
         params.update(kwargs)
@@ -5255,5 +5280,104 @@ class StockApiMixin:
             fields=fields,
             as_dataframe=as_dataframe,
             unwrap_bare_data=True,
+            **params,
+        )
+
+    def auction_summary(
+        self,
+        trade_date: Any | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """竞价汇总.
+
+        Endpoint: ``api/v2/market/data/auction-summary``.
+        Method: ``GET``.
+        Documented endpoint: ``auction_summary``.
+
+        Args:
+            trade_date: 交易日期，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD``，最早 ``20200102`` (type: string; required: Y).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
+            对象，包含 ``trade_date``（``YYYYMMDD``）、当日及前一交易日集合竞价
+            成交额、当日及前一交易日涨跌家数和前一交易日沪深 A 股成交额；金额
+            字段单位为千元。非交易日、未来日期、早于数据范围或数据尚未生成时，
+            服务端返回 ``200`` 且 ``data`` 为 ``None``，此时保留完整 JSON 信封。
+            ``raw=True`` 时始终返回完整 JSON 信封。
+        """
+        params = {'trade_date': trade_date}
+        params.update(kwargs)
+        return self.get(
+            ENDPOINTS['auction_summary'].path,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            unwrap_bare_data=True,
+            **params,
+        )
+
+    def abnormal_trading_details_full(
+        self,
+        trade_date: Any | None = None,
+        stock_code: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """龙虎榜个股全量明细.
+
+        Endpoint: ``api/v1/market/data/abnormal-trading-details-full``.
+        Method: ``GET``.
+        Documented endpoint: ``abnormal_trading_details_full``.
+
+        Args:
+            trade_date: 交易日期，格式 ``YYYYMMDD``，兼容 ``YYYY-MM-DD`` (type: string; required: Y).
+            stock_code: 六位股票代码，可带 ``.SH`` / ``.SZ`` / ``.BJ`` 后缀，也可传裸码 (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: 每页条数，默认 50，最大 200；超过 200 时服务端按 200 处理.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when ``as_dataframe=False``,
+            raw JSON when ``raw=True``。每行对应一个“股票 × 原因组”，包含
+            ``group_type``、``reasons``、行情与组级榜金额，以及嵌套的
+            ``top_buyers`` / ``top_sellers`` 前五席位数组；席位包含 ``seat_name``、
+            ``seat_type``、``buy``、``sell`` 和 ``net``。响应 ``trade_date`` 格式为
+            ``YYYYMMDD``，金额字段为字符串，单位元。
+        """
+        params = {'trade_date': trade_date, 'stock_code': stock_code}
+        params.update(kwargs)
+        return self.get_paginated(
+            ENDPOINTS['abnormal_trading_details_full'].path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=200,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
             **params,
         )

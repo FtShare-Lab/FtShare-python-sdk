@@ -51,7 +51,7 @@ class HkApiMixin:
     ) -> Any:
         """港股公告列表.
 
-        Endpoint: ``api/v2/market/data/announcements/hk-market-announcements``.
+        Endpoint: ``api/v1/market/data/announcements/hk-market-announcements``.
         Method: ``GET``.
         Documented endpoint: ``hk_market_announcements``.
 
@@ -120,7 +120,7 @@ class HkApiMixin:
     ) -> Any:
         """港股定期公告列表.
 
-        Endpoint: ``api/v2/market/data/announcements/hk-periodic-announcements``.
+        Endpoint: ``api/v1/market/data/announcements/hk-periodic-announcements``.
         Method: ``GET``.
         Documented endpoint: ``hk_periodic_announcements``.
 
@@ -169,9 +169,9 @@ class HkApiMixin:
             **request_params,
         )
 
-    def stk_ah_comparison(self, hk_code: Any | None = None, ts_code: Any | None = None, trade_date: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+    def stk_ah_comparison(self, hk_code: Any | None = None, stock_code: Any | None = None, trade_date: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
         """AH股对比."""
-        params = {'hk_code': hk_code, 'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
+        params = {'hk_code': hk_code, 'stock_code': stock_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date}
         params.update(kwargs)
         return self.get_paginated(ENDPOINTS['stk_ah_comparison'].path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, max_page_size=1000, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 

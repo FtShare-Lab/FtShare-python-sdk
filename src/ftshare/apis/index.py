@@ -371,7 +371,7 @@ class IndexApiMixin:
         Documented endpoint: ``sw_industry_daily_metrics``.
 
         Args:
-            level: 行业层级：1/2/3 (type: int; required: Y).
+            level: 行业层级：1/2/3；不传时由服务端根据 ``industry_code`` 自动匹配层级 (type: int; required: N).
             start_date: 起始日期，YYYYMMDD (type: string; required: Y).
             end_date: 截止日期，YYYYMMDD (type: string; required: Y).
             industry_code: 行业代码，带 .SI 后缀，如 801010.SI (type: string; required: Y).

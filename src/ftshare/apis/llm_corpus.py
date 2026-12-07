@@ -466,7 +466,6 @@ class LlmCorpusApiMixin:
         stock_code: Any | None = None,
         start_date: Any | None = None,
         end_date: Any | None = None,
-        report_type: Any | None = None,
         download_url: Any | None = None,
         page: int | None = None,
         page_size: int | None = None,
@@ -489,8 +488,7 @@ class LlmCorpusApiMixin:
             stock_code: 股票代码，支持裸六码、``.SH`` / ``.SZ`` / ``.BJ`` 或 ``.XSHG`` / ``.XSHE`` / ``.BJSE`` 后缀 (type: string; required: N).
             start_date: 披露日期闭区间起点 YYYYMMDD (type: string; required: Y).
             end_date: 披露日期闭区间终点 YYYYMMDD，与 ``start_date`` 跨度不超过一年 (type: string; required: Y).
-            report_type: 研报类型，当前只支持 ``stock`` (type: string; required: N).
-            download_url: 解析包地址，精确匹配 (type: string; required: N).
+            download_url: 解析包相对路径，精确匹配 (type: string; required: N).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
             page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
             limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -506,13 +504,13 @@ class LlmCorpusApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``。日期
             严格使用 ``YYYYMMDD``；``rating_raw``、``rating_action`` 保留上游
-            原文，缺失时为 ``null``。
+            原文，缺失时为 ``null``。``download_url`` 为解析包相对路径；对象路径
+            校验失败时为 ``null``，此时该记录不可预览或下载。
         """
         request_params = {
             'stock_code': stock_code,
             'start_date': start_date,
             'end_date': end_date,
-            'report_type': report_type,
             'download_url': download_url,
         }
         request_params.update(kwargs)
@@ -546,7 +544,7 @@ class LlmCorpusApiMixin:
         Documented endpoint: ``stock_reports_preview``.
 
         Args:
-            download_url: 列表返回的解析包地址，原样传回即可；服务端接受 ``http`` / ``https`` URL 或列表返回的相对路径 (type: string; required: Y).
+            download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可预览 (type: string; required: Y).
             raw: Return the decoded JSON payload without tabular extraction.
             fields: Optional field list or comma-separated field string applied after extraction.
             as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
@@ -554,9 +552,10 @@ class LlmCorpusApiMixin:
 
         Returns:
             默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
-            对象（含摘要原文 ``snippet``、正文预览 ``content_preview``、解析包
-            大小 ``package_size_bytes`` 与素材数 ``asset_count``），``raw=True``
-            时返回完整 JSON 信封。
+            对象（含列表字段及分析师姓名 ``analyst_names``、摘要原文 ``snippet``、
+            正文预览 ``content_preview``、原 PDF 页数 ``page_count``、解析包大小
+            ``package_size_bytes`` 与素材数 ``asset_count``），成功预览的
+            ``download_url`` 为有效相对路径，``raw=True`` 时返回完整 JSON 信封。
         """
         params = {'download_url': download_url}
         params.update(kwargs)
@@ -580,7 +579,7 @@ class LlmCorpusApiMixin:
         Method: ``GET``.
 
         Args:
-            download_url: 列表返回的解析包地址 (type: string; required: Y).
+            download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可下载 (type: string; required: Y).
             save_dir: 保存目录（默认为当前目录），目录不存在时自动创建；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``。
 
         Returns:
@@ -638,6 +637,8 @@ class LlmCorpusApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``。行业
             筛选只支持代码；``sw_l1_name``、``sw_l2_name`` 只出现在响应中。
+            ``download_url`` 为解析包相对路径；对象路径校验失败时为 ``null``，
+            此时该记录不可预览或下载。
         """
         request_params = {
             'start_date': start_date,
@@ -676,7 +677,7 @@ class LlmCorpusApiMixin:
         Documented endpoint: ``industry_reports_preview``.
 
         Args:
-            download_url: 列表返回的解析包地址，原样传回即可；服务端接受 ``http`` / ``https`` URL 或列表返回的相对路径 (type: string; required: Y).
+            download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可预览 (type: string; required: Y).
             raw: Return the decoded JSON payload without tabular extraction.
             fields: Optional field list or comma-separated field string applied after extraction.
             as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
@@ -684,9 +685,10 @@ class LlmCorpusApiMixin:
 
         Returns:
             默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
-            对象（含摘要原文 ``snippet``、正文预览 ``content_preview``、相关股票
-            ``relevant_stocks`` 与解析包规模信息），``raw=True`` 时返回完整 JSON
-            信封。
+            对象（含列表字段及分析师姓名 ``analyst_names``、摘要原文 ``snippet``、
+            正文预览 ``content_preview``、相关股票 ``relevant_stocks``、原 PDF
+            页数 ``page_count`` 与解析包规模信息），成功预览的 ``download_url``
+            为有效相对路径，``raw=True`` 时返回完整 JSON 信封。
         """
         params = {'download_url': download_url}
         params.update(kwargs)
@@ -710,7 +712,7 @@ class LlmCorpusApiMixin:
         Method: ``GET``.
 
         Args:
-            download_url: 列表返回的解析包地址 (type: string; required: Y).
+            download_url: 列表返回的解析包相对路径，原样传回；列表中该字段为 ``null`` 时不可下载 (type: string; required: Y).
             save_dir: 保存目录（默认为当前目录），目录不存在时自动创建；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``。
 
         Returns:
