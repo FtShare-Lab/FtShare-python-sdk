@@ -14,6 +14,14 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('date', 'page', 'page_size'),
         'max_page_size': 500,
     },
+    'abnormal_trading_details_full': {
+        'path': 'api/v1/market/data/abnormal-trading-details-full',
+        'title': '龙虎榜个股全量明细',
+        'doc_file': '龙虎榜个股全量明细.md',
+        'original_api': 'abnormal_trading_details_full',
+        'params': ('trade_date', 'stock_code', 'page', 'page_size'),
+        'max_page_size': 200,
+    },
     'abnormal_trading_overview': {
         'path': 'api/v1/market/data/abnormal-trading-overview',
         'title': '龙虎榜总览',
@@ -27,7 +35,14 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '集合竞价结果',
         'doc_file': '集合竞价结果.md',
         'original_api': 'auction_results',
-        'params': ('ts_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'params': ('stock_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+    },
+    'auction_summary': {
+        'path': 'api/v2/market/data/auction-summary',
+        'title': '竞价汇总',
+        'doc_file': '竞价汇总.md',
+        'original_api': 'auction_summary',
+        'params': ('trade_date',),
     },
     'balance': {
         'path': 'api/v1/market/data/finance/balance',
@@ -307,7 +322,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '盘前数据',
         'doc_file': '盘前数据.md',
         'original_api': 'stk_premarket',
-        'params': ('ts_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'params': ('stock_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
         'max_page_size': 500,
     },
     'stock_adjust_factor': {
@@ -625,7 +640,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '通达信板块指数最新快照',
         'doc_file': '通达信板块指数最新快照.md',
         'original_api': 'tdx_board_index',
-        'params': ('ts_code', 'board_name', 'board_type', 'board_type_code', 'market', 'page', 'page_size'),
+        'params': ('index_code', 'board_name', 'board_type', 'board_type_code', 'market', 'page', 'page_size'),
         'max_page_size': 1000,
     },
 
@@ -634,7 +649,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '通达信板块日线',
         'doc_file': '通达信板块日线.md',
         'original_api': 'tdx_board_daily',
-        'params': ('start_date', 'end_date', 'ts_code', 'board_name', 'board_type', 'board_type_code', 'market', 'page', 'page_size'),
+        'params': ('start_date', 'end_date', 'board_code', 'board_name', 'board_type', 'board_type_code', 'market', 'page', 'page_size'),
         'max_page_size': 1000,
     },
 
@@ -643,7 +658,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '通达信板块成分股最新快照',
         'doc_file': '通达信板块成分股最新快照.md',
         'original_api': 'tdx_board_members',
-        'params': ('ts_code', 'board_name', 'board_type', 'board_type_code', 'con_code', 'con_name', 'market', 'page', 'page_size'),
+        'params': ('board_code', 'board_name', 'board_type', 'board_type_code', 'stock_code', 'stock_name', 'market', 'page', 'page_size'),
         'max_page_size': 1000,
     },
 
@@ -684,7 +699,8 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '个股严重异常波动',
         'doc_file': '个股严重异常波动.md',
         'original_api': 'stk_surv',
-        'params': ('ts_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'params': ('stock_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'max_page_size': 1000,
     },
 
     'stk_shock': {
@@ -692,7 +708,8 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '个股异常波动',
         'doc_file': '个股异常波动.md',
         'original_api': 'stk_shock',
-        'params': ('ts_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'params': ('stock_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'max_page_size': 1000,
     },
 
     'stk_alert_broker': {
@@ -700,7 +717,8 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '交易所重点提示证券',
         'doc_file': '交易所重点提示证券.md',
         'original_api': 'stk_alert_broker',
-        'params': ('ts_code', 'start_date', 'end_date', 'page', 'page_size'),
+        'params': ('stock_code', 'start_date', 'end_date', 'page', 'page_size'),
+        'max_page_size': 1000,
     },
 
     'limit_up_public_report': {
@@ -918,7 +936,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': '报告公告列表',
         'doc_file': '报告公告列表.md',
         'original_api': 'report_announcement_list',
-        'params': ('date', 'sec_code', 'page', 'page_size'),
+        'params': ('date', 'stock_code', 'page', 'page_size'),
     },
     'report_announcement_summary': {
         'path': 'api/v2/market/data/report-announcements/summary',
@@ -1031,7 +1049,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
     },
 
     'limit_ladder_daily': {
-        'path': 'api/v2/market/data/limit-ladder/daily',
+        'path': 'api/v1/market/data/limit-ladder/daily',
         'title': '连板天梯明细',
         'doc_file': '连板天梯明细.md',
         'original_api': 'limit_ladder_daily',
@@ -1039,7 +1057,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
     },
 
     'limit_ladder_summary': {
-        'path': 'api/v2/market/data/limit-ladder/summary',
+        'path': 'api/v1/market/data/limit-ladder/summary',
         'title': '连板天梯汇总',
         'doc_file': '连板天梯汇总.md',
         'original_api': 'limit_ladder_summary',
@@ -1047,7 +1065,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
     },
 
     'market_sentiment': {
-        'path': 'api/v2/market/data/market-sentiment',
+        'path': 'api/v1/market/data/market-sentiment',
         'title': '市场情绪',
         'doc_file': '市场情绪.md',
         'original_api': 'market_sentiment',

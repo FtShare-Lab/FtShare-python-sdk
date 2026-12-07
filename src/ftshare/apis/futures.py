@@ -766,7 +766,7 @@ class FuturesApiMixin:
 
     def fut_settle(
         self,
-        ts_code: Any | None = None,
+        futures_code: Any | None = None,
         trade_date: Any | None = None,
         start_date: Any | None = None,
         end_date: Any | None = None,
@@ -789,11 +789,11 @@ class FuturesApiMixin:
         Documented endpoint: ``fut_settle``.
 
         Args:
-            ts_code: 不带交易所后缀的合约代码，如 ``A2609``；请求不区分大小写，CZCE 真实合约必须使用四位年份代码（如 ``AP2612``） (type: string; required: N).
+            futures_code: 不带交易所后缀的合约代码，如 ``A2609``；请求不区分大小写，CZCE 真实合约必须使用四位年份代码（如 ``AP2612``） (type: string; required: N).
             trade_date: 单个交易日，格式 `YYYYMMDD`；不能与日期区间同时使用。 (type: integer; required: N).
             start_date: 开始交易日，格式 `YYYYMMDD`；必须与 `end_date` 同时传入，且日期区间跨度不超过 31 天。 (type: integer; required: N).
             end_date: 结束交易日，格式 `YYYYMMDD`；必须与 `start_date` 同时传入。 (type: integer; required: N).
-            exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`。 (type: string; required: Y).
+            exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`；不传 ``futures_code`` 时必填，传入时用于范围限制和一致性校验 (type: string; required: N).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
             page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
             limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -809,7 +809,7 @@ class FuturesApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        request_params = {'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date, 'exchange': exchange}
+        request_params = {'futures_code': futures_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date, 'exchange': exchange}
         request_params.update(kwargs)
         path = ENDPOINTS['fut_settle'].path
         return self.get_paginated(
@@ -829,7 +829,7 @@ class FuturesApiMixin:
 
     def ft_limit(
         self,
-        ts_code: Any | None = None,
+        futures_code: Any | None = None,
         trade_date: Any | None = None,
         start_date: Any | None = None,
         end_date: Any | None = None,
@@ -853,12 +853,12 @@ class FuturesApiMixin:
         Documented endpoint: ``ft_limit``.
 
         Args:
-            ts_code: 不带交易所后缀的合约代码，如 ``A2609``、``CU2608``；请求不区分大小写并兼容 Tushare 短后缀，响应统一返回完整交易所后缀 (type: string; required: N).
+            futures_code: 不带交易所后缀的合约代码，如 ``A2609``、``CU2608``；请求不区分大小写，CZCE 真实合约必须使用四位年份代码（如 ``AP2612``）；传入时可省略 ``exchange`` (type: string; required: N).
             trade_date: 单个交易日，格式 `YYYYMMDD`；不能与日期区间同时使用。`trade_date` 与 `start_date`+`end_date` 至少提供一组。 (type: integer; required: N).
             start_date: 开始交易日，格式 `YYYYMMDD`；须与 `end_date` 同时提供。 (type: integer; required: N).
             end_date: 结束交易日，格式 `YYYYMMDD`；须与 `start_date` 同时提供。 (type: integer; required: N).
             cont: 品种代码，例如 `CU`、`A`。 (type: string; required: N).
-            exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`。 (type: string; required: Y).
+            exchange: 交易所代码：`SHFE`、`INE`、`CZCE`、`CFFEX`、`DCE`、`GFEX`；不传 ``futures_code`` 时必填，传入时用于范围限制和一致性校验 (type: string; required: N).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
             page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
             limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -874,7 +874,7 @@ class FuturesApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        request_params = {'ts_code': ts_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date, 'cont': cont, 'exchange': exchange}
+        request_params = {'futures_code': futures_code, 'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date, 'cont': cont, 'exchange': exchange}
         request_params.update(kwargs)
         path = ENDPOINTS['ft_limit'].path
         return self.get_paginated(
@@ -1008,15 +1008,36 @@ class FuturesApiMixin:
         params.update(kwargs)
         return self._call_endpoint('eastmoney_futures_strange', raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
-    def member_build_process(self, exchange: Any | None = None, member_name: Any | None = None, instrument_id: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, contract_multiplier: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
-        """会员建仓过程."""
-        params = {'exchange': exchange, 'member_name': member_name, 'instrument_id': instrument_id, 'start_date': start_date, 'end_date': end_date, 'contract_multiplier': contract_multiplier}
+    def member_build_process(self, exchange: Any | None = None, member_name: Any | None = None, futures_code: Any | None = None, start_date: Any | None = None, end_date: Any | None = None, contract_multiplier: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+        """会员建仓过程.
+
+        Args:
+            exchange: 交易所代码，如 ``SHFE``、``DCE``、``CZCE`` (type: string; required: Y).
+            member_name: 会员主体名称，末尾席位后缀会被去除 (type: string; required: Y).
+            futures_code: 期货合约代码，如 ``rb2601``，不带交易所后缀 (type: string; required: Y).
+            start_date: 起始日期，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD`` (type: string; required: N).
+            end_date: 结束日期，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD``，不得晚于今天 (type: string; required: N).
+            contract_multiplier: 合约乘数；显式传入时覆盖其他乘数来源 (type: number; required: N).
+        """
+        params = {'exchange': exchange, 'member_name': member_name, 'futures_code': futures_code, 'start_date': start_date, 'end_date': end_date, 'contract_multiplier': contract_multiplier}
         params.update(kwargs)
         return self.get_paginated(ENDPOINTS['member_build_process'].path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 
-    def member_position_ranking(self, exchange: Any | None = None, instrument_id: Any | None = None, trade_date: Any | None = None, direction: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
-        """会员持仓排名."""
-        params = {'exchange': exchange, 'instrument_id': instrument_id, 'trade_date': trade_date, 'direction': direction}
+    def member_position_ranking(self, exchange: Any | None = None, futures_code: Any | None = None, trade_date: Any | None = None, direction: Any | None = None, page: int | None = None, page_size: int | None = None, limit: int | None = None, all_pages: bool = False, max_pages: int | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
+        """会员持仓排名.
+
+        Args:
+            exchange: 交易所代码，如 ``SHFE``、``DCE``、``CZCE`` (type: string; required: Y).
+            futures_code: 期货合约代码，如 ``a2605``，不带交易所后缀 (type: string; required: Y).
+            trade_date: 交易日，格式 ``YYYYMMDD`` 或 ``YYYY-MM-DD`` (type: string; required: Y).
+            direction: 排名方向：``long``、``short`` 或 ``volume``，支持文档所列常见别名 (type: string; required: Y).
+
+        Returns:
+            分页排名记录。``direction=volume`` 时 ``oi`` / ``oi_chg`` 分别表示
+            成交量及其变化，``net_position`` 为 ``None``；响应包含不带交易所
+            后缀的 ``futures_code`` 和交易所会员编号 ``broker_id``。
+        """
+        params = {'exchange': exchange, 'futures_code': futures_code, 'trade_date': trade_date, 'direction': direction}
         params.update(kwargs)
         return self.get_paginated(ENDPOINTS['member_position_ranking'].path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
 

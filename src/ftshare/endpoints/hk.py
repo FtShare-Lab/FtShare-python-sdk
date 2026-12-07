@@ -14,7 +14,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('trade_code', 'interval_unit', 'until_date', 'since_date', 'interval_value', 'limit', 'adjust_kind'),
     },
     'hk_market_announcements': {
-        'path': 'api/v2/market/data/announcements/hk-market-announcements',
+        'path': 'api/v1/market/data/announcements/hk-market-announcements',
         'title': '港股公告列表',
         'doc_file': '港股公告列表.md',
         'original_api': 'hk_market_announcements',
@@ -22,7 +22,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'max_page_size': 500,
     },
     'hk_periodic_announcements': {
-        'path': 'api/v2/market/data/announcements/hk-periodic-announcements',
+        'path': 'api/v1/market/data/announcements/hk-periodic-announcements',
         'title': '港股定期公告列表',
         'doc_file': '港股定期公告列表.md',
         'original_api': 'hk_periodic_announcements',
@@ -41,7 +41,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'title': 'AH股对比',
         'doc_file': 'AH股对比.md',
         'original_api': 'stk_ah_comparison',
-        'params': ('hk_code', 'ts_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'params': ('hk_code', 'stock_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
         'max_page_size': 1000,
     },
 

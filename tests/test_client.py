@@ -1041,13 +1041,13 @@ def test_stock_market_list_families_format_board_path_parameters():
 
 
 def test_endpoint_default_returns_dataframe_from_records():
-    session = FakeSession([FakeResponse(payload=paginated_records([{"ts_code": "000001.SZ"}]))])
+    session = FakeSession([FakeResponse(payload=paginated_records([{"symbol": "000001.SZ"}]))])
     client = FtshareClient(session=session)
 
     df = client.stk_limit()
 
     assert isinstance(df, pd.DataFrame)
-    assert df.to_dict("records") == [{"ts_code": "000001.SZ"}]
+    assert df.to_dict("records") == [{"symbol": "000001.SZ"}]
 
 
 def test_endpoint_default_returns_dataframe_from_items():
@@ -1055,7 +1055,7 @@ def test_endpoint_default_returns_dataframe_from_items():
         [
             FakeResponse(
                 payload={
-                    "items": [{"ts_code": "000001.SZ"}],
+                    "items": [{"symbol": "000001.SZ"}],
                     "total_pages": 1,
                     "total_items": 1,
                 }
@@ -1067,20 +1067,20 @@ def test_endpoint_default_returns_dataframe_from_items():
     df = client.stk_limit()
 
     assert isinstance(df, pd.DataFrame)
-    assert df.to_dict("records") == [{"ts_code": "000001.SZ"}]
+    assert df.to_dict("records") == [{"symbol": "000001.SZ"}]
 
 
 def test_endpoint_as_dataframe_false_returns_rows():
-    session = FakeSession([FakeResponse(payload=paginated_records([{"ts_code": "000001.SZ"}]))])
+    session = FakeSession([FakeResponse(payload=paginated_records([{"symbol": "000001.SZ"}]))])
     client = FtshareClient(session=session)
 
     rows = client.stk_limit(as_dataframe=False)
 
-    assert rows == [{"ts_code": "000001.SZ"}]
+    assert rows == [{"symbol": "000001.SZ"}]
 
 
 def test_endpoint_raw_true_returns_full_payload():
-    payload = paginated_records([{"ts_code": "000001.SZ"}])
+    payload = paginated_records([{"symbol": "000001.SZ"}])
     session = FakeSession([FakeResponse(payload=payload)])
     client = FtshareClient(session=session)
 
@@ -1088,13 +1088,13 @@ def test_endpoint_raw_true_returns_full_payload():
 
 
 def test_fields_extract_and_filter_tabular_data():
-    session = FakeSession([FakeResponse(payload=paginated_records([{"ts_code": "000001.SZ", "up_limit": "11.55"}]))])
+    session = FakeSession([FakeResponse(payload=paginated_records([{"symbol": "000001.SZ", "up_limit": "11.55"}]))])
     client = FtshareClient(session=session)
 
-    df = client.stk_limit(fields=["ts_code"])
+    df = client.stk_limit(fields=["symbol"])
 
     assert isinstance(df, pd.DataFrame)
-    assert df.to_dict("records") == [{"ts_code": "000001.SZ"}]
+    assert df.to_dict("records") == [{"symbol": "000001.SZ"}]
 
 
 def test_limit_sets_total_rows_and_uses_page_size_for_first_page():
@@ -1281,7 +1281,7 @@ def test_documented_page_size_cap_is_accepted_and_enforced():
     session = FakeSession([FakeResponse(payload=paginated_records([{"id": 1}]))])
     client = FtshareClient(session=session)
 
-    client.fut_settle(ts_code="A2609.DCE", trade_date="20260717", page_size=4000)
+    client.fut_settle(futures_code="A2609", trade_date="20260717", page_size=4000)
 
     assert session.calls[0]["params"]["page_size"] == 4000
 
@@ -1344,13 +1344,13 @@ def test_fetch_all_as_dataframe_false_returns_rows():
 
 
 def test_as_dataframe_true_returns_dataframe():
-    session = FakeSession([FakeResponse(payload=paginated_records([{"ts_code": "000001.SZ"}]))])
+    session = FakeSession([FakeResponse(payload=paginated_records([{"symbol": "000001.SZ"}]))])
     client = FtshareClient(session=session)
 
     df = client.stk_limit(as_dataframe=True)
 
-    assert list(df.columns) == ["ts_code"]
-    assert df.iloc[0]["ts_code"] == "000001.SZ"
+    assert list(df.columns) == ["symbol"]
+    assert df.iloc[0]["symbol"] == "000001.SZ"
 
 
 def test_get_query_booleans_are_lowercase_strings():
@@ -1590,23 +1590,23 @@ def test_stock_share_rejects_page_size_above_500():
 
 
 def test_stock_factor_unwraps_values_object():
-    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": {"values": {"ts_code": "000001.SZ", "trade_date": "20261012", "close": 11.73}}})])
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": {"values": {"stock_code": "000001.SZ", "trade_date": "20261012", "close": 11.73}}})])
     client = FtshareClient(session=session)
 
     result = client.stock_factor(symbol="000001.SZ", trade_date="20261012", category="quote", as_dataframe=False)
 
-    assert result == {"ts_code": "000001.SZ", "trade_date": "20261012", "close": 11.73}
+    assert result == {"stock_code": "000001.SZ", "trade_date": "20261012", "close": 11.73}
 
 
 def test_stock_factor_values_object_dataframe_is_single_row():
-    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": {"values": {"ts_code": "000001.SZ", "close": 11.73}}})])
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": {"values": {"stock_code": "000001.SZ", "close": 11.73}}})])
     client = FtshareClient(session=session)
 
     frame = client.stock_factor(symbol="000001.SZ")
 
     assert isinstance(frame, pd.DataFrame)
     assert len(frame) == 1
-    assert frame.loc[0, "ts_code"] == "000001.SZ"
+    assert frame.loc[0, "stock_code"] == "000001.SZ"
     assert frame.loc[0, "close"] == 11.73
 
 
@@ -2269,7 +2269,7 @@ def test_limit_ladder_daily_forwards_filters_and_paginates():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/limit-ladder/daily"
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/limit-ladder/daily"
     assert session.calls[0]["params"] == {
         "trade_date": "20261125",
         "stock_code": "002579.SZ",
@@ -2293,19 +2293,19 @@ def test_limit_ladder_summary_returns_trade_date_rows_without_pagination():
     result = client.limit_ladder_summary(start_date="20261119", end_date="20261125", as_dataframe=False)
 
     assert result == rows
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/limit-ladder/summary"
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/limit-ladder/summary"
     assert session.calls[0]["params"] == {"start_date": "20261119", "end_date": "20261125"}
 
 
 def test_market_sentiment_unwraps_data_object():
-    sentiment = {"trade_date": "2026-12-03", "limit_up_count": 88, "max_boards": 6}
+    sentiment = {"trade_date": "20261203", "limit_up_count": 88, "max_boards": 6}
     session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": sentiment})])
     client = FtshareClient(session=session)
 
     result = client.market_sentiment(trade_date="20261203", as_dataframe=False)
 
     assert result == sentiment
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/market-sentiment"
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/market-sentiment"
     assert session.calls[0]["params"] == {"trade_date": "20261203"}
 
 
@@ -2324,7 +2324,7 @@ def test_hk_market_announcements_forwards_filters_and_allows_page_size_500():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/hk-market-announcements"
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/announcements/hk-market-announcements"
     assert session.calls[0]["params"] == {
         "keyword": "报告",
         "category": "年报",
@@ -2351,7 +2351,7 @@ def test_hk_periodic_announcements_forwards_report_type():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/hk-periodic-announcements"
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/announcements/hk-periodic-announcements"
     assert session.calls[0]["params"] == {
         "stock_code": "00700.HK",
         "report_type": "semi_annual",
@@ -2368,7 +2368,6 @@ def test_parsed_stock_reports_forwards_filters_and_paginates():
         stock_code="000661.SZ",
         start_date="20261101",
         end_date="20261203",
-        report_type="stock",
         page=1,
         page_size=200,
         as_dataframe=False,
@@ -2379,7 +2378,6 @@ def test_parsed_stock_reports_forwards_filters_and_paginates():
         "stock_code": "000661.SZ",
         "start_date": "20261101",
         "end_date": "20261203",
-        "report_type": "stock",
         "page": 1,
         "page_size": 200,
     }
@@ -2389,22 +2387,29 @@ def test_parsed_stock_reports_forwards_filters_and_paginates():
 
 
 def test_parsed_stock_reports_preview_unwraps_data_object():
-    preview = {"report_id": "report-1", "content_preview": "# 标题", "asset_count": 46}
+    preview = {
+        "report_id": "report-1",
+        "content_preview": "# 标题",
+        "analyst_names": ["张三"],
+        "page_count": 12,
+        "asset_count": 46,
+        "download_url": "/stock-reports/report-1/r1/package.zip",
+    }
     session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": preview})])
     client = FtshareClient(session=session)
 
-    result = client.parsed_stock_reports_preview("https://example.invalid/stock-reports/report-1/r1/package.zip", as_dataframe=False)
+    result = client.parsed_stock_reports_preview("/stock-reports/report-1/r1/package.zip", as_dataframe=False)
 
     assert result == preview
     assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/stock-reports/preview"
-    assert session.calls[0]["params"] == {"download_url": "https://example.invalid/stock-reports/report-1/r1/package.zip"}
+    assert session.calls[0]["params"] == {"download_url": "/stock-reports/report-1/r1/package.zip"}
 
 
 def test_parsed_stock_reports_download_requests_zip_and_derives_report_id(tmp_path):
     archive = b"PK\x03\x04fake report package"
     session = FakeSession([FakeResponse(payload={}, content=archive)])
     client = FtshareClient(session=session)
-    download_url = "http://files.invalid/ftshare-stock-reports/stock-reports/0c0e4fcd-7a1f/r2/abc.zip"
+    download_url = "/stock-reports/0c0e4fcd-7a1f/r2/abc.zip"
 
     saved = client.parsed_stock_reports_download(download_url, save_dir=tmp_path)
 
@@ -2444,15 +2449,21 @@ def test_parsed_industry_reports_forwards_sw_codes():
 
 
 def test_parsed_industry_reports_preview_unwraps_relevant_stocks():
-    preview = {"report_id": "report-2", "relevant_stocks": {"000876": {"stock_name": "新希望"}}}
+    preview = {
+        "report_id": "report-2",
+        "relevant_stocks": {"000876": {"stock_name": "新希望"}},
+        "analyst_names": ["张三"],
+        "page_count": 12,
+        "download_url": "/industry-reports/report-2/r1/pkg.zip",
+    }
     session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": preview})])
     client = FtshareClient(session=session)
 
-    result = client.parsed_industry_reports_preview("http://files.invalid/industry-reports/report-2/r1/pkg.zip", as_dataframe=False)
+    result = client.parsed_industry_reports_preview("/industry-reports/report-2/r1/pkg.zip", as_dataframe=False)
 
     assert result == preview
     assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/industry-reports/preview"
-    assert session.calls[0]["params"] == {"download_url": "http://files.invalid/industry-reports/report-2/r1/pkg.zip"}
+    assert session.calls[0]["params"] == {"download_url": "/industry-reports/report-2/r1/pkg.zip"}
 
 
 def test_parsed_industry_reports_download_falls_back_to_url_filename(tmp_path):
@@ -2460,10 +2471,201 @@ def test_parsed_industry_reports_download_falls_back_to_url_filename(tmp_path):
     session = FakeSession([FakeResponse(payload={}, content=archive)])
     client = FtshareClient(session=session)
 
-    saved = client.parsed_industry_reports_download("http://files.invalid/packages/report.zip", save_dir=tmp_path)
+    saved = client.parsed_industry_reports_download("/packages/report.zip", save_dir=tmp_path)
 
     assert saved == str(tmp_path / "report.zip")
     assert (tmp_path / "report.zip").read_bytes() == archive
     assert session.calls[0]["url"].startswith(
         "https://market.ft.tech/gateway/api/v3/market/data/industry-reports/download?"
     )
+
+
+def test_auction_summary_unwraps_data_object_and_preserves_null_envelope():
+    summary = {
+        "trade_date": "20261203",
+        "auction_turnover": "16916334.6336",
+        "prev_auction_turnover": "16090332.1430",
+        "up_count": 3534,
+        "down_count": 1866,
+        "prev_up_count": 3803,
+        "prev_down_count": 1598,
+        "prev_turnover": "1818126279.1890",
+    }
+    null_payload = {"code": 200, "message": "success", "data": None}
+    session = FakeSession([
+        FakeResponse(payload={"code": 200, "message": "success", "data": summary}),
+        FakeResponse(payload=null_payload),
+    ])
+    client = FtshareClient(session=session)
+
+    result = client.auction_summary(trade_date="20261203", as_dataframe=False)
+    no_data = client.auction_summary(trade_date="20261204", as_dataframe=False)
+
+    assert result == summary
+    assert no_data == null_payload
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/auction-summary"
+    assert session.calls[0]["params"] == {"trade_date": "20261203"}
+
+
+def test_abnormal_trading_details_full_paginates_and_preserves_nested_seats():
+    buyers = [{"seat_name": "沪股通专用", "seat_type": "northbound", "buy": "65889064.8", "sell": "0", "net": "65889064.8"}]
+    sellers = [{"seat_name": "沪股通专用", "seat_type": "northbound", "buy": "0", "sell": "81881537.55", "net": "-81881537.55"}]
+    first = {
+        "stock_code": "600127.SH",
+        "stock_name": "金健米业",
+        "trade_date": "20261202",
+        "group_id": 1,
+        "group_type": "daily",
+        "reasons": ["有价格涨跌幅限制的日换手率达到20%的前五只证券"],
+        "top_buyers": buyers,
+        "top_sellers": sellers,
+    }
+    second = {"stock_code": "600130.SH", "trade_date": "20261202", "group_id": 2, "top_buyers": [], "top_sellers": []}
+    session = FakeSession([
+        FakeResponse(payload=paginated_records([first], page=1, pages=2)),
+        FakeResponse(payload=paginated_records([second], page=2, pages=2)),
+    ])
+    client = FtshareClient(session=session)
+
+    rows = client.abnormal_trading_details_full(
+        trade_date="20261202",
+        stock_code="600127.SH",
+        page_size=1,
+        all_pages=True,
+        as_dataframe=False,
+    )
+
+    assert rows == [first, second]
+    assert rows[0]["top_buyers"] == buyers
+    assert rows[0]["top_sellers"] == sellers
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/abnormal-trading-details-full"
+    assert session.calls[0]["params"] == {"trade_date": "20261202", "stock_code": "600127.SH", "page": 1, "page_size": 1}
+    assert session.calls[1]["params"]["page"] == 2
+
+    with pytest.raises(ValueError, match="page_size must be between 1 and 200"):
+        client.abnormal_trading_details_full(trade_date="20261202", page_size=201)
+
+
+@pytest.mark.parametrize(
+    ("method_name", "kwargs", "expected_params"),
+    [
+        ("member_build_process", {"futures_code": "A2609"}, {"futures_code": "A2609"}),
+        ("member_position_ranking", {"futures_code": "A2609"}, {"futures_code": "A2609"}),
+        ("ft_limit", {"futures_code": "A2609"}, {"futures_code": "A2609"}),
+        ("fut_settle", {"futures_code": "A2609"}, {"futures_code": "A2609"}),
+        ("stk_surv", {"stock_code": "001896.SZ"}, {"stock_code": "001896.SZ"}),
+        ("stk_shock", {"stock_code": "000779.SZ"}, {"stock_code": "000779.SZ"}),
+        ("stk_alert_broker", {"stock_code": "513310.SH"}, {"stock_code": "513310.SH"}),
+        (
+            "tdx_board_members",
+            {"board_code": "881002", "stock_code": "000552", "stock_name": "甘肃能化"},
+            {"board_code": "881002", "stock_code": "000552", "stock_name": "甘肃能化"},
+        ),
+        ("tdx_board_index", {"index_code": "881002"}, {"index_code": "881002"}),
+        ("tdx_board_daily", {"board_code": "881002"}, {"board_code": "881002"}),
+        ("stk_premarket", {"stock_code": "000001.SZ"}, {"stock_code": "000001.SZ"}),
+        ("auction_results", {"stock_code": "000001.XSHE"}, {"stock_code": "000001.XSHE"}),
+        ("report_announcement_list", {"stock_code": "600000"}, {"stock_code": "600000"}),
+        ("stk_ah_comparison", {"stock_code": "600000.SH"}, {"stock_code": "600000.SH"}),
+    ],
+)
+def test_renamed_request_parameters_are_sent_on_the_wire(method_name, kwargs, expected_params):
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    getattr(client, method_name)(as_dataframe=False, **kwargs)
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS[method_name].path
+    assert session.calls[0]["params"] == expected_params
+
+
+@pytest.mark.parametrize("method_name", ["stk_surv", "stk_shock", "stk_alert_broker"])
+def test_abnormal_stock_methods_allow_1000_and_reject_1001_page_size(method_name):
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    getattr(client, method_name)(page_size=1000, as_dataframe=False)
+
+    assert session.calls[0]["params"] == {"page_size": 1000}
+    with pytest.raises(ValueError, match="page_size must be between 1 and 1000"):
+        getattr(client, method_name)(page_size=1001)
+
+
+def test_member_position_ranking_supports_volume_and_new_response_fields():
+    records = [{
+        "variety": "豆一",
+        "futures_code": "A2605",
+        "date": "2026-01-05",
+        "direction": "volume",
+        "broker": "中信期货",
+        "broker_id": "001",
+        "oi": 19931,
+        "oi_chg": 1821,
+        "net_position": None,
+    }]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = client.member_position_ranking(
+        exchange="DCE",
+        futures_code="a2605",
+        trade_date="20260105",
+        direction="volume",
+        as_dataframe=False,
+    )
+
+    assert rows == records
+    assert session.calls[0]["params"] == {
+        "exchange": "DCE",
+        "futures_code": "a2605",
+        "trade_date": "20260105",
+        "direction": "volume",
+    }
+
+
+def test_auction_results_uses_v2_route_and_symbol_response_field():
+    records = [{"symbol": "000001.XSHE", "close": "10.6800", "open": "10.6800"}]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = client.auction_results(stock_code="000001.XSHE", as_dataframe=False)
+
+    assert rows == records
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/auction-results"
+    assert session.calls[0]["params"] == {"stock_code": "000001.XSHE"}
+
+
+def test_report_announcement_summary_unwraps_stock_fields():
+    summary = {
+        "announcement_id": "1225521898",
+        "stock_code": "600000",
+        "stock_name": "浦发银行",
+        "announcement_title": "2026年半年度报告",
+        "summary": "摘要",
+        "status": "summarized",
+    }
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": summary})])
+    client = FtshareClient(session=session)
+
+    result = client.report_announcement_summary(announcement_id="1225521898", as_dataframe=False)
+
+    assert result == summary
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/report-announcements/summary"
+    assert session.calls[0]["params"] == {"announcement_id": "1225521898"}
+
+
+@pytest.mark.parametrize(
+    ("method_name", "record"),
+    [
+        ("sw_industry_daily_metrics", {"industry_code": "801010.SI", "trade_date": "20261203", "pe_ttm": "12.34"}),
+        ("stock_unlock", {"stock_code": "600000.SH", "stock_name": "浦发银行", "unlock_date": "20261203", "holders": []}),
+        ("ths_hot_list", {"stock_code": "600000.SH", "stock_name": "浦发银行", "trade_date": "20261203"}),
+    ],
+)
+def test_documented_snake_case_response_fields_pass_through(method_name, record):
+    session = FakeSession([FakeResponse(payload=paginated_records([record]))])
+    client = FtshareClient(session=session)
+
+    rows = getattr(client, method_name)(as_dataframe=False)
+
+    assert rows == [record]
