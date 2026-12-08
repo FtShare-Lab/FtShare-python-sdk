@@ -17,6 +17,7 @@ from .apis import (
     SpotApiMixin,
     StockApiMixin,
     UsApiMixin,
+    UsdarkApiMixin,
 )
 from .base import DEFAULT_BASE_URL, BaseClient, get_base_url, set_base_url
 
@@ -25,6 +26,7 @@ class FtshareClient(
     StockApiMixin,
     HkApiMixin,
     UsApiMixin,
+    UsdarkApiMixin,
     IndexApiMixin,
     EtfApiMixin,
     FundApiMixin,

@@ -318,6 +318,10 @@ def test_index_description_list_all_pages_stops_on_short_page():
 
 def test_requested_endpoint_api_versions():
     expected_paths = {
+        "usdark_symbols": "api/v1/market/data/usdark/symbols",
+        "usdark_stock_intraday": "api/v4/market/data/usdark/stock-intraday",
+        "usdark_stock_candlesticks": "api/v1/market/data/usdark/stock-candlesticks",
+        "usdark_stock_minutes": "api/v2/market/data/usdark/stock_minutes",
         "hk_candlesticks": "api/v2/market/data/hk/hk-candlesticks",
         "stock_announcements": "api/v2/market/data/announcements/stock-announcements",
         "stock_prospectuses": "api/v2/market/data/announcements/stock-prospectuses",
@@ -384,6 +388,151 @@ def test_requested_endpoint_api_versions():
     }
 
     assert {name: ENDPOINTS[name].path for name in expected_paths} == expected_paths
+
+
+def test_usdark_symbols_forwards_filters_and_extracts_paginated_items():
+    items = [{"symbol": "AAOI", "market": "EQUITY", "has_data": True}]
+    payload = {
+        "code": 200,
+        "message": "success",
+        "data": {
+            "page": 1,
+            "page_size": 5,
+            "total_pages": 1,
+            "total_items": 1,
+            "items": items,
+        },
+    }
+    session = FakeSession([FakeResponse(payload=payload)])
+    client = FtshareClient(session=session)
+
+    rows = client.usdark_symbols(
+        page=1,
+        page_size=5,
+        market="EQUITY",
+        q="AA",
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/usdark/symbols"
+    assert session.calls[0]["params"] == {
+        "market": "EQUITY",
+        "q": "AA",
+        "page": 1,
+        "page_size": 5,
+    }
+    assert rows == items
+
+
+def test_usdark_symbols_enforces_200_row_page_size_cap():
+    client = FtshareClient(session=FakeSession([]))
+
+    with pytest.raises(ValueError, match="page_size must be between 1 and 200"):
+        client.usdark_symbols(page_size=201)
+
+
+def test_usdark_stock_intraday_forwards_query_and_extracts_points():
+    points = [{"symbol": "AAPL", "ts_ms": 1796543220000, "price": 346.04}]
+    session = FakeSession([
+        FakeResponse(payload={"code": 200, "message": "success", "data": points}),
+    ])
+    client = FtshareClient(session=session)
+
+    rows = client.usdark_stock_intraday(
+        symbol="AAPL",
+        range="Today",
+        days=1,
+        ts_ms=1796543220000,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/usdark/stock-intraday"
+    assert session.calls[0]["params"] == {
+        "symbol": "AAPL",
+        "range": "Today",
+        "days": 1,
+        "ts_ms": 1796543220000,
+    }
+    assert rows == points
+
+
+def test_usdark_stock_candlesticks_forwards_query_and_extracts_daily_candles():
+    candles = [{
+        "symbol": "AAPL",
+        "open": "346.96",
+        "close": "346",
+        "ts_millis_open": 1796486400000,
+        "ts_millis": 1796572799999,
+    }]
+    session = FakeSession([
+        FakeResponse(payload={"code": 200, "message": "success", "data": candles}),
+    ])
+    client = FtshareClient(session=session)
+
+    rows = client.usdark_stock_candlesticks(
+        symbol="AAPL",
+        interval_unit="day",
+        until_ts_millis=1796572800000,
+        since_ts_millis=1796400000000,
+        adjust_kind="none",
+        limit=5,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/usdark/stock-candlesticks"
+    assert session.calls[0]["params"] == {
+        "symbol": "AAPL",
+        "interval_unit": "day",
+        "until_ts_millis": 1796572800000,
+        "since_ts_millis": 1796400000000,
+        "adjust_kind": "none",
+        "limit": 5,
+    }
+    assert rows == candles
+
+
+def test_usdark_stock_minutes_forwards_query_and_preserves_grouped_items():
+    groups = [{
+        "symbol": "AAPL",
+        "name_cn": "苹果",
+        "total": 1,
+        "items": [{
+            "open": "346",
+            "high": "346",
+            "low": "346",
+            "close": "346",
+            "ts_millis_open": 1796543520000,
+            "ts_millis": 1796543579999,
+            "turnover": "20.76",
+            "volume": 0.06,
+        }],
+    }]
+    session = FakeSession([
+        FakeResponse(payload={"code": 200, "message": "success", "data": groups}),
+    ])
+    client = FtshareClient(session=session)
+
+    rows = client.usdark_stock_minutes(
+        symbol="AAPL",
+        since_ts_millis=1796486400000,
+        until_ts_millis=1796572800000,
+        interval_value=1,
+        adjust_kind="none",
+        limit=5,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/usdark/stock_minutes"
+    assert session.calls[0]["params"] == {
+        "symbol": "AAPL",
+        "since_ts_millis": 1796486400000,
+        "until_ts_millis": 1796572800000,
+        "interval_value": 1,
+        "adjust_kind": "none",
+        "limit": 5,
+    }
+    assert rows == groups
+    assert rows[0]["items"] == groups[0]["items"]
 
 
 def test_new_batch_endpoints_forward_symbols_as_comma_separated_string():

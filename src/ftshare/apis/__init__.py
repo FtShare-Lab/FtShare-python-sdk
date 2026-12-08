@@ -3,6 +3,7 @@
 from .stock import StockApiMixin
 from .hk import HkApiMixin
 from .us import UsApiMixin
+from .usdark import UsdarkApiMixin
 from .index import IndexApiMixin
 from .etf import EtfApiMixin
 from .fund import FundApiMixin
@@ -17,6 +18,7 @@ __all__ = [
     'StockApiMixin',
     'HkApiMixin',
     'UsApiMixin',
+    'UsdarkApiMixin',
     'IndexApiMixin',
     'EtfApiMixin',
     'FundApiMixin',
