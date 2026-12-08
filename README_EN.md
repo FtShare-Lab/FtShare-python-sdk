@@ -1,25 +1,25 @@
-# FTShare Python SDK
+# FtShare Python SDK
 
 [中文](README.md) | [English](README_EN.md)
 
-Official website: [FTShare](https://ftai.chat/). Explore the product and plans.
+Official website: [FtShare](https://ftai.chat/). Explore the product and plans.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![Tests](https://github.com/ftshare-lab/FTShare-python-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/ftshare-lab/FTShare-python-sdk/actions/workflows/ci.yml)
 
-`FTShare-python-sdk` is the Python access layer for FTShare financial data. It is designed for developers who need structured access to market data, financial data, macro data, funds, futures, and related financial datasets.
+`FTShare-python-sdk` is the Python access layer for FtShare financial data. It is designed for developers who need structured access to market data, financial data, macro data, funds, futures, and related financial datasets.
 
 The SDK provides a unified Python interface and returns pandas `DataFrame` objects by default, making it convenient for data analysis, quantitative research, financial application development, MCP tool wrapping, Skill building, and Agent-based investment research workflows.
 
-For international developers, this project can be understood as the **FTShare financial data Python SDK** for market data, quantitative research, MCP tools, Agent Skills, and AI finance workflows.
+For international developers, this project can be understood as the **FtShare financial data Python SDK** for market data, quantitative research, MCP tools, Agent Skills, and AI finance workflows.
 
-## Position in the FTShare Ecosystem
+## Position in the FtShare Ecosystem
 
-`FTShare-python-sdk` is the data access layer in the FTShare ecosystem. It connects to FTShare data services and provides a stable data foundation for MCP tools, Skills, quantitative research scripts, and Agent applications.
+`FTShare-python-sdk` is the data access layer in the FtShare ecosystem. It connects to FtShare data services and provides a stable data foundation for MCP tools, Skills, quantitative research scripts, and Agent applications.
 
 ```text
-FTShare Data Service
+FtShare Data Service
     ↓
 FTShare-python-sdk        # Python data access layer
     ├── FTShare-MCP        # MCP tool documentation and integration guide
@@ -376,27 +376,27 @@ src/ftshare/
   client.py            # FtshareClient composition and market_api factory
   config.py            # BASE_URL, default page size, global configuration
   dataframe.py         # pandas DataFrame conversion
-  endpoints/           # endpoint registries grouped by FTShare doc topic
+  endpoints/           # endpoint registries grouped by FtShare doc topic
   exceptions.py        # SDK exception types
   fields.py            # fields parsing and column selection
   pagination.py        # page/page_size/limit/max_pages validation
   response.py          # API business errors, records/items extraction, total page parsing
-  apis/                # API mixins grouped by FTShare doc topic
+  apis/                # API mixins grouped by FtShare doc topic
 ```
 
 ## Related Projects
 
-- [FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP): FTShare financial data MCP tool documentation and integration guide for Agent tool calls
-- [FTShare-skills](https://github.com/FTShare-Lab/FTShare-skills): FTShare Agent Skills repository for data-level Skills and investment research workflow Skills
+- [FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP): FtShare financial data MCP tool documentation and integration guide for Agent tool calls
+- [FTShare-skills](https://github.com/FTShare-Lab/FTShare-skills): FtShare Agent Skills repository for data-level Skills and investment research workflow Skills
 
 ## Community
 
-Chinese users are welcome to join the FTShare WeChat community group to discuss SDK usage, interface issues, data access, quantitative research, and Agent / MCP / Skill practices.
+Chinese users are welcome to join the FtShare WeChat community group to discuss SDK usage, interface issues, data access, quantitative research, and Agent / MCP / Skill practices.
 
-<img src="docs/assets/wechat-group-20261009.jpg" alt="FTShare WeChat community group" width="320" />
+<img src="docs/assets/wechat-group-20261009.jpg" alt="FtShare WeChat community group" width="320" />
 
 > **Community rules**:
-> - Discussions should be related to FTShare, financial data interfaces, the Python SDK, MCP, Skills, or Agent usage
+> - Discussions should be related to FtShare, financial data interfaces, the Python SDK, MCP, Skills, or Agent usage
 > - Advertising, promotion, and unrelated off-topic chat are not allowed
 > - For bugs, feature requests, and interface issues, please open a GitHub Issue first. The group is for quick discussion and follow-up context
 

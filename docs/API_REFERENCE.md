@@ -1,4 +1,4 @@
-# FTShare Python SDK API Reference
+# FtShare Python SDK API Reference
 
 本文档由 SDK 公开方法和 `ftshare.endpoints.ENDPOINTS` 生成。
 

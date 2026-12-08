@@ -63,14 +63,14 @@ def market_api(
     headers: Mapping[str, str] | None = None,
     api_key: str | None = None,
 ) -> FtshareClient:
-    """Create a synchronous FTShare market data API client.
+    """Create a synchronous FtShare market data API client.
 
     Args:
         base_url: Optional client-specific base URL. If omitted, the current
             package-level ``BASE_URL`` is used.
         timeout: Request timeout in seconds.
         headers: Optional headers applied to every request from this client.
-        api_key: Optional FTShare API key. Defaults to the ``FTSHARE_API_KEY``
+        api_key: Optional FtShare API key. Defaults to the ``FTSHARE_API_KEY``
             environment variable.
 
     Returns:

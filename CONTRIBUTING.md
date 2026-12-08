@@ -22,7 +22,7 @@ The unit test suite uses mocked HTTP and does not require network access:
 python3 -m pytest
 ```
 
-Real-API integration tests are skipped by default. To run them against a reachable FTShare service:
+Real-API integration tests are skipped by default. To run them against a reachable FtShare service:
 
 ```bash
 FTSHARE_RUN_INTEGRATION=1 python3 -m pytest tests/test_integration_market.py

@@ -10,7 +10,7 @@ class FtshareError(Exception):
 
 
 class FtshareHTTPError(FtshareError):
-    """Raised when the FTShare API returns a non-2xx HTTP status."""
+    """Raised when the FtShare API returns a non-2xx HTTP status."""
 
     def __init__(self, status_code: int, url: str, response_text: str) -> None:
         """Initialize an HTTP transport error.
@@ -56,4 +56,4 @@ class FtshareAPIError(FtshareError):
         self.message = message
         self.payload = payload
         detail = message or "API returned a non-zero business code"
-        super().__init__(f"FTShare API error {code}: {detail}")
+        super().__init__(f"FtShare API error {code}: {detail}")

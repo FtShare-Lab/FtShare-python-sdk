@@ -50,7 +50,7 @@ class BaseClient:
         base_url: API base URL. Defaults to ``DEFAULT_BASE_URL``.
         timeout: Request timeout in seconds.
         headers: Optional headers sent with every request.
-        api_key: Optional FTShare API key. Defaults to the ``FTSHARE_API_KEY``
+        api_key: Optional FtShare API key. Defaults to the ``FTSHARE_API_KEY``
             environment variable.
         session: Optional ``requests.Session``. Primarily useful for tests or
             for callers that need custom adapters.
@@ -493,7 +493,7 @@ class BaseClient:
 
     @classmethod
     def _extract_tabular(cls, payload: Any, unwrap_bare_data: bool = False) -> Any:
-        """Extract common row containers from FTShare response shapes."""
+        """Extract common row containers from FtShare response shapes."""
         return extract_tabular(payload, unwrap_bare_data=unwrap_bare_data)
 
     @staticmethod

@@ -1,4 +1,4 @@
-"""Response parsing helpers for FTShare API envelopes."""
+"""Response parsing helpers for FtShare API envelopes."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from .exceptions import FtshareAPIError
 def raise_for_api_error(payload: Any) -> None:
     """Raise ``FtshareAPIError`` when a business response reports failure.
 
-    FTShare responses commonly include ``code`` and ``message`` at the top
+    FtShare responses commonly include ``code`` and ``message`` at the top
     level. Most endpoints use ``0`` for success, while a few legacy-style
     envelopes use HTTP-like ``200``.
     """
@@ -20,7 +20,7 @@ def raise_for_api_error(payload: Any) -> None:
 
 
 def extract_tabular(payload: Any, unwrap_bare_data: bool = False) -> Any:
-    """Extract common row containers from FTShare response shapes.
+    """Extract common row containers from FtShare response shapes.
 
     Supported envelopes:
         - ``{"data": {"records": [...]}}``

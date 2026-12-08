@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 
 DEFAULT_BASE_URL = "https://market.ft.tech/gateway/"
-"""Default FTShare API base URL."""
+"""Default FtShare API base URL."""
 
 DEFAULT_MAX_PAGE_SIZE = 200
 """Default maximum page size used by paginated endpoints."""

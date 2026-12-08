@@ -1,4 +1,4 @@
-"""Public synchronous FTShare client assembled from ftshare-doc topic mixins."""
+"""Public synchronous FtShare client assembled from ftshare-doc topic mixins."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ class FtshareClient(
     ForexApiMixin,
     BaseClient,
 ):
-    """Synchronous client for all documented FTShare data endpoints.
+    """Synchronous client for all documented FtShare data endpoints.
 
     The class combines ftshare-doc topic mixins while keeping one public
     client surface. Users should continue to construct it via ``ftshare.market_api``.
@@ -49,14 +49,14 @@ def market_api(
     headers: Mapping[str, str] | None = None,
     api_key: str | None = None,
 ) -> FtshareClient:
-    """Create a synchronous FTShare market data API client.
+    """Create a synchronous FtShare market data API client.
 
     Args:
         base_url: Optional client-specific base URL. Defaults to the module
             base URL.
         timeout: Request timeout in seconds.
         headers: Optional headers sent with every request.
-        api_key: Optional FTShare API key. Defaults to the ``FTSHARE_API_KEY``
+        api_key: Optional FtShare API key. Defaults to the ``FTSHARE_API_KEY``
             environment variable.
 
     Returns:

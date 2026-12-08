@@ -23,7 +23,7 @@ KNOWN_SERVER_ISSUES: dict[str, str] = {}
 
 def _skip_unless_enabled() -> None:
     if os.getenv("FTSHARE_RUN_INTEGRATION") != "1":
-        pytest.skip("set FTSHARE_RUN_INTEGRATION=1 to call the real FTShare API")
+        pytest.skip("set FTSHARE_RUN_INTEGRATION=1 to call the real FtShare API")
 
 
 def _assert_success_with_data(payload: Any) -> None:

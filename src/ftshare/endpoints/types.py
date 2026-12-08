@@ -1,4 +1,4 @@
-"""Endpoint metadata types for FTShare market data."""
+"""Endpoint metadata types for FtShare market data."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 
 @dataclass(frozen=True)
 class Endpoint:
-    """Metadata for a single FTShare API endpoint."""
+    """Metadata for a single FtShare API endpoint."""
 
     name: str
     path: str | None
