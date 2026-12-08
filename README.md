@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FTShare-Lab/FTShare-python-sdk/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/release-v1.0.1-3563E9" alt="FtShare Python SDK v1.0.1"></a>
+  <a href="https://github.com/FtShare-Lab/FtShare-python-sdk/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/release-v1.0.1-3563E9" alt="FtShare Python SDK v1.0.1"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-111827" alt="Python 3.9 or later"></a>
-  <a href="https://github.com/FTShare-Lab/FTShare-python-sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-667085" alt="MIT License"></a>
+  <a href="https://github.com/FtShare-Lab/FtShare-python-sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-667085" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   <a href="https://ftai.chat/"><strong>FtShare 官网</strong></a>
   · <a href="https://ftai.chat/api-keys">获取 API Key</a>
   · <a href="https://ftai.chat/ftshare-gateway/doc">数据接口文档</a>
-  · <a href="https://github.com/FTShare-Lab/FTShare-python-sdk/issues">问题反馈</a>
+  · <a href="https://github.com/FtShare-Lab/FtShare-python-sdk/issues">问题反馈</a>
 </p>
 
 > [!IMPORTANT]
@@ -25,7 +25,7 @@
 
 ## 先看它能做什么
 
-`FTShare-python-sdk` 是 FtShare 的 Python 数据接入层。它将基础金融数据和 FtShare 特色因子统一成 Python 调用方式，默认返回 pandas `DataFrame`，可以直接进入分析、研究和应用开发流程。
+`FtShare-python-sdk` 是 FtShare 的 Python 数据接入层。它将基础金融数据和 FtShare 特色因子统一成 Python 调用方式，默认返回 pandas `DataFrame`，可以直接进入分析、研究和应用开发流程。
 
 <p align="center">
   <a href="https://ftai.chat/"><img src="./docs/assets/readme/ftshare-website.png" width="100%" alt="FtShare 官网首页，展示 FtShare 与 FtAi 双产品入口及金融数据能力"></a>
@@ -56,8 +56,8 @@ pip install --upgrade ftshare
 `pandas` 和 `requests` 等运行依赖会自动安装。如需本地开发，也可以从 GitHub 源码安装：
 
 ```bash
-git clone https://github.com/FTShare-Lab/FTShare-python-sdk.git
-cd FTShare-python-sdk
+git clone https://github.com/FtShare-Lab/FtShare-python-sdk.git
+cd FtShare-python-sdk
 pip install -e .
 ```
 
@@ -90,8 +90,8 @@ print(df.head())
 | 接入方式 | 适合场景 | 返回或调用形态 | 仓库 |
 |---|---|---|---|
 | **Python SDK** | Python 程序、数据分析、量化研究 | pandas `DataFrame`、Python rows、原始 JSON | 当前仓库 |
-| **MCP** | 支持 MCP 的 AI 客户端与 Agent | 标准 MCP 工具、结构化结果 | [FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP) |
-| **Skill** | Claude Code、Codex、OpenClaw 等 Agent 运行时 | 自然语言到数据接口的路由 | [FTShare-skill](https://github.com/FTShare-Lab/FTShare-skill) |
+| **MCP** | 支持 MCP 的 AI 客户端与 Agent | 标准 MCP 工具、结构化结果 | [FtShare-MCP](https://github.com/FtShare-Lab/FtShare-MCP) |
+| **Skill** | Claude Code、Codex、OpenClaw 等 Agent 运行时 | 自然语言到数据接口的路由 | [FtShare-skill](https://github.com/FtShare-Lab/FtShare-skill) |
 
 三种方式连接同一套 FtShare 金融数据服务。SDK 适合稳定编程，MCP 适合标准 Agent 工具调用，Skill 适合由 Agent 理解问题并选择数据接口。
 
@@ -193,8 +193,8 @@ from ftshare import (
 ## 开发与测试
 
 ```bash
-git clone https://github.com/FTShare-Lab/FTShare-python-sdk.git
-cd FTShare-python-sdk
+git clone https://github.com/FtShare-Lab/FtShare-python-sdk.git
+cd FtShare-python-sdk
 pip install -e ".[test]"
 python3 -m pytest
 ```
@@ -211,11 +211,11 @@ FTSHARE_RUN_INTEGRATION=1 python3 -m pytest tests/test_integration_market.py
 
 ## 社区与反馈
 
-- 使用问题与功能建议：[GitHub Issues](https://github.com/FTShare-Lab/FTShare-python-sdk/issues)
+- 使用问题与功能建议：[GitHub Issues](https://github.com/FtShare-Lab/FtShare-python-sdk/issues)
 - 正式产品与套餐：[FtShare](https://ftai.chat/)
 - API Key 管理：[账号中心](https://ftai.chat/api-keys)
-- MCP 接入：[FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP)
-- Agent Skill：[FTShare-skill](https://github.com/FTShare-Lab/FTShare-skill)
+- MCP 接入：[FtShare-MCP](https://github.com/FtShare-Lab/FtShare-MCP)
+- Agent Skill：[FtShare-skill](https://github.com/FtShare-Lab/FtShare-skill)
 
 ### 加入 FtShare 社区交流群
 

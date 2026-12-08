@@ -6,9 +6,9 @@ Official website: [FtShare](https://ftai.chat/). Explore the product and plans.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![Tests](https://github.com/ftshare-lab/FTShare-python-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/ftshare-lab/FTShare-python-sdk/actions/workflows/ci.yml)
+[![Tests](https://github.com/ftshare-lab/FtShare-python-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/ftshare-lab/FtShare-python-sdk/actions/workflows/ci.yml)
 
-`FTShare-python-sdk` is the Python access layer for FtShare financial data. It is designed for developers who need structured access to market data, financial data, macro data, funds, futures, and related financial datasets.
+`FtShare-python-sdk` is the Python access layer for FtShare financial data. It is designed for developers who need structured access to market data, financial data, macro data, funds, futures, and related financial datasets.
 
 The SDK provides a unified Python interface and returns pandas `DataFrame` objects by default, making it convenient for data analysis, quantitative research, financial application development, MCP tool wrapping, Skill building, and Agent-based investment research workflows.
 
@@ -16,13 +16,13 @@ For international developers, this project can be understood as the **FtShare fi
 
 ## Position in the FtShare Ecosystem
 
-`FTShare-python-sdk` is the data access layer in the FtShare ecosystem. It connects to FtShare data services and provides a stable data foundation for MCP tools, Skills, quantitative research scripts, and Agent applications.
+`FtShare-python-sdk` is the data access layer in the FtShare ecosystem. It connects to FtShare data services and provides a stable data foundation for MCP tools, Skills, quantitative research scripts, and Agent applications.
 
 ```text
 FtShare Data Service
     ↓
-FTShare-python-sdk        # Python data access layer
-    ├── FTShare-MCP        # MCP tool documentation and integration guide
+FtShare-python-sdk        # Python data access layer
+    ├── FtShare-MCP        # MCP tool documentation and integration guide
     ├── FTShare-skills     # Agent Skills and investment research workflows
     └── Developer Apps      # Data analysis, quantitative research, financial apps
 ```
@@ -44,8 +44,8 @@ pip install --upgrade ftshare
 For local development, clone this repository and install it in editable mode with test dependencies:
 
 ```bash
-git clone git@github.com:ftshare-lab/FTShare-python-sdk.git
-cd FTShare-python-sdk
+git clone git@github.com:ftshare-lab/FtShare-python-sdk.git
+cd FtShare-python-sdk
 pip install -e ".[test]"
 ```
 
@@ -386,8 +386,8 @@ src/ftshare/
 
 ## Related Projects
 
-- [FTShare-MCP](https://github.com/FTShare-Lab/FTShare-MCP): FtShare financial data MCP tool documentation and integration guide for Agent tool calls
-- [FTShare-skills](https://github.com/FTShare-Lab/FTShare-skills): FtShare Agent Skills repository for data-level Skills and investment research workflow Skills
+- [FtShare-MCP](https://github.com/FtShare-Lab/FtShare-MCP): FtShare financial data MCP tool documentation and integration guide for Agent tool calls
+- [FTShare-skills](https://github.com/FtShare-Lab/FTShare-skills): FtShare Agent Skills repository for data-level Skills and investment research workflow Skills
 
 ## Community
 
