@@ -4161,7 +4161,7 @@ Method: ``GET``.
 Documented endpoint: ``usdark_stock_intraday``.
 
 Args:
-    symbol: 暗盘标的代码，支持裸 base 代码或原生 USDT 合约代码 (type: string; required: Y).
+    symbol: 暗盘标的代码，如 AAPL (type: string; required: Y).
     range: Today（当日）或 FiveDays（当日及此前 4 个北京时间自然日），默认 FiveDays；days 存在时不生效 (type: string; required: N).
     days: 查询最近 1～5 个北京时间自然日，1 表示当日；优先于 range (type: integer; required: N).
     ts_ms: 分时输出过滤起点，Unix 毫秒时间戳（UTC 时间轴）；不影响当天累计成交量额，不能晚于当前时间 (type: integer; required: N).
@@ -4195,7 +4195,7 @@ Method: ``GET``.
 Documented endpoint: ``usdark_stock_candlesticks``.
 
 Args:
-    symbol: 暗盘标的代码，支持裸 base 代码或原生 USDT 合约代码 (type: string; required: Y).
+    symbol: 暗盘标的代码，如 AAPL (type: string; required: Y).
     interval_unit: 周期单位，一期仅支持 day，大小写不敏感 (type: string; required: Y).
     until_ts_millis: 查询终点，Unix 毫秒时间戳（UTC 时间轴），按北京时间自然日解释且包含终点日期 (type: integer; required: Y).
     since_ts_millis: 查询起点，Unix 毫秒时间戳（UTC 时间轴），按北京时间自然日解释；与 limit 至少提供一个 (type: integer; required: N).
@@ -4232,7 +4232,7 @@ Method: ``GET``.
 Documented endpoint: ``usdark_stock_minutes``.
 
 Args:
-    symbol: 暗盘标的代码，支持裸 base 代码或原生 USDT 合约代码 (type: string; required: Y).
+    symbol: 暗盘标的代码，如 AAPL (type: string; required: Y).
     since_ts_millis: 查询起点，Unix 毫秒时间戳（UTC 时间轴），按精确毫秒过滤 (type: integer; required: Y).
     until_ts_millis: 查询终点，Unix 毫秒时间戳（UTC 时间轴），按精确毫秒过滤 (type: integer; required: Y).
     interval_value: 分钟周期，支持 1、5、15、30、60，默认 1 (type: integer; required: N).
