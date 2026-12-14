@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- New US dark-pool endpoints: `usdark_symbols` (暗盘标的列表), `usdark_stock_intraday` (暗盘分时), `usdark_stock_candlesticks` (暗盘历史日K线), and `usdark_stock_minutes` (暗盘历史分钟K线), including pagination, intraday filtering, daily candles, and grouped minute-candle responses.
 - New stock endpoints: `auction_summary` (竞价汇总) for daily auction turnover and advance/decline summaries, and `abnormal_trading_details_full` (龙虎榜个股全量明细) for paginated reason-group records with nested top buyer/seller seats.
 - New sector knowledge endpoints: `sector_knowledge_facts` (板块事实检索) and `sector_knowledge_insights` (板块洞察检索) with keyword/expression, category, date, score and sort filters plus pagination; `sector_knowledge_sectors` (板块描述列表) and `sector_knowledge_search_options` (板块知识检索选项) for name and enum discovery.
 - New `futures_dominant_mapping` (期货主力合约映射) endpoint returning each exchange/variety's dominant contract for a trade date, with the `v1`–`v4` rule selection.

@@ -6,6 +6,7 @@ from .types import Endpoint
 from .stock import ENDPOINTS as STOCK_ENDPOINTS
 from .hk import ENDPOINTS as HK_ENDPOINTS
 from .us import ENDPOINTS as US_ENDPOINTS
+from .usdark import ENDPOINTS as USDARK_ENDPOINTS
 from .index import ENDPOINTS as INDEX_ENDPOINTS
 from .etf import ENDPOINTS as ETF_ENDPOINTS
 from .fund import ENDPOINTS as FUND_ENDPOINTS
@@ -21,6 +22,7 @@ ENDPOINTS: dict[str, Endpoint] = {}
 ENDPOINTS.update(STOCK_ENDPOINTS)
 ENDPOINTS.update(HK_ENDPOINTS)
 ENDPOINTS.update(US_ENDPOINTS)
+ENDPOINTS.update(USDARK_ENDPOINTS)
 ENDPOINTS.update(INDEX_ENDPOINTS)
 ENDPOINTS.update(ETF_ENDPOINTS)
 ENDPOINTS.update(FUND_ENDPOINTS)
