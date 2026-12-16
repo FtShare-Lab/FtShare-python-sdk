@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- New futures endpoint: `a50_realtime_minute_kline` (A50实时分钟K线, `GET /api/v4/market/data/a50-realtime-minute-kline`) for current SGX trading-day real-time minute K-lines.
 - New US dark-pool endpoints: `usdark_symbols` (暗盘标的列表), `usdark_stock_intraday` (暗盘分时), `usdark_stock_candlesticks` (暗盘历史日K线), and `usdark_stock_minutes` (暗盘历史分钟K线), including pagination, intraday filtering, daily candles, and grouped minute-candle responses.
 - New stock endpoints: `auction_summary` (竞价汇总) for daily auction turnover and advance/decline summaries, and `abnormal_trading_details_full` (龙虎榜个股全量明细) for paginated reason-group records with nested top buyer/seller seats.
 - New sector knowledge endpoints: `sector_knowledge_facts` (板块事实检索) and `sector_knowledge_insights` (板块洞察检索) with keyword/expression, category, date, score and sort filters plus pagination; `sector_knowledge_sectors` (板块描述列表) and `sector_knowledge_search_options` (板块知识检索选项) for name and enum discovery.
@@ -17,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New parsed research report endpoints: `parsed_stock_reports` / `parsed_industry_reports` list, `_preview` for content preview and `_download` for ZIP packages with `ETag` conditional download.
 
 ### Changed
+- `fut_wsr` and `fut_weekly_detail` now enforce the updated 4000-row `page_size` cap, and `eastmoney_futures_strange` documentation reflects the 13th `member_positions` panel.
 - `limit_ladder_daily`, `limit_ladder_summary`, `market_sentiment`, `hk_market_announcements`, and `hk_periodic_announcements` now use their documented `v1` routes.
 - Renamed request parameters to the current contracts: `futures_code` for `member_build_process`, `member_position_ranking`, `ft_limit`, and `fut_settle`; `stock_code` for the affected stock/AH endpoints; `board_code`/`index_code` for TDX boards; and `stock_name` for TDX constituents. `stk_surv`, `stk_shock`, and `stk_alert_broker` now enforce the documented 1000-row page cap.
 - Removed the unsupported `report_type` list filter from `parsed_stock_reports`; parsed stock/industry report URLs are now documented as relative paths that may be `null` in list rows, and previews include `analyst_names` and `page_count`.

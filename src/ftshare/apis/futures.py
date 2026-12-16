@@ -695,6 +695,7 @@ class FuturesApiMixin:
             limit=limit,
             all_pages=all_pages,
             max_pages=max_pages,
+            max_page_size=ENDPOINTS['fut_wsr'].max_page_size,
             raw=raw,
             fields=fields,
             as_dataframe=as_dataframe,
@@ -757,6 +758,7 @@ class FuturesApiMixin:
             limit=limit,
             all_pages=all_pages,
             max_pages=max_pages,
+            max_page_size=ENDPOINTS['fut_weekly_detail'].max_page_size,
             raw=raw,
             fields=fields,
             as_dataframe=as_dataframe,
@@ -1003,7 +1005,7 @@ class FuturesApiMixin:
         )
 
     def eastmoney_futures_strange(self, exchange: Any | None = None, variety: Any | None = None, contract: Any | None = None, trade_date: Any | None = None, *, raw: bool = False, fields: Sequence[str] | str | None = None, as_dataframe: bool = True, **kwargs: Any) -> Any:
-        """东方财富期货龙虎榜."""
+        """东方财富期货龙虎榜（含 12 个龙虎榜面板及第 13 个 ``member_positions`` 逐会员持仓明细面板）."""
         params = {'exchange': exchange, 'variety': variety, 'contract': contract, 'trade_date': trade_date}
         params.update(kwargs)
         return self._call_endpoint('eastmoney_futures_strange', raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
@@ -1061,3 +1063,43 @@ class FuturesApiMixin:
         params = {'trade_date': trade_date, 'rule_version': rule_version}
         params.update(kwargs)
         return self._call_endpoint('futures_dominant_mapping', raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+
+    def a50_realtime_minute_kline(
+        self,
+        futures_code: Any | None = None,
+        market_id: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """A50实时分钟K线.
+
+        Endpoint: ``api/v4/market/data/a50-realtime-minute-kline``.
+        Method: ``GET``.
+        Documented endpoint: ``a50_realtime_minute_kline``.
+
+        Args:
+            futures_code: 期货合约代码，品种代码加 4 位年月，例如 ``CN2612`` (type: string; required: Y).
+            market_id: 交易所编号，例如 ``8232``；省略时不限制 (type: integer; required: N).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
+            当前 SGX 交易日（北京时间当日 09:00 至次日 05:15）按分钟升序排列的
+            K 线数组，无记录时为空数组。
+        """
+        params = {'futures_code': futures_code, 'market_id': market_id}
+        params.update(kwargs)
+        return self._call_endpoint(
+            'a50_realtime_minute_kline',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )

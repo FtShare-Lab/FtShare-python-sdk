@@ -385,4 +385,5 @@ SPECIAL_CALLS.update({
     "sector_knowledge_insights": {"sector_name": "A股半导体", "sector_type": None, "market": "CN", "keyword": None, "keyword_expression": None, "insight_category": "产业景气研判", "start_date": "20260101", "end_date": "20261123", "min_influence_score": 60, "min_confidence": 0.8, "sort": "confidence", "page": 1, "page_size": 5},
     "sector_knowledge_sectors": {"market": "CN", "sector_type": None, "name_keyword": "半导体"},
     "sector_knowledge_search_options": {},
+    "a50_realtime_minute_kline": {"futures_code": "CN2612", "market_id": None},
 })

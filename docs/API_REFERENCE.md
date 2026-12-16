@@ -6,7 +6,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 272 |
+| SDK 方法总数 | 273 |
 
 ## 专题分布
 
@@ -19,7 +19,7 @@
 | 指数专题 | 16 | `ftshare.apis.index` | `ftshare.endpoints.index` |
 | ETF专题 | 17 | `ftshare.apis.etf` | `ftshare.endpoints.etf` |
 | 公募基金 | 18 | `ftshare.apis.fund` | `ftshare.endpoints.fund` |
-| 期货数据 | 23 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
+| 期货数据 | 24 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
 | 债券专题 | 9 | `ftshare.apis.bond` | `ftshare.endpoints.bond` |
 | 宏观经济 | 23 | `ftshare.apis.economic` | `ftshare.endpoints.economic` |
 | 大模型语料 | 13 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
@@ -278,6 +278,7 @@
 
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
+| [`a50_realtime_minute_kline`](#api-a50-realtime-minute-kline) | A50实时分钟K线 | `GET` | `api/v4/market/data/a50-realtime-minute-kline` | `futures_code`, `market_id` | `A50实时分钟K线.md` |
 | [`china_futures_base_data`](#api-china-futures-base-data) | 中国期货基础数据 | `GET` | `api/v1/market/data/futures/futures-base-data` | `trade_date`, `symbol` | `中国期货基础数据.md` |
 | [`china_futures_lists`](#api-china-futures-lists) | 中国期货列表 | `GET` | `api/v1/market/data/futures/futures-lists` | `trade_date` | `中国期货列表.md` |
 | [`eastmoney_futures_position`](#api-eastmoney-futures-position) | 东方财富期货持仓 | `GET` | `api/v1/market/data/eastmoney-futures-position` | `exchange`, `variety_code`, `contract_code`, `trade_date`, `start_date`, `end_date`, `member_name_abbr`, `page`, `page_size` | `东方财富期货持仓.md` |
@@ -5829,6 +5830,37 @@ Returns:
     ``as_dataframe=False``, raw JSON when ``raw=True``。服务端返回
     ``data`` 数组（``trade_date`` / ``exchange`` / ``variety`` /
     ``dominant_symbol`` / ``rule_version``），不分页。
+```
+
+<h4 id="api-a50-realtime-minute-kline"><code>a50_realtime_minute_kline</code></h4>
+
+- 接口名称：A50实时分钟K线
+- HTTP：`GET`
+- Path：`api/v4/market/data/a50-realtime-minute-kline`
+- 参数：`futures_code`, `market_id`
+- 来源文档：`A50实时分钟K线.md`
+- 原始接口：`a50_realtime_minute_kline`
+
+```text
+A50实时分钟K线.
+
+Endpoint: ``api/v4/market/data/a50-realtime-minute-kline``.
+Method: ``GET``.
+Documented endpoint: ``a50_realtime_minute_kline``.
+
+Args:
+    futures_code: 期货合约代码，品种代码加 4 位年月，例如 ``CN2612`` (type: string; required: Y).
+    market_id: 交易所编号，例如 ``8232``；省略时不限制 (type: integer; required: N).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
+    当前 SGX 交易日（北京时间当日 09:00 至次日 05:15）按分钟升序排列的
+    K 线数组，无记录时为空数组。
 ```
 
 <h4 id="api-futures-kline"><code>futures_kline</code></h4>
