@@ -2818,3 +2818,44 @@ def test_documented_snake_case_response_fields_pass_through(method_name, record)
     rows = getattr(client, method_name)(as_dataframe=False)
 
     assert rows == [record]
+
+
+def test_a50_realtime_minute_kline_calls_v4_endpoint():
+    bars = [
+        {
+            "futures_code": "CN2612",
+            "product_code": "CN",
+            "market_id": 8232,
+            "trade_date": 20261215,
+            "minute": "2026-12-15 09:01",
+            "ts_ms": 1797296460000,
+            "ts_open_ms": 1797296400000,
+            "open": "12596",
+            "high": "12604",
+            "low": "12588",
+            "close": "12591",
+            "turnover": "16413164",
+            "volume": 1303,
+        }
+    ]
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": bars})])
+    client = FtshareClient(session=session)
+
+    rows = client.a50_realtime_minute_kline(futures_code="CN2612", market_id=8232, as_dataframe=False)
+
+    assert rows == bars
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/a50-realtime-minute-kline"
+    assert session.calls[0]["params"] == {"futures_code": "CN2612", "market_id": 8232}
+
+
+@pytest.mark.parametrize("method_name", ["fut_wsr", "fut_weekly_detail"])
+def test_futures_wsr_and_weekly_allow_4000_and_reject_4001_page_size(method_name):
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    getattr(client, method_name)(page_size=4000, as_dataframe=False)
+
+    assert session.calls[0]["params"] == {"page_size": 4000}
+    with pytest.raises(ValueError, match="page_size must be between 1 and 4000"):
+        getattr(client, method_name)(page_size=4001)
+

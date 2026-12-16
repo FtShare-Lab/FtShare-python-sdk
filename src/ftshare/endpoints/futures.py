@@ -105,6 +105,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'doc_file': '期货仓单日报.md',
         'original_api': 'fut_wsr',
         'params': ('trade_date', 'start_date', 'end_date', 'symbol', 'exchange', 'page', 'page_size'),
+        'max_page_size': 4000,
     },
 
     'fut_weekly_detail': {
@@ -113,6 +114,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'doc_file': '期货主要品种交易周报.md',
         'original_api': 'fut_weekly_detail',
         'params': ('week', 'prd', 'start_week', 'end_week', 'exchange', 'page', 'page_size'),
+        'max_page_size': 4000,
     },
 
     'fut_settle': {
@@ -175,6 +177,13 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'doc_file': '期货主力合约映射.md',
         'original_api': 'futures_dominant_mapping',
         'params': ('trade_date', 'rule_version'),
+    },
+    'a50_realtime_minute_kline': {
+        'path': 'api/v4/market/data/a50-realtime-minute-kline',
+        'title': 'A50实时分钟K线',
+        'doc_file': 'A50实时分钟K线.md',
+        'original_api': 'a50_realtime_minute_kline',
+        'params': ('futures_code', 'market_id'),
     },
 
 })
