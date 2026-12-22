@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import inspect
 from pathlib import Path
 from typing import Any
@@ -136,3 +137,23 @@ def test_non_default_page_size_cap_is_forwarded_by_the_method():
         if {"page", "page_size"} <= set(endpoint.params) and endpoint.max_page_size != DEFAULT_MAX_PAGE_SIZE:
             source = inspect.getsource(getattr(FtshareClient, name))
             assert "max_page_size=" in source, name
+
+
+def test_endpoint_spec_dicts_have_no_duplicate_keys():
+    endpoints_dir = Path(__file__).parents[1] / "src" / "ftshare" / "endpoints"
+    duplicates = []
+
+    for path in sorted(endpoints_dir.glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Dict):
+                continue
+            seen = {}
+            for key in node.keys:
+                if not isinstance(key, ast.Constant) or not isinstance(key.value, str):
+                    continue
+                if key.value in seen:
+                    duplicates.append(f"{path.name}:{key.lineno}: {key.value!r}")
+                seen[key.value] = key.lineno
+
+    assert not duplicates, "Duplicate dictionary keys: " + ", ".join(duplicates)
