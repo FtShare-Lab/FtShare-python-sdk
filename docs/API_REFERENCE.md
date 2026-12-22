@@ -115,7 +115,7 @@
 | [`stock_comment_org_participate_em`](#api-stock-comment-org-participate-em) | 机构参与度 | `GET` | `api/v1/market/data/stock-comment/org-participate` | `symbol` | `机构参与度.md` |
 | [`stock_comment_score_em`](#api-stock-comment-score-em) | 千股千评评分 | `GET` | `api/v1/market/data/stock-comment/score` | `symbol` | `千股千评评分.md` |
 | [`stock_connect_members`](#api-stock-connect-members) | 互联互通成份 | `GET` | `api/v1/market/data/stock-connect-members` | `direction`, `channel`, `page`, `page_size` | `互联互通成份.md` |
-| [`stock_daec_stocks`](#api-stock-daec-stocks) | A股行情列表 | `GET` | `api/v1/market/data/daec/stocks/{board}` | `board`, `page`, `page_size`, `filter`, `order_by` | `A股行情列表.md` |
+| [`stock_daec_stocks`](#api-stock-daec-stocks) | A股实时行情列表（DAEC） | `GET` | `api/v1/market/data/daec/stocks/{board}` | `board`, `page`, `page_size`, `filter`, `order_by` | `A股行情列表.md` |
 | [`stock_description`](#api-stock-description) | 股票基础信息 | `GET` | `api/v1/market/data/stock-description` | `symbol_id`, `page`, `page_size` | `股票基础信息.md` |
 | [`stock_dividends`](#api-stock-dividends) | 股票分红记录 | `GET` | `api/v1/market/data/stock-dividends` | `symbol`, `since_date`, `until_date`, `page`, `page_size` | `股票分红记录.md` |
 | [`stock_factor`](#api-stock-factor) | 股票技术面因子 | `GET` | `api/v2/market/data/stock-factor` | `symbol`, `trade_date`, `category` | `股票技术面因子.md` |
@@ -142,7 +142,7 @@
 | [`stock_pledge_detail`](#api-stock-pledge-detail) | 股权质押明细 | `GET` | `api/v1/market/data/pledge/pledge-detail` | `stock_code`, `is_last`, `page`, `page_size` | `股权质押明细.md` |
 | [`stock_prev_close`](#api-stock-prev-close) | 标的昨收价 | `GET` | `api/v1/market/data/daec/history/prev-closes` | `symbol`, `since`, `until` | `标的昨收价.md` |
 | [`stock_realtime_day_kline`](#api-stock-realtime-day-kline) | 股票实时日K线 | `GET` | `api/v4/market/data/stock-realtime-day-kline` | `symbols` | `股票实时日K线.md` |
-| [`stock_realtime_list`](#api-stock-realtime-list) | A股行情列表 | `GET` | `api/v1/market/data/stock-list/{board}` | `board`, `page`, `page_size` | `A股行情列表.md` |
+| [`stock_realtime_list`](#api-stock-realtime-list) | A股固定板块股票列表 | `GET` | `api/v1/market/data/stock-list/{board}` | `board`, `page`, `page_size` | `A股行情列表.md` |
 | [`stock_realtime_minute_kline`](#api-stock-realtime-minute-kline) | 股票实时分钟K线 | `GET` | `api/v4/market/data/stock-realtime-minute-kline` | `symbols` | `股票实时分钟K线.md` |
 | [`stock_share`](#api-stock-share) | 股本 | `GET` | `api/v2/market/data/share/get-stock-share` | `stock_code`, `date`, `date_type`, `page`, `page_size` | `股本.md` |
 | [`stock_share_chg`](#api-stock-share-chg) | 股东增减持 | `GET` | `api/v1/market/data/holder/stock-share-chg` | `stock_code`, `is_last`, `page`, `page_size` | `股东增减持.md` |
@@ -2369,7 +2369,7 @@ Returns:
 
 <h4 id="api-stock-daec-stocks"><code>stock_daec_stocks</code></h4>
 
-- 接口名称：A股行情列表
+- 接口名称：A股实时行情列表（DAEC）
 - HTTP：`GET`
 - Path：`api/v1/market/data/daec/stocks/{board}`
 - 参数：`board`, `page`, `page_size`, `filter`, `order_by`
@@ -2377,7 +2377,7 @@ Returns:
 - 原始接口：`stock_daec_stocks`
 
 ```text
-A股行情列表（DAEC 全字段族）.
+A股实时行情列表（DAEC 全字段族）.
 
 Endpoint: ``api/v1/market/data/daec/stocks/{board}``.
 Method: ``GET``.
@@ -3159,7 +3159,7 @@ Returns:
 
 <h4 id="api-stock-realtime-list"><code>stock_realtime_list</code></h4>
 
-- 接口名称：A股行情列表
+- 接口名称：A股固定板块股票列表
 - HTTP：`GET`
 - Path：`api/v1/market/data/stock-list/{board}`
 - 参数：`board`, `page`, `page_size`
@@ -3167,14 +3167,14 @@ Returns:
 - 原始接口：`stock_realtime_list`
 
 ```text
-A股行情列表（stock-list 实时行情族）.
+A股固定板块股票列表（star/chi-next/new）.
 
 Endpoint: ``api/v1/market/data/stock-list/{board}``.
 Method: ``GET``.
 Documented endpoint: ``stock_realtime_list``.
 
 Args:
-    board: 板块路径参数，如 chi-next / star / new (type: string; required: Y).
+    board: 固定板块路径参数，仅支持 star / chi-next / new (type: string; required: Y).
     page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
     page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
     limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.

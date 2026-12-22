@@ -490,7 +490,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
     },
     'stock_daec_stocks': {
         'path': 'api/v1/market/data/daec/stocks/{board}',
-        'title': 'A股行情列表',
+        'title': 'A股实时行情列表（DAEC）',
         'doc_file': 'A股行情列表.md',
         'original_api': 'stock_daec_stocks',
         'params': ('board', 'page', 'page_size', 'filter', 'order_by'),
@@ -498,7 +498,7 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
     },
     'stock_realtime_list': {
         'path': 'api/v1/market/data/stock-list/{board}',
-        'title': 'A股行情列表',
+        'title': 'A股固定板块股票列表',
         'doc_file': 'A股行情列表.md',
         'original_api': 'stock_realtime_list',
         'params': ('board', 'page', 'page_size'),
@@ -727,14 +727,6 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'doc_file': '涨停对外归因报告.md',
         'original_api': 'limit_up_public_report',
         'params': ('date', 'security_code'),
-    },
-
-    'limit_up_briefs': {
-        'path': 'api/v3/market/data/limit-up-reports/briefs',
-        'title': '涨停简报',
-        'doc_file': '涨停简报.md',
-        'original_api': 'limit_up_briefs',
-        'params': ('date',),
     },
 
     'ths_hot_list': {

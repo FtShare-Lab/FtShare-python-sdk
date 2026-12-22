@@ -1189,6 +1189,28 @@ def test_stock_market_list_families_format_board_path_parameters():
         assert session.calls[0]["params"] == expected_params
 
 
+@pytest.mark.parametrize("board", ["star", "chi-next", "new"])
+def test_stock_realtime_list_accepts_each_fixed_board(board):
+    session = FakeSession([FakeResponse(payload={"items": [], "total_pages": 0, "total_items": 0})])
+    client = FtshareClient(session=session)
+
+    client.stock_realtime_list(board=board, as_dataframe=False)
+
+    assert session.calls[0]["url"] == f"https://market.ft.tech/gateway/api/v1/market/data/stock-list/{board}"
+
+
+@pytest.mark.parametrize("board", [None, "", "all", "xshg", "STAR"])
+def test_stock_realtime_list_rejects_unknown_boards_before_request(board):
+    session = FakeSession([])
+    client = FtshareClient(session=session)
+
+    with pytest.raises(ValueError, match="board must be one of"):
+        client.stock_realtime_list(board=board, as_dataframe=False)
+
+    assert session.calls == []
+
+
+
 def test_endpoint_default_returns_dataframe_from_records():
     session = FakeSession([FakeResponse(payload=paginated_records([{"symbol": "000001.SZ"}]))])
     client = FtshareClient(session=session)
