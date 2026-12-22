@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 
-DEFAULT_BASE_URL = "https://market.ft.tech/gateway/"
+DEFAULT_BASE_URL = "https://ftai.chat/ftshare-gateway/"
 """Default FtShare API base URL."""
 
 DEFAULT_MAX_PAGE_SIZE = 200

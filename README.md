@@ -120,7 +120,7 @@ market = ft.market_api(api_key="your_api_key", timeout=20)
 
 ```python
 market = ft.market_api(
-    base_url="https://market.ft.tech/gateway/",
+    base_url="https://ftai.chat/ftshare-gateway/",
     timeout=20,
 )
 ```

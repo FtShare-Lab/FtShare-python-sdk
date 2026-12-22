@@ -129,9 +129,9 @@ def test_new_endpoints_forward_documented_parameters():
     client.stk_status_change(trade_code="000001.SZ", change_date="20200101", change_type="上市", as_dataframe=False)
     client.nth_trade_date(n=5, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/eastmoney-us-stock-list"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/eastmoney-us-stock-list"
     assert session.calls[0]["params"] == {"refresh": "true", "page": 1, "page_size": 5}
-    assert session.calls[1]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/holder/stock-ggcg-em"
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/holder/stock-ggcg-em"
     assert session.calls[1]["params"] == {"symbol": "股东增持", "page": 1, "page_size": 5}
     assert session.calls[2]["params"] == {"trade_code": "000001.SZ", "start_date": "20200101", "end_date": "20201231"}
     assert session.calls[3]["params"] == {"trade_code": "000001.SZ", "change_date": "20200101", "change_type": "上市"}
@@ -150,7 +150,7 @@ def test_stock_st_history_forwards_documented_parameters():
     rows = client.stock_st_history(symbol="600735.SH,000004.SZ", as_dataframe=False)
     client.stock_st_history(symbol="000004.SZ", st_type="退市整理期", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/stock-st-history"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/stock-st-history"
     assert session.calls[0]["params"] == {"symbol": "600735.SH,000004.SZ"}
     assert rows == [{"symbol": "600735.SH", "st_type": "ST"}]
     assert session.calls[1]["params"] == {"symbol": "000004.SZ", "st_type": "退市整理期"}
@@ -211,30 +211,30 @@ def test_package_base_url_assignment_is_used_by_market_api():
 
 def test_url_join_and_none_params_are_filtered():
     session = FakeSession([FakeResponse(payload={"items": [], "total_pages": 0, "total_items": 0})])
-    client = FtshareClient(base_url="https://market.ft.tech/gateway/", session=session)
+    client = FtshareClient(base_url="https://ftai.chat/ftshare-gateway/", session=session)
 
     client.stk_limit(symbol="000001.SZ", trade_date=None, page=1)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/stk-limit"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/stk-limit"
     assert session.calls[0]["params"] == {"symbol": "000001.SZ", "page": 1}
 
 
 def test_data_prefix_is_not_duplicated():
     session = FakeSession([FakeResponse(payload={})])
-    client = FtshareClient(base_url="https://market.ft.tech/gateway/", session=session)
+    client = FtshareClient(base_url="https://ftai.chat/ftshare-gateway/", session=session)
 
     client.get("/data/api/v1/market/data/demo")
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/demo"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/demo"
 
 
 def test_gateway_prefix_is_not_duplicated():
     session = FakeSession([FakeResponse(payload={})])
-    client = FtshareClient(base_url="https://market.ft.tech/gateway/", session=session)
+    client = FtshareClient(base_url="https://ftai.chat/ftshare-gateway/", session=session)
 
     client.get("/gateway/api/v1/market/data/demo")
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/demo"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/demo"
 
 
 def test_get_defaults_to_extracted_records():
@@ -283,7 +283,7 @@ def test_index_description_list_extracts_index_descriptions_rows():
 
     df = client.index_description_list(page=1, page_size=2)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/index/index_description"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/index/index_description"
     assert session.calls[0]["params"] == {"page": 1, "page_size": 2}
     assert df.to_dict("records") == [
         {"index_code": "000001", "index_orig": "中证指数"},
@@ -420,7 +420,7 @@ def test_usdark_symbols_forwards_filters_and_extracts_paginated_items():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/usdark/symbols"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/usdark/symbols"
     assert session.calls[0]["params"] == {
         "market": "EQUITY",
         "q": "AA",
@@ -452,7 +452,7 @@ def test_usdark_stock_intraday_forwards_query_and_extracts_points():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/usdark/stock-intraday"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v4/market/data/usdark/stock-intraday"
     assert session.calls[0]["params"] == {
         "symbol": "AAPL",
         "range": "Today",
@@ -485,7 +485,7 @@ def test_usdark_stock_candlesticks_forwards_query_and_extracts_daily_candles():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/usdark/stock-candlesticks"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/usdark/stock-candlesticks"
     assert session.calls[0]["params"] == {
         "symbol": "AAPL",
         "interval_unit": "day",
@@ -528,7 +528,7 @@ def test_usdark_stock_minutes_forwards_query_and_preserves_grouped_items():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/usdark/stock_minutes"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/usdark/stock_minutes"
     assert session.calls[0]["params"] == {
         "symbol": "AAPL",
         "since_ts_millis": 1796486400000,
@@ -628,7 +628,7 @@ def test_new_batch_endpoints_forward_symbols_as_comma_separated_string():
 
         getattr(client, method_name)(symbols=symbols, as_dataframe=False, **kwargs)
 
-        assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS[method_name].path
+        assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS[method_name].path
         assert session.calls[0]["params"] == {"symbols": expected_symbols, **kwargs}
 
     session = FakeSession([FakeResponse(payload=[])])
@@ -645,7 +645,7 @@ def test_eastmoney_etf_flow_allows_page_size_up_to_1000():
 
     client.eastmoney_etf_flow(page=1, page_size=1000, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/eastmoney-etf-flow"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/eastmoney-etf-flow"
     assert session.calls[0]["params"] == {"page": 1, "page_size": 1000}
 
     with pytest.raises(ValueError, match="page_size must be between 1 and 1000"):
@@ -661,7 +661,7 @@ def test_stock_minute_seal_forwards_documented_parameters():
 
     client.stock_minute_seal(trade_date="20260923", symbol="600825.SH", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/stock-minute-seal"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/stock-minute-seal"
     assert session.calls[0]["params"] == {"trade_date": "20260923", "symbol": "600825.SH"}
 
     client.stock_minute_seal(trade_date="20260923", as_dataframe=False)
@@ -681,7 +681,7 @@ def test_stock_description_uses_paginated_route_and_filters():
     )
 
     assert rows == [{"symbol": "600000.SH"}]
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/stock-description"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/stock-description"
     assert session.calls[0]["params"] == {
         "symbol_id": "600000.SH",
         "page": 1,
@@ -737,7 +737,7 @@ def test_endpoint_methods_map_to_expected_paths(method_name, kwargs):
 
     getattr(client, method_name)(**kwargs)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS[method_name].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS[method_name].path
 
 
 def test_all_documented_endpoints_are_available_as_client_methods():
@@ -788,7 +788,7 @@ def test_news_reaction_snapshot_forwards_filters_and_extracts_records():
         page_size=5,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["news_reaction_snapshot"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["news_reaction_snapshot"].path
     assert "json" not in session.calls[0]
     assert session.calls[0]["params"] == {
         "symbol": "600519.SH",
@@ -810,7 +810,7 @@ def test_eastmoney_sector_flow_forwards_board_parameters():
 
     client.eastmoney_sector_flow(board_code="BK0488", board_type="industry", board_level=2, page=1, page_size=5)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["eastmoney_sector_flow"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["eastmoney_sector_flow"].path
     assert session.calls[0]["params"] == {"board_code": "BK0488", "board_type": "industry", "board_level": 2, "page": 1, "page_size": 5}
 
 
@@ -821,7 +821,7 @@ def test_margin_trading_details_forwards_range_query():
     rows = client.margin_trading_details(start_date="20260601", end_date="20260623", stock="600000.SH", page=1, page_size=5, as_dataframe=False)
 
     assert rows == [{"symbol": "600000.SH"}]
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["margin_trading_details"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["margin_trading_details"].path
     assert session.calls[0]["params"] == {"start_date": "20260601", "end_date": "20260623", "stock": "600000.SH", "page": 1, "page_size": 5}
 
     session = FakeSession([FakeResponse(payload=paginated_records([{"symbol": "000001.SZ"}]))])
@@ -868,7 +868,7 @@ def test_new_etf_document_endpoints_forward_documented_parameters():
 
         getattr(client, method_name)(as_dataframe=False, **kwargs)
 
-        assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS[method_name].path
+        assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS[method_name].path
         assert session.calls[0]["params"] == expected_params
 
 
@@ -886,7 +886,7 @@ def test_etf_announcements_download_writes_pdf_and_returns_path(tmp_path):
     assert saved == str(expected)
     assert expected.read_bytes() == pdf
     assert session.calls[0]["url"] == (
-        "https://market.ft.tech/gateway/api/v2/market/data/announcements/etf-announcements/" + ANNOUNCEMENT_HASH
+        "https://ftai.chat/ftshare-gateway/api/v2/market/data/announcements/etf-announcements/" + ANNOUNCEMENT_HASH
     )
     assert session.calls[0]["params"] is None
 
@@ -902,7 +902,7 @@ def test_stock_announcements_download_creates_missing_directory(tmp_path):
     assert saved == str(save_dir / f"{ANNOUNCEMENT_HASH}.pdf")
     assert (save_dir / f"{ANNOUNCEMENT_HASH}.pdf").read_bytes() == pdf
     assert session.calls[0]["url"] == (
-        "https://market.ft.tech/gateway/api/v2/market/data/announcements/stock-announcements/" + ANNOUNCEMENT_HASH
+        "https://ftai.chat/ftshare-gateway/api/v2/market/data/announcements/stock-announcements/" + ANNOUNCEMENT_HASH
     )
 
 
@@ -986,7 +986,7 @@ def test_ashare_news_sentiment_factors_forwards_date_and_date_range():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["ashare_news_sentiment_factors"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["ashare_news_sentiment_factors"].path
     assert session.calls[0]["params"] == {"trade_code": "600000.SH", "date": "20261117", "page": 1, "page_size": 5}
     assert rows == records
     assert session.calls[1]["params"] == {"trade_code": "600000.SH", "start_date": "20261112", "end_date": "20261113"}
@@ -1020,7 +1020,7 @@ def test_ashare_rating_factor_snapshot_paginates_with_documented_500_cap():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["ashare_rating_factor_snapshot"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["ashare_rating_factor_snapshot"].path
     assert session.calls[0]["params"] == {"date": "20261117", "top_k": 5, "page": 2, "page_size": 500}
     assert rows == records
     with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
@@ -1040,7 +1040,7 @@ def test_futures_kline_batch_and_realtime_day_kline_forward_symbols_list():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/futures/kline/batch"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/futures/kline/batch"
     assert session.calls[0]["params"] == {
         "symbols": "A2611.DCE,M2611.DCE",
         "interval": "daily",
@@ -1054,7 +1054,7 @@ def test_futures_kline_batch_and_realtime_day_kline_forward_symbols_list():
 
     client.futures_realtime_day_kline(symbols=["A2611.DCE", "CU2611.SHF"], as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/futures-realtime-day-kline"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v4/market/data/futures-realtime-day-kline"
     assert session.calls[0]["params"] == {"symbols": "A2611.DCE,CU2611.SHF"}
 
 
@@ -1071,7 +1071,7 @@ def test_futures_minutes_forwards_symbols_for_batch_queries():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/futures_minutes"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/futures_minutes"
     assert session.calls[0]["params"] == {
         "symbols": "A2611.DCE,CU2611.SHF",
         "interval": "5min",
@@ -1165,7 +1165,7 @@ def test_search_uses_public_path_without_trailing_slash_and_q_param():
     rows = client.search(query="maotai", limit=1, as_dataframe=False)
 
     assert rows == [{"symbol": "600519.SH"}]
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/security/search/"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/security/search/"
     assert session.calls[0]["params"] == {"q": "maotai", "limit": 1}
 
 
@@ -1191,7 +1191,7 @@ def test_stock_market_list_families_format_board_path_parameters():
 
         getattr(client, method_name)(**kwargs)
 
-        assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + path
+        assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + path
         assert session.calls[0]["params"] == expected_params
 
 
@@ -1202,7 +1202,7 @@ def test_stock_realtime_list_accepts_each_fixed_board(board):
 
     client.stock_realtime_list(board=board, as_dataframe=False)
 
-    assert session.calls[0]["url"] == f"https://market.ft.tech/gateway/api/v1/market/data/stock-list/{board}"
+    assert session.calls[0]["url"] == f"https://ftai.chat/ftshare-gateway/api/v1/market/data/stock-list/{board}"
 
 
 @pytest.mark.parametrize("board", [None, "", "all", "xshg", "STAR"])
@@ -1551,7 +1551,7 @@ def test_etf_candlesticks_uses_get_query_params():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/etf-candlesticks"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/etf-candlesticks"
     assert session.calls[0]["params"] == {
         "symbol": "510300.XSHG",
         "interval_unit": "Day",
@@ -1571,7 +1571,7 @@ def test_convertible_bond_candlesticks_uses_get_query_params():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/convertible-bond-candlesticks"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/convertible-bond-candlesticks"
     assert session.calls[0]["params"] == {
         "symbol": "113027.XSHG",
         "interval_unit": "Day",
@@ -1610,7 +1610,7 @@ def test_convertible_bond_kline_family_forwards_documented_parameters():
 
         getattr(client, method_name)(as_dataframe=False, **kwargs)
 
-        assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + path
+        assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + path
         assert session.calls[0]["params"] == kwargs
 
     session = FakeSession([FakeResponse(payload=grouped)])
@@ -1645,7 +1645,7 @@ def test_stock_intraday_forwards_range_days_and_ts_ms():
     client.stock_intraday(symbol="600000.SH", range="Today", as_dataframe=False)
     client.stock_intraday(symbol="600000.SH", days=3, ts_ms=1789522200000, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/stock-intraday"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v4/market/data/stock-intraday"
     assert session.calls[0]["params"] == {"symbol": "600000.SH", "range": "Today"}
     assert session.calls[1]["params"] == {"symbol": "600000.SH", "days": 3, "ts_ms": 1789522200000}
 
@@ -1662,7 +1662,7 @@ def test_stock_prospectuses_supports_stock_and_date_modes():
     client.stock_prospectuses(stock_code="600000.SH", page=1, page_size=500, as_dataframe=False)
     client.stock_prospectuses(start_date="20061114", end_date="20061114", page=1, page_size=500, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/stock-prospectuses"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/announcements/stock-prospectuses"
     assert session.calls[0]["params"] == {"stock_code": "600000.SH", "page": 1, "page_size": 500}
     assert session.calls[1]["params"] == {"start_date": "20061114", "end_date": "20061114", "page": 1, "page_size": 500}
 
@@ -1688,7 +1688,7 @@ def test_index_candlesticks_uses_get_query_params():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/index-candlesticks"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/index-candlesticks"
     assert session.calls[0]["params"] == {
         "symbol": "000300.XSHG",
         "interval_unit": "Day",
@@ -1702,7 +1702,7 @@ def test_limit_event_timeline_3s_forwards_symbol_and_trade_date():
 
     client.limit_event_timeline_3s(symbol="000504.XSHE", trade_date="20260713", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/limit-event-timeline-3s"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/limit-event-timeline-3s"
     assert session.calls[0]["params"] == {"symbol": "000504.XSHE", "trade_date": "20260713"}
 
 
@@ -1712,7 +1712,7 @@ def test_supply_chain_industry_names_calls_route_without_params():
 
     result = client.supply_chain_industry_names(as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/supply-chain/industry-names"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/supply-chain/industry-names"
     assert session.calls[0]["params"] == {}
     assert result == ["3D打印", "3D打印材料"]
 
@@ -1723,7 +1723,7 @@ def test_stock_filter_forwards_symbol_param():
 
     client.stock_filter(symbol="600519.SH", page=1, page_size=5, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/stock-list/filter"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/stock-list/filter"
     assert session.calls[0]["params"]["symbol"] == "600519.SH"
     assert "board" not in session.calls[0]["params"]
     assert "listing_date_since" not in session.calls[0]["params"]
@@ -1735,7 +1735,7 @@ def test_stock_float_holders_forwards_is_last_paging():
 
     client.stock_float_holders(is_last=True, page=1, page_size=5, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/holder/stock-holder-ften"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/holder/stock-holder-ften"
     assert session.calls[0]["params"]["is_last"] == "true"
 
 
@@ -1745,7 +1745,7 @@ def test_stock_share_chg_forwards_is_last_paging():
 
     client.stock_share_chg(is_last=True, page=1, page_size=5, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/holder/stock-share-chg"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/holder/stock-share-chg"
     assert session.calls[0]["params"]["is_last"] == "true"
 
 
@@ -1755,7 +1755,7 @@ def test_stock_share_forwards_date_type_and_full_market_pagination():
 
     client.stock_share(date="20261012", date_type="end_date", page=1, page_size=5, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/share/get-stock-share"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/share/get-stock-share"
     assert session.calls[0]["params"] == {"date": "20261012", "date_type": "end_date", "page": 1, "page_size": 5}
 
 
@@ -1793,7 +1793,7 @@ def test_stock_factor_forwards_symbol_date_and_category():
 
     client.stock_factor(symbol="000001.SZ", trade_date="20261012", category="trend", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/stock-factor"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/stock-factor"
     assert session.calls[0]["params"] == {"symbol": "000001.SZ", "trade_date": "20261012", "category": "trend"}
 
 
@@ -1803,7 +1803,7 @@ def test_stk_code_change_timeline_hits_documented_path_and_extracts_data():
 
     rows = client.stk_code_change_timeline(as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/stk_code_change_timeline"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/stk_code_change_timeline"
     assert session.calls[0]["params"] == {}
     assert rows == [{"stock_name": "上海医药", "new_code": "601607", "market": "SH"}]
 
@@ -1814,7 +1814,7 @@ def test_ths_industry_constituents_forwards_filters_and_pagination():
 
     client.ths_industry_constituents(industry_name="证券", page=1, page_size=1000, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/ths-industry-constituents"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/ths-industry-constituents"
     assert session.calls[0]["params"] == {"industry_name": "证券", "page": 1, "page_size": 1000}
 
 
@@ -1829,7 +1829,7 @@ def test_fund_basicinfo_paginated_with_fund_code():
 
     rows = client.fund_basicinfo(fund_code="110011", page=1, page_size=500, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-basicinfo"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-basicinfo"
     assert session.calls[0]["params"] == {"fund_code": "110011", "page": 1, "page_size": 500}
     assert rows == [{"fund_code": "110011", "fund_name": "易方达优质精选混合(QDII)"}]
 
@@ -1850,7 +1850,7 @@ def test_fund_cal_return_forwards_fund_code_and_cal_type():
 
     client.fund_cal_return(fund_code="110011", cal_type="1M", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-cal-return"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-cal-return"
     assert session.calls[0]["params"] == {"fund_code": "110011", "cal-type": "1M"}
 
 
@@ -1875,7 +1875,7 @@ def test_fund_share_forwards_paginated_params():
     client.fund_share(fund_code="000001", stati_perd="日", start_date=20260101, end_date=20260717,
                      page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-share"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-share"
     assert session.calls[0]["params"] == {
         "fund_code": "000001",
         "stati_perd": "日",
@@ -1892,7 +1892,7 @@ def test_fund_company_paginated_filter():
 
     client.fund_company(fund_company="华夏基金", page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-company"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-company"
     assert session.calls[0]["params"]["fund_company"] == "华夏基金"
 
 
@@ -1903,7 +1903,7 @@ def test_fund_net_value_performance_interval_params():
     client.fund_net_value_performance(fund_code="000001", start_date=20260101, end_date=20260717,
                                        page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-net-value-performance"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-net-value-performance"
     assert session.calls[0]["params"]["start_date"] == 20260101
 
 
@@ -1913,7 +1913,7 @@ def test_fund_net_value_paginated():
 
     client.fund_net_value(fund_code="000001", nav_date=20260717, page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-net-value"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-net-value"
     assert session.calls[0]["params"]["nav_date"] == 20260717
 
 
@@ -1924,7 +1924,7 @@ def test_fund_classification_single_object():
 
     client.fund_classification(fund_code="000001", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-classification"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-classification"
     assert session.calls[0]["params"]["fund_code"] == "000001"
 
 
@@ -1934,7 +1934,7 @@ def test_fund_list_paginated_filter():
 
     client.fund_list(fund_type="股票型", page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-list"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-list"
     assert session.calls[0]["params"]["fund_type"] == "股票型"
 
 
@@ -1944,7 +1944,7 @@ def test_fund_portfolio_paginated():
 
     client.fund_portfolio(fund_code="000001", report_date=20260331, page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-portfolio"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-portfolio"
     assert session.calls[0]["params"]["report_date"] == 20260331
 
 
@@ -1954,7 +1954,7 @@ def test_fund_holder_structure_array_response():
 
     client.fund_holder_structure(fund_code="000001", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-holder-structure"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-holder-structure"
     assert session.calls[0]["params"]["fund_code"] == "000001"
 
 
@@ -1965,7 +1965,7 @@ def test_fund_new_found_paginated():
     client.fund_new_found(start_date=20260101, end_date=20260717, fund_type="混合型",
                           page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-new-found"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-new-found"
     assert session.calls[0]["params"]["fund_type"] == "混合型"
 
 
@@ -1975,7 +1975,7 @@ def test_fund_manager_paginated():
 
     client.fund_manager(fund_code="000001", is_inoffice="1", page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-manager"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-manager"
     assert session.calls[0]["params"]["is_inoffice"] == "1"
 
 
@@ -1986,7 +1986,7 @@ def test_fund_fee_paginated_filter():
     client.fund_fee(fund_code="000001", charge_type="日常申购费", client_type="一般",
                     page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-fee"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-fee"
     assert session.calls[0]["params"]["charge_type"] == "日常申购费"
 
 
@@ -1997,7 +1997,7 @@ def test_fund_asset_allocation_paginated():
     client.fund_asset_allocation(fund_code="000001", report_date=20260331,
                                  page=1, page_size=50, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-asset-allocation"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-asset-allocation"
     assert session.calls[0]["params"]["report_date"] == 20260331
 
 
@@ -2007,7 +2007,7 @@ def test_fund_risk_level_array_response():
 
     client.fund_risk_level(fund_code="000001", history=True, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/fund/fund-risk-level"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/fund/fund-risk-level"
     assert session.calls[0]["params"]["history"] == "true"
 
 
@@ -2017,7 +2017,7 @@ def test_fund_index_fund_array_response():
 
     client.fund_index_fund(index_code="000300", scope="etf", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/fund/index-fund"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/fund/index-fund"
     assert session.calls[0]["params"] == {"index_code": "000300", "scope": "etf"}
 
 
@@ -2058,7 +2058,7 @@ def test_a_share_reference_endpoints_map_to_expected_paths(
 
     getattr(client, method_name)(**kwargs)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + expected_path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + expected_path
     assert session.calls[0]["params"] == expected_params
 
 
@@ -2068,7 +2068,7 @@ def test_stock_candlesticks_daily_forwards_documented_parameters():
 
     client.stock_candlesticks_daily(trade_date="20261008", page=1, page_size=10, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/stock-candlesticks-daily"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/stock-candlesticks-daily"
     assert session.calls[0]["params"] == {"trade_date": "20261008", "page": 1, "page_size": 10}
 
 
@@ -2090,7 +2090,7 @@ def test_eastmoney_board_constituents_forwards_date_and_pagination():
 
     client.eastmoney_board_constituents(board_code="BK0475", date="20260930", page=1, page_size=20, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/eastmoney-board-constituents"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/eastmoney-board-constituents"
     assert session.calls[0]["params"] == {"board_code": "BK0475", "date": "20260930", "page": 1, "page_size": 20}
 
 
@@ -2100,7 +2100,7 @@ def test_ths_board_constituents_forwards_documented_parameters():
 
     client.ths_board_constituents(board_code="300082", board_name="军工", board_type="concept", date="20260915", page=1, page_size=100, as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/ths-board-constituents"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/ths-board-constituents"
     assert session.calls[0]["params"] == {
         "board_code": "300082",
         "board_name": "军工",
@@ -2131,7 +2131,7 @@ def test_sge_spot_description_all_forwards_filters():
     result = client.sge_spot_description_all(category="spot_deferred", active_only=True, as_dataframe=False)
 
     assert result == rows
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/sge-spot-description-all"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/sge-spot-description-all"
     assert session.calls[0]["params"] == {"category": "spot_deferred", "active_only": "true"}
 
 
@@ -2152,7 +2152,7 @@ def test_market_announcements_forwards_filters_and_allows_page_size_500():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/market-announcements"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/announcements/market-announcements"
     assert session.calls[0]["params"] == {
         "keyword": "年度报告",
         "category": "annual",
@@ -2183,7 +2183,7 @@ def test_periodic_reports_forwards_filters_and_allows_page_size_500():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/periodic-reports"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/announcements/periodic-reports"
     assert session.calls[0]["params"] == {
         "stock_code": "000001.SZ",
         "report_type": "annual",
@@ -2210,7 +2210,7 @@ def test_index_fut_depth_unwraps_bare_object_data():
     result = client.index_fut_depth(trade_date="20261030", code_prefix="IF", as_dataframe=False)
 
     assert result == data
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/index-fut/depth"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/index-fut/depth"
     assert session.calls[0]["params"] == {"trade_date": "20261030", "code_prefix": "IF"}
 
 
@@ -2249,7 +2249,7 @@ def test_futures_daily_kline_forwards_symbol_range_and_allows_page_size_500():
         page_size=500,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/futures/daily-kline"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/futures/daily-kline"
     assert session.calls[0]["params"] == {
         "symbol": "A9999.DCE",
         "start_date": "20261101",
@@ -2277,7 +2277,7 @@ def test_futures_minutes_single_forwards_bare_symbol_and_interval():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/futures_minutes/single"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/futures_minutes/single"
     assert session.calls[0]["params"] == {
         "symbol": "A2611",
         "interval": "5min",
@@ -2301,7 +2301,7 @@ def test_sw_index_daily_quotes_forwards_filters_and_extracts_records():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/sw-index/daily-quotes"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/sw-index/daily-quotes"
     assert session.calls[0]["params"] == {
         "index_code": "801001.SI",
         "start_date": "20261101",
@@ -2332,7 +2332,7 @@ def test_sector_knowledge_facts_forwards_filters_and_extracts_records():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["sector_knowledge_facts"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["sector_knowledge_facts"].path
     assert session.calls[0]["params"] == {
         "sector_name": "A股半导体",
         "fact_category": ["行业供需", "公司事件"],
@@ -2362,7 +2362,7 @@ def test_sector_knowledge_insights_forwards_confidence_filter():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["sector_knowledge_insights"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["sector_knowledge_insights"].path
     assert session.calls[0]["params"] == {
         "sector_name": "A股半导体",
         "insight_category": "产业景气研判",
@@ -2381,7 +2381,7 @@ def test_sector_knowledge_sectors_calls_route_without_pagination():
 
     rows = client.sector_knowledge_sectors(market="CN", name_keyword="半导体", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["sector_knowledge_sectors"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["sector_knowledge_sectors"].path
     assert session.calls[0]["params"] == {"market": "CN", "name_keyword": "半导体"}
     assert rows == data
 
@@ -2399,7 +2399,7 @@ def test_sector_knowledge_search_options_unwraps_data_object():
 
     result = client.sector_knowledge_search_options(as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["sector_knowledge_search_options"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["sector_knowledge_search_options"].path
     assert session.calls[0]["params"] == {}
     assert result == data
 
@@ -2414,7 +2414,7 @@ def test_futures_dominant_mapping_calls_route_without_pagination():
 
     rows = client.futures_dominant_mapping(trade_date="20261123", as_dataframe=False)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS["futures_dominant_mapping"].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS["futures_dominant_mapping"].path
     assert session.calls[0]["params"] == {"trade_date": "20261123"}
     assert rows == data
 
@@ -2446,7 +2446,7 @@ def test_limit_ladder_daily_forwards_filters_and_paginates():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/limit-ladder/daily"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/limit-ladder/daily"
     assert session.calls[0]["params"] == {
         "trade_date": "20261125",
         "stock_code": "002579.SZ",
@@ -2470,7 +2470,7 @@ def test_limit_ladder_summary_returns_trade_date_rows_without_pagination():
     result = client.limit_ladder_summary(start_date="20261119", end_date="20261125", as_dataframe=False)
 
     assert result == rows
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/limit-ladder/summary"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/limit-ladder/summary"
     assert session.calls[0]["params"] == {"start_date": "20261119", "end_date": "20261125"}
 
 
@@ -2482,7 +2482,7 @@ def test_market_sentiment_unwraps_data_object():
     result = client.market_sentiment(trade_date="20261203", as_dataframe=False)
 
     assert result == sentiment
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/market-sentiment"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/market-sentiment"
     assert session.calls[0]["params"] == {"trade_date": "20261203"}
 
 
@@ -2501,7 +2501,7 @@ def test_hk_market_announcements_forwards_filters_and_allows_page_size_500():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/announcements/hk-market-announcements"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/announcements/hk-market-announcements"
     assert session.calls[0]["params"] == {
         "keyword": "报告",
         "category": "年报",
@@ -2528,7 +2528,7 @@ def test_hk_periodic_announcements_forwards_report_type():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/announcements/hk-periodic-announcements"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/announcements/hk-periodic-announcements"
     assert session.calls[0]["params"] == {
         "stock_code": "00700.HK",
         "report_type": "semi_annual",
@@ -2550,7 +2550,7 @@ def test_parsed_stock_reports_forwards_filters_and_paginates():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/stock-reports"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/stock-reports"
     assert session.calls[0]["params"] == {
         "stock_code": "000661.SZ",
         "start_date": "20261101",
@@ -2578,7 +2578,7 @@ def test_parsed_stock_reports_preview_unwraps_data_object():
     result = client.parsed_stock_reports_preview("/stock-reports/report-1/r1/package.zip", as_dataframe=False)
 
     assert result == preview
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/stock-reports/preview"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/stock-reports/preview"
     assert session.calls[0]["params"] == {"download_url": "/stock-reports/report-1/r1/package.zip"}
 
 
@@ -2594,7 +2594,7 @@ def test_parsed_stock_reports_download_requests_zip_and_derives_report_id(tmp_pa
     assert saved == str(expected)
     assert expected.read_bytes() == archive
     assert session.calls[0]["url"] == (
-        "https://market.ft.tech/gateway/api/v3/market/data/stock-reports/download?"
+        "https://ftai.chat/ftshare-gateway/api/v3/market/data/stock-reports/download?"
         + urlencode({"download_url": download_url})
     )
     assert session.calls[0]["params"] is None
@@ -2614,7 +2614,7 @@ def test_parsed_industry_reports_forwards_sw_codes():
         as_dataframe=False,
     )
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/industry-reports"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/industry-reports"
     assert session.calls[0]["params"] == {
         "start_date": "20261101",
         "end_date": "20261203",
@@ -2639,7 +2639,7 @@ def test_parsed_industry_reports_preview_unwraps_relevant_stocks():
     result = client.parsed_industry_reports_preview("/industry-reports/report-2/r1/pkg.zip", as_dataframe=False)
 
     assert result == preview
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/industry-reports/preview"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/industry-reports/preview"
     assert session.calls[0]["params"] == {"download_url": "/industry-reports/report-2/r1/pkg.zip"}
 
 
@@ -2653,7 +2653,7 @@ def test_parsed_industry_reports_download_falls_back_to_url_filename(tmp_path):
     assert saved == str(tmp_path / "report.zip")
     assert (tmp_path / "report.zip").read_bytes() == archive
     assert session.calls[0]["url"].startswith(
-        "https://market.ft.tech/gateway/api/v3/market/data/industry-reports/download?"
+        "https://ftai.chat/ftshare-gateway/api/v3/market/data/industry-reports/download?"
     )
 
 
@@ -2680,7 +2680,7 @@ def test_auction_summary_unwraps_data_object_and_preserves_null_envelope():
 
     assert result == summary
     assert no_data == null_payload
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/auction-summary"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/auction-summary"
     assert session.calls[0]["params"] == {"trade_date": "20261203"}
 
 
@@ -2715,7 +2715,7 @@ def test_abnormal_trading_details_full_paginates_and_preserves_nested_seats():
     assert rows == [first, second]
     assert rows[0]["top_buyers"] == buyers
     assert rows[0]["top_sellers"] == sellers
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v1/market/data/abnormal-trading-details-full"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/abnormal-trading-details-full"
     assert session.calls[0]["params"] == {"trade_date": "20261202", "stock_code": "600127.SH", "page": 1, "page_size": 1}
     assert session.calls[1]["params"]["page"] == 2
 
@@ -2752,7 +2752,7 @@ def test_renamed_request_parameters_are_sent_on_the_wire(method_name, kwargs, ex
 
     getattr(client, method_name)(as_dataframe=False, **kwargs)
 
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/" + ENDPOINTS[method_name].path
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + ENDPOINTS[method_name].path
     assert session.calls[0]["params"] == expected_params
 
 
@@ -2808,7 +2808,7 @@ def test_auction_results_uses_v2_route_and_symbol_response_field():
     rows = client.auction_results(stock_code="000001.XSHE", as_dataframe=False)
 
     assert rows == records
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/auction-results"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/auction-results"
     assert session.calls[0]["params"] == {"stock_code": "000001.XSHE"}
 
 
@@ -2827,7 +2827,7 @@ def test_report_announcement_summary_unwraps_stock_fields():
     result = client.report_announcement_summary(announcement_id="1225521898", as_dataframe=False)
 
     assert result == summary
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/report-announcements/summary"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/report-announcements/summary"
     assert session.calls[0]["params"] == {"announcement_id": "1225521898"}
 
 
@@ -2872,7 +2872,7 @@ def test_a50_realtime_minute_kline_calls_v4_endpoint():
     rows = client.a50_realtime_minute_kline(futures_code="CN2612", market_id=8232, as_dataframe=False)
 
     assert rows == bars
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/a50-realtime-minute-kline"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v4/market/data/a50-realtime-minute-kline"
     assert session.calls[0]["params"] == {"futures_code": "CN2612", "market_id": 8232}
 
 
@@ -2906,7 +2906,7 @@ def test_a50_history_minute_kline_uses_v2_route_and_params():
     )
 
     assert rows == bars
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/a50-history-minute-kline"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/a50-history-minute-kline"
     assert session.calls[0]["params"] == {
         "futures_code": "CN2612",
         "market_id": 8232,
@@ -2931,7 +2931,7 @@ def test_options_endpoints_use_public_paths_and_pagination():
     )
 
     assert rows == records
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/options/daily-kline"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/options/daily-kline"
     assert session.calls[0]["params"] == {
         "trade_date": "20261218",
         "exchange": "SSE",
@@ -2974,8 +2974,8 @@ def test_options_member_ranking_returns_items_and_raw_summaries():
     assert rows == items
     assert raw == payload
     assert [call["url"] for call in session.calls] == [
-        "https://market.ft.tech/gateway/options/member-volume-position-rankings",
-        "https://market.ft.tech/gateway/options/member-volume-position-rankings",
+        "https://ftai.chat/ftshare-gateway/options/member-volume-position-rankings",
+        "https://ftai.chat/ftshare-gateway/options/member-volume-position-rankings",
     ]
     assert session.calls[0]["params"] == {"exchange": "CFFEX", "trade_date": "20261218"}
 
@@ -2994,9 +2994,9 @@ def test_us_bbo_endpoints_return_snapshots_and_forward_symbols():
 
     assert all_rows == quotes
     assert batch_rows == quotes
-    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/us-bbo/all"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/us-bbo/all"
     assert session.calls[0]["params"] == {}
-    assert session.calls[1]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/us-bbo/batch"
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/us-bbo/batch"
     assert session.calls[1]["params"] == {"symbols": "AAPL,MSFT"}
 
 

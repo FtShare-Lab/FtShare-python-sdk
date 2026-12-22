@@ -119,20 +119,20 @@ Default value:
 import ftshare as ft
 
 print(ft.BASE_URL)
-# https://market.ft.tech/gateway/
+# https://ftai.chat/ftshare-gateway/
 ```
 
 Change the global base URL for clients created afterwards:
 
 ```python
-ft.set_base_url("https://market.ft.tech/gateway/")
+ft.set_base_url("https://ftai.chat/ftshare-gateway/")
 market = ft.market_api()
 ```
 
 Override the base URL for a single client:
 
 ```python
-market = ft.market_api(base_url="https://market.ft.tech/gateway/")
+market = ft.market_api(base_url="https://ftai.chat/ftshare-gateway/")
 ```
 
 The SDK normalizes URLs, so both `https://host/gateway` and `https://host/gateway/` are accepted.
