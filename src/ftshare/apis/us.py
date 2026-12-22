@@ -116,7 +116,7 @@ class UsApiMixin:
             **request_params,
         )
 
-    def us_bbo_all(
+    def us_lastprice_all(
         self,
         *,
         raw: bool = False,
@@ -124,11 +124,11 @@ class UsApiMixin:
         as_dataframe: bool = True,
         **kwargs: Any,
     ) -> Any:
-        """美股BBO全市场行情.
+        """美股最新价全市场行情.
 
-        Endpoint: ``api/v3/market/data/us-bbo/all``.
+        Endpoint: ``api/v1/market/data/us-lastprice/all``.
         Method: ``GET``.
-        Documented endpoint: ``us_bbo_all``.
+        Documented endpoint: ``us_lastprice_all``.
 
         Args:
             raw: Return the decoded JSON payload without tabular extraction.
@@ -139,17 +139,17 @@ class UsApiMixin:
         Returns:
             A pandas ``DataFrame`` by default, Python rows when
             ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
-            最新交易日全部美股标的的 BBO 最新成交价数组，无数据时为空数组。
+            最新交易日全部美股标的的最新价数组，数据通过公开渠道获取，无数据时为空数组。
         """
         return self._call_endpoint(
-            'us_bbo_all',
+            'us_lastprice_all',
             raw=raw,
             fields=fields,
             as_dataframe=as_dataframe,
             **kwargs,
         )
 
-    def us_bbo_batch(
+    def us_lastprice_batch(
         self,
         symbols: Any | None = None,
         *,
@@ -158,11 +158,11 @@ class UsApiMixin:
         as_dataframe: bool = True,
         **kwargs: Any,
     ) -> Any:
-        """美股BBO批量行情.
+        """美股最新价批量行情.
 
-        Endpoint: ``api/v3/market/data/us-bbo/batch``.
+        Endpoint: ``api/v1/market/data/us-lastprice/batch``.
         Method: ``GET``.
-        Documented endpoint: ``us_bbo_batch``.
+        Documented endpoint: ``us_lastprice_batch``.
 
         Args:
             symbols: 美股代码列表，支持逗号分隔、重复参数和 URL 编码 JSON 字符串数组，例如 ``AAPL,MSFT``；去除首尾空格并转为大写后按首次出现顺序去重，1～20 个；单个代码不超过 20 字符，仅含字母、数字、点、连字符且首字符为字母或数字 (type: string; required: Y).
@@ -174,12 +174,12 @@ class UsApiMixin:
         Returns:
             A pandas ``DataFrame`` by default, Python rows when
             ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端按
-            请求标的顺序返回有数据的标的 BBO 最新成交价数组，无命中时为空数组。
+            请求标的顺序返回有数据的标的最新价数组，数据通过公开渠道获取，无命中时为空数组。
         """
         request_params = {'symbols': symbols}
         request_params.update(kwargs)
         return self._call_endpoint(
-            'us_bbo_batch',
+            'us_lastprice_batch',
             raw=raw,
             fields=fields,
             as_dataframe=as_dataframe,

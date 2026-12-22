@@ -192,8 +192,8 @@
 |---|---|---|---|---|---|
 | [`eastmoney_us_stock_list`](#api-eastmoney-us-stock-list) | 东方财富美股列表 | `GET` | `api/v1/market/data/eastmoney-us-stock-list` | `refresh`, `page`, `page_size` | `东方财富美股列表.md` |
 | [`eastmoney_us_stock_daily_ohlc`](#api-eastmoney-us-stock-daily-ohlc) | 东方财富美股日OHLC | `GET` | `api/v1/market/data/eastmoney-us-stock-daily-ohlc` | `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `东方财富美股日OHLC.md` |
-| [`us_bbo_all`](#api-us-bbo-all) | 美股BBO全市场行情 | `GET` | `api/v3/market/data/us-bbo/all` | - | `美股BBO全市场行情.md` |
-| [`us_bbo_batch`](#api-us-bbo-batch) | 美股BBO批量行情 | `GET` | `api/v3/market/data/us-bbo/batch` | `symbols` | `美股BBO批量行情.md` |
+| [`us_lastprice_all`](#api-us-lastprice-all) | 美股最新价全市场行情 | `GET` | `api/v1/market/data/us-lastprice/all` | - | `美股最新价全市场行情.md` |
+| [`us_lastprice_batch`](#api-us-lastprice-batch) | 美股最新价批量行情 | `GET` | `api/v1/market/data/us-lastprice/batch` | `symbols` | `美股最新价批量行情.md` |
 
 ### 暗盘数据
 
@@ -4118,21 +4118,21 @@ Returns:
     payloads when multi-page fetching is used with ``raw=True``.
 ```
 
-<h4 id="api-us-bbo-all"><code>us_bbo_all</code></h4>
+<h4 id="api-us-lastprice-all"><code>us_lastprice_all</code></h4>
 
-- 接口名称：美股BBO全市场行情
+- 接口名称：美股最新价全市场行情
 - HTTP：`GET`
-- Path：`api/v3/market/data/us-bbo/all`
+- Path：`api/v1/market/data/us-lastprice/all`
 - 参数：无
-- 来源文档：`美股BBO全市场行情.md`
-- 原始接口：`us_bbo_all`
+- 来源文档：`美股最新价全市场行情.md`
+- 原始接口：`us_lastprice_all`
 
 ```text
-美股BBO全市场行情.
+美股最新价全市场行情.
 
-Endpoint: ``api/v3/market/data/us-bbo/all``.
+Endpoint: ``api/v1/market/data/us-lastprice/all``.
 Method: ``GET``.
-Documented endpoint: ``us_bbo_all``.
+Documented endpoint: ``us_lastprice_all``.
 
 Args:
     raw: Return the decoded JSON payload without tabular extraction.
@@ -4143,24 +4143,24 @@ Args:
 Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
-    最新交易日全部美股标的的 BBO 最新成交价数组，无数据时为空数组。
+    最新交易日全部美股标的的最新价数组，数据通过公开渠道获取，无数据时为空数组。
 ```
 
-<h4 id="api-us-bbo-batch"><code>us_bbo_batch</code></h4>
+<h4 id="api-us-lastprice-batch"><code>us_lastprice_batch</code></h4>
 
-- 接口名称：美股BBO批量行情
+- 接口名称：美股最新价批量行情
 - HTTP：`GET`
-- Path：`api/v3/market/data/us-bbo/batch`
+- Path：`api/v1/market/data/us-lastprice/batch`
 - 参数：`symbols`
-- 来源文档：`美股BBO批量行情.md`
-- 原始接口：`us_bbo_batch`
+- 来源文档：`美股最新价批量行情.md`
+- 原始接口：`us_lastprice_batch`
 
 ```text
-美股BBO批量行情.
+美股最新价批量行情.
 
-Endpoint: ``api/v3/market/data/us-bbo/batch``.
+Endpoint: ``api/v1/market/data/us-lastprice/batch``.
 Method: ``GET``.
-Documented endpoint: ``us_bbo_batch``.
+Documented endpoint: ``us_lastprice_batch``.
 
 Args:
     symbols: 美股代码列表，支持逗号分隔、重复参数和 URL 编码 JSON 字符串数组，例如 ``AAPL,MSFT``；去除首尾空格并转为大写后按首次出现顺序去重，1～20 个；单个代码不超过 20 字符，仅含字母、数字、点、连字符且首字符为字母或数字 (type: string; required: Y).
@@ -4172,7 +4172,7 @@ Args:
 Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端按
-    请求标的顺序返回有数据的标的 BBO 最新成交价数组，无命中时为空数组。
+    请求标的顺序返回有数据的标的最新价数组，数据通过公开渠道获取，无命中时为空数组。
 ```
 
 ### 暗盘数据

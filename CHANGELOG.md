@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- New US stock BBO endpoints: `us_bbo_all` (美股BBO全市场行情, `GET /api/v3/market/data/us-bbo/all`) and `us_bbo_batch` (美股BBO批量行情, `GET /api/v3/market/data/us-bbo/batch`).
+- New US stock latest-price endpoints: `us_lastprice_all` (美股最新价全市场行情, `GET /api/v1/market/data/us-lastprice/all`) and `us_lastprice_batch` (美股最新价批量行情, `GET /api/v1/market/data/us-lastprice/batch`).
 - New futures endpoint: `a50_history_minute_kline` (A50历史分钟K线, `GET /api/v2/market/data/a50-history-minute-kline`) for historical SGX A50 minute K-lines with contract, millisecond range and limit filters.
 - New options endpoints: `options_daily` (期权日线行情, `GET /options/daily-kline`), `options_greeks` (期权风险指标, `GET /options/greeks`) and `options_member_volume_position_rankings` (期权会员成交持仓排名, `GET /options/member-volume-position-rankings`).
 - New futures endpoint: `a50_realtime_minute_kline` (A50实时分钟K线, `GET /api/v4/market/data/a50-realtime-minute-kline`) for current SGX trading-day real-time minute K-lines.

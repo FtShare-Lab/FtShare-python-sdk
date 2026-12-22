@@ -179,7 +179,7 @@ SPECIAL_CALLS: dict[str, dict[str, Any]] = {
     "usdark_stock_intraday": {"symbol": "AAPL", "range": "Today", "days": 1, "ts_ms": 1796543220000},
     "usdark_stock_candlesticks": {"symbol": "AAPL", "interval_unit": "day", "until_ts_millis": 1796572800000, "since_ts_millis": 1796400000000, "adjust_kind": "none", "limit": 5},
     "usdark_stock_minutes": {"symbol": "AAPL", "since_ts_millis": 1796486400000, "until_ts_millis": 1796572800000, "interval_value": 1, "adjust_kind": "none", "limit": 5},
-    "us_bbo_batch": {"symbols": "AAPL,MSFT,NVDA"},
+    "us_lastprice_batch": {"symbols": "AAPL,MSFT,NVDA"},
     "convertible_bond_candlesticks": {"symbol": "113027.SH", "interval_unit": "Day", "adjust_kind": "forward", "since_ts_millis": 1716000000000, "until_ts_millis": 1718000000000, "limit": 5},
     "convertible_bond_candlesticks_batch": {"symbols": "113042.SH", "interval_unit": "Day", "adjust_kind": "forward", "since_ts_millis": 1784048400000, "until_ts_millis": 1784050200000, "limit": 5},
     "convertible_bond_minute_candlesticks": {"symbol": "113042.SH", "symbols": None, "interval_value": 1, "since_ts_millis": 1784048400000, "until_ts_millis": 1784050200000, "limit": 5},

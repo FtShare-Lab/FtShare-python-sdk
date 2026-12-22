@@ -389,8 +389,8 @@ def test_requested_endpoint_api_versions():
         "options_daily": "options/daily-kline",
         "options_greeks": "options/greeks",
         "options_member_volume_position_rankings": "options/member-volume-position-rankings",
-        "us_bbo_all": "api/v3/market/data/us-bbo/all",
-        "us_bbo_batch": "api/v3/market/data/us-bbo/batch",
+        "us_lastprice_all": "api/v1/market/data/us-lastprice/all",
+        "us_lastprice_batch": "api/v1/market/data/us-lastprice/batch",
     }
 
     assert {name: ENDPOINTS[name].path for name in expected_paths} == expected_paths
@@ -2980,7 +2980,7 @@ def test_options_member_ranking_returns_items_and_raw_summaries():
     assert session.calls[0]["params"] == {"exchange": "CFFEX", "trade_date": "20261218"}
 
 
-def test_us_bbo_endpoints_return_snapshots_and_forward_symbols():
+def test_us_lastprice_endpoints_return_snapshots_and_forward_symbols():
     quotes = [
         {"symbol": "AAPL", "ts_millis": 1797949275000, "last_price": "343.5000"},
         {"symbol": "MSFT", "ts_millis": 1797949275000, "last_price": "461.2000"},
@@ -2989,14 +2989,14 @@ def test_us_bbo_endpoints_return_snapshots_and_forward_symbols():
     session = FakeSession([FakeResponse(payload=payload), FakeResponse(payload=payload)])
     client = FtshareClient(session=session)
 
-    all_rows = client.us_bbo_all(as_dataframe=False)
-    batch_rows = client.us_bbo_batch(symbols="AAPL,MSFT", as_dataframe=False)
+    all_rows = client.us_lastprice_all(as_dataframe=False)
+    batch_rows = client.us_lastprice_batch(symbols="AAPL,MSFT", as_dataframe=False)
 
     assert all_rows == quotes
     assert batch_rows == quotes
-    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/us-bbo/all"
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/us-lastprice/all"
     assert session.calls[0]["params"] == {}
-    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/us-bbo/batch"
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/api/v1/market/data/us-lastprice/batch"
     assert session.calls[1]["params"] == {"symbols": "AAPL,MSFT"}
 
 
