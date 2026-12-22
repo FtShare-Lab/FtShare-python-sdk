@@ -9,9 +9,6 @@ from ..endpoints import ENDPOINTS
 from ..params import symbols_to_csv_string
 
 
-_STOCK_REALTIME_LIST_BOARDS = ("star", "chi-next", "new")
-
-
 def _present_params(params: dict[str, Any]) -> list[str]:
     return [name for name, value in params.items() if value is not None]
 
@@ -3635,7 +3632,7 @@ class StockApiMixin:
         as_dataframe: bool = True,
         **kwargs: Any,
     ) -> Any:
-        """A股实时行情列表（DAEC 全字段族）.
+        """A股行情列表（DAEC 全字段族）.
 
         Endpoint: ``api/v1/market/data/daec/stocks/{board}``.
         Method: ``GET``.
@@ -3690,14 +3687,14 @@ class StockApiMixin:
         as_dataframe: bool = True,
         **kwargs: Any,
     ) -> Any:
-        """A股固定板块股票列表（star/chi-next/new）.
+        """A股行情列表（stock-list 实时行情族）.
 
         Endpoint: ``api/v1/market/data/stock-list/{board}``.
         Method: ``GET``.
         Documented endpoint: ``stock_realtime_list``.
 
         Args:
-            board: 固定板块路径参数，仅支持 star / chi-next / new (type: string; required: Y).
+            board: 板块路径参数，如 chi-next / star / new (type: string; required: Y).
             page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
             page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
             limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
@@ -3713,9 +3710,6 @@ class StockApiMixin:
             ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
             payloads when multi-page fetching is used with ``raw=True``.
         """
-        if board not in _STOCK_REALTIME_LIST_BOARDS:
-            supported = ", ".join(_STOCK_REALTIME_LIST_BOARDS)
-            raise ValueError(f"board must be one of {supported}; got {board!r}")
         request_params = {}
         request_params.update(kwargs)
         path = self._format_path(ENDPOINTS['stock_realtime_list'].path, {'board': board})
