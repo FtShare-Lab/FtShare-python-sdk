@@ -6,7 +6,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 273 |
+| SDK 方法总数 | 279 |
 
 ## 专题分布
 
@@ -14,12 +14,13 @@
 |---|---:|---|---|
 | 股票数据 | 140 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
 | 港股数据 | 5 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
-| 美股数据 | 2 | `ftshare.apis.us` | `ftshare.endpoints.us` |
+| 美股数据 | 4 | `ftshare.apis.us` | `ftshare.endpoints.us` |
 | 暗盘数据 | 4 | `ftshare.apis.usdark` | `ftshare.endpoints.usdark` |
 | 指数专题 | 16 | `ftshare.apis.index` | `ftshare.endpoints.index` |
 | ETF专题 | 17 | `ftshare.apis.etf` | `ftshare.endpoints.etf` |
 | 公募基金 | 18 | `ftshare.apis.fund` | `ftshare.endpoints.fund` |
-| 期货数据 | 24 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
+| 期货数据 | 25 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
+| 期权数据 | 3 | `ftshare.apis.options` | `ftshare.endpoints.options` |
 | 债券专题 | 9 | `ftshare.apis.bond` | `ftshare.endpoints.bond` |
 | 宏观经济 | 23 | `ftshare.apis.economic` | `ftshare.endpoints.economic` |
 | 大模型语料 | 13 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
@@ -191,6 +192,8 @@
 |---|---|---|---|---|---|
 | [`eastmoney_us_stock_list`](#api-eastmoney-us-stock-list) | 东方财富美股列表 | `GET` | `api/v1/market/data/eastmoney-us-stock-list` | `refresh`, `page`, `page_size` | `东方财富美股列表.md` |
 | [`eastmoney_us_stock_daily_ohlc`](#api-eastmoney-us-stock-daily-ohlc) | 东方财富美股日OHLC | `GET` | `api/v1/market/data/eastmoney-us-stock-daily-ohlc` | `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `东方财富美股日OHLC.md` |
+| [`us_bbo_all`](#api-us-bbo-all) | 美股BBO全市场行情 | `GET` | `api/v3/market/data/us-bbo/all` | - | `美股BBO全市场行情.md` |
+| [`us_bbo_batch`](#api-us-bbo-batch) | 美股BBO批量行情 | `GET` | `api/v3/market/data/us-bbo/batch` | `symbols` | `美股BBO批量行情.md` |
 
 ### 暗盘数据
 
@@ -278,6 +281,7 @@
 
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
+| [`a50_history_minute_kline`](#api-a50-history-minute-kline) | A50历史分钟K线 | `GET` | `api/v2/market/data/a50-history-minute-kline` | `futures_code`, `market_id`, `since_ts_millis`, `until_ts_millis`, `limit`, `interval_value` | `A50历史分钟K线.md` |
 | [`a50_realtime_minute_kline`](#api-a50-realtime-minute-kline) | A50实时分钟K线 | `GET` | `api/v4/market/data/a50-realtime-minute-kline` | `futures_code`, `market_id` | `A50实时分钟K线.md` |
 | [`china_futures_base_data`](#api-china-futures-base-data) | 中国期货基础数据 | `GET` | `api/v1/market/data/futures/futures-base-data` | `trade_date`, `symbol` | `中国期货基础数据.md` |
 | [`china_futures_lists`](#api-china-futures-lists) | 中国期货列表 | `GET` | `api/v1/market/data/futures/futures-lists` | `trade_date` | `中国期货列表.md` |
@@ -299,6 +303,14 @@
 | [`major_contract`](#api-major-contract) | 重大合同 | `GET` | `api/v1/market/data/corporate/contract` | `start_date`, `end_date` | `重大合同.md` |
 | [`major_contract_by_symbol`](#api-major-contract-by-symbol) | 重大合同按标的 | `GET` | `api/v1/market/data/corporate/contract/by-symbol` | `symbol`, `page`, `page_size` | `重大合同按标的.md` |
 | [`major_contract_summary`](#api-major-contract-summary) | 重大合同汇总 | `GET` | `api/v1/market/data/corporate/contract/summary` | `page`, `page_size` | `重大合同汇总.md` |
+
+### 期权数据
+
+| SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
+|---|---|---|---|---|---|
+| [`options_daily`](#api-options-daily) | 期权日线行情 | `GET` | `options/daily-kline` | `security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size` | `期权日线行情.md` |
+| [`options_greeks`](#api-options-greeks) | 期权风险指标 | `GET` | `options/greeks` | `trade_date`, `symbol`, `symbols`, `underlying`, `exchange`, `call_put`, `since_date`, `until_date`, `page`, `page_size` | `期权风险指标.md` |
+| [`options_member_volume_position_rankings`](#api-options-member-volume-position-rankings) | 期权会员成交持仓排名 | `GET` | `options/member-volume-position-rankings` | `series`, `exchange`, `trade_date` | `期权会员成交持仓排名.md` |
 
 ### 债券专题
 
@@ -4104,6 +4116,63 @@ Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``.
+```
+
+<h4 id="api-us-bbo-all"><code>us_bbo_all</code></h4>
+
+- 接口名称：美股BBO全市场行情
+- HTTP：`GET`
+- Path：`api/v3/market/data/us-bbo/all`
+- 参数：无
+- 来源文档：`美股BBO全市场行情.md`
+- 原始接口：`us_bbo_all`
+
+```text
+美股BBO全市场行情.
+
+Endpoint: ``api/v3/market/data/us-bbo/all``.
+Method: ``GET``.
+Documented endpoint: ``us_bbo_all``.
+
+Args:
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
+    最新交易日全部美股标的的 BBO 最新成交价数组，无数据时为空数组。
+```
+
+<h4 id="api-us-bbo-batch"><code>us_bbo_batch</code></h4>
+
+- 接口名称：美股BBO批量行情
+- HTTP：`GET`
+- Path：`api/v3/market/data/us-bbo/batch`
+- 参数：`symbols`
+- 来源文档：`美股BBO批量行情.md`
+- 原始接口：`us_bbo_batch`
+
+```text
+美股BBO批量行情.
+
+Endpoint: ``api/v3/market/data/us-bbo/batch``.
+Method: ``GET``.
+Documented endpoint: ``us_bbo_batch``.
+
+Args:
+    symbols: 美股代码列表，支持逗号分隔、重复参数和 URL 编码 JSON 字符串数组，例如 ``AAPL,MSFT``；去除首尾空格并转为大写后按首次出现顺序去重，1～20 个；单个代码不超过 20 字符，仅含字母、数字、点、连字符且首字符为字母或数字 (type: string; required: Y).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端按
+    请求标的顺序返回有数据的标的 BBO 最新成交价数组，无命中时为空数组。
 ```
 
 ### 暗盘数据
@@ -7970,3 +8039,42 @@ Raises:
 - 来源文档：`消息量价共振.md`
 - 原始接口：`news_reaction_snapshot`
 - 说明：返回 `code/message/data` 分页信封，快照记录位于 `data.records`；`symbol`、`start_date`、`end_date` 必填，`lookback_hours` 仅 `24` 或 `48`，日期跨度不超过 31 天，`page_size` 上限 200。
+
+<h4 id="api-a50-history-minute-kline"><code>a50_history_minute_kline</code></h4>
+
+- 接口名称：A50历史分钟K线
+- HTTP：`GET`
+- Path：`api/v2/market/data/a50-history-minute-kline`
+- 参数：`futures_code`, `market_id`, `since_ts_millis`, `until_ts_millis`, `limit`, `interval_value`
+- 来源文档：`A50历史分钟K线.md`
+- 原始接口：`a50_history_minute_kline`
+
+<h4 id="api-options-daily"><code>options_daily</code></h4>
+
+- 接口名称：期权日线行情
+- HTTP：`GET`
+- Path：`options/daily-kline`
+- 参数：`security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size`
+- 来源文档：`期权日线行情.md`
+- 原始接口：`options_daily`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000。
+
+<h4 id="api-options-greeks"><code>options_greeks</code></h4>
+
+- 接口名称：期权风险指标
+- HTTP：`GET`
+- Path：`options/greeks`
+- 参数：`trade_date`, `symbol`, `symbols`, `underlying`, `exchange`, `call_put`, `since_date`, `until_date`, `page`, `page_size`
+- 来源文档：`期权风险指标.md`
+- 原始接口：`options_greeks`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000。
+
+<h4 id="api-options-member-volume-position-rankings"><code>options_member_volume_position_rankings</code></h4>
+
+- 接口名称：期权会员成交持仓排名
+- HTTP：`GET`
+- Path：`options/member-volume-position-rankings`
+- 参数：`series`, `exchange`, `trade_date`
+- 来源文档：`期权会员成交持仓排名.md`
+- 原始接口：`options_member_volume_position_rankings`
+- 说明：默认提取 `data.items`；`raw=True` 返回含 `items` 与 `summaries` 的完整响应。

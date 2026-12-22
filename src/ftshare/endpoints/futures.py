@@ -185,5 +185,12 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'original_api': 'a50_realtime_minute_kline',
         'params': ('futures_code', 'market_id'),
     },
+    'a50_history_minute_kline': {
+        'path': 'api/v2/market/data/a50-history-minute-kline',
+        'title': 'A50历史分钟K线',
+        'doc_file': 'A50历史分钟K线.md',
+        'original_api': 'a50_history_minute_kline',
+        'params': ('futures_code', 'market_id', 'since_ts_millis', 'until_ts_millis', 'limit', 'interval_value'),
+    },
 
 })

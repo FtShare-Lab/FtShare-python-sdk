@@ -8,6 +8,7 @@ from .index import IndexApiMixin
 from .etf import EtfApiMixin
 from .fund import FundApiMixin
 from .futures import FuturesApiMixin
+from .options import OptionsApiMixin
 from .bond import BondApiMixin
 from .economic import EconomicApiMixin
 from .llm_corpus import LlmCorpusApiMixin
@@ -23,6 +24,7 @@ __all__ = [
     'EtfApiMixin',
     'FundApiMixin',
     'FuturesApiMixin',
+    'OptionsApiMixin',
     'BondApiMixin',
     'EconomicApiMixin',
     'LlmCorpusApiMixin',

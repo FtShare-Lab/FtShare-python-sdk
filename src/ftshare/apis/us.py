@@ -115,3 +115,73 @@ class UsApiMixin:
             as_dataframe=as_dataframe,
             **request_params,
         )
+
+    def us_bbo_all(
+        self,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """美股BBO全市场行情.
+
+        Endpoint: ``api/v3/market/data/us-bbo/all``.
+        Method: ``GET``.
+        Documented endpoint: ``us_bbo_all``.
+
+        Args:
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
+            最新交易日全部美股标的的 BBO 最新成交价数组，无数据时为空数组。
+        """
+        return self._call_endpoint(
+            'us_bbo_all',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **kwargs,
+        )
+
+    def us_bbo_batch(
+        self,
+        symbols: Any | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """美股BBO批量行情.
+
+        Endpoint: ``api/v3/market/data/us-bbo/batch``.
+        Method: ``GET``.
+        Documented endpoint: ``us_bbo_batch``.
+
+        Args:
+            symbols: 美股代码列表，支持逗号分隔、重复参数和 URL 编码 JSON 字符串数组，例如 ``AAPL,MSFT``；去除首尾空格并转为大写后按首次出现顺序去重，1～20 个；单个代码不超过 20 字符，仅含字母、数字、点、连字符且首字符为字母或数字 (type: string; required: Y).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端按
+            请求标的顺序返回有数据的标的 BBO 最新成交价数组，无命中时为空数组。
+        """
+        request_params = {'symbols': symbols}
+        request_params.update(kwargs)
+        return self._call_endpoint(
+            'us_bbo_batch',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )

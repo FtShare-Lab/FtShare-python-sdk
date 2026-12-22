@@ -20,4 +20,18 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'original_api': 'eastmoney_us_stock_daily_kline',
         'params': ('stock_code', 'start_date', 'end_date', 'page', 'page_size'),
     },
+    'us_bbo_all': {
+        'path': 'api/v3/market/data/us-bbo/all',
+        'title': '美股BBO全市场行情',
+        'doc_file': '美股BBO全市场行情.md',
+        'original_api': 'us_bbo_all',
+        'params': (),
+    },
+    'us_bbo_batch': {
+        'path': 'api/v3/market/data/us-bbo/batch',
+        'title': '美股BBO批量行情',
+        'doc_file': '美股BBO批量行情.md',
+        'original_api': 'us_bbo_batch',
+        'params': ('symbols',),
+    },
 })

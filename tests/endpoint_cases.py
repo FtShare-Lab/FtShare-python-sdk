@@ -179,6 +179,7 @@ SPECIAL_CALLS: dict[str, dict[str, Any]] = {
     "usdark_stock_intraday": {"symbol": "AAPL", "range": "Today", "days": 1, "ts_ms": 1796543220000},
     "usdark_stock_candlesticks": {"symbol": "AAPL", "interval_unit": "day", "until_ts_millis": 1796572800000, "since_ts_millis": 1796400000000, "adjust_kind": "none", "limit": 5},
     "usdark_stock_minutes": {"symbol": "AAPL", "since_ts_millis": 1796486400000, "until_ts_millis": 1796572800000, "interval_value": 1, "adjust_kind": "none", "limit": 5},
+    "us_bbo_batch": {"symbols": "AAPL,MSFT,NVDA"},
     "convertible_bond_candlesticks": {"symbol": "113027.SH", "interval_unit": "Day", "adjust_kind": "forward", "since_ts_millis": 1716000000000, "until_ts_millis": 1718000000000, "limit": 5},
     "convertible_bond_candlesticks_batch": {"symbols": "113042.SH", "interval_unit": "Day", "adjust_kind": "forward", "since_ts_millis": 1784048400000, "until_ts_millis": 1784050200000, "limit": 5},
     "convertible_bond_minute_candlesticks": {"symbol": "113042.SH", "symbols": None, "interval_value": 1, "since_ts_millis": 1784048400000, "until_ts_millis": 1784050200000, "limit": 5},
@@ -386,4 +387,8 @@ SPECIAL_CALLS.update({
     "sector_knowledge_sectors": {"market": "CN", "sector_type": None, "name_keyword": "半导体"},
     "sector_knowledge_search_options": {},
     "a50_realtime_minute_kline": {"futures_code": "CN2612", "market_id": None},
+    "a50_history_minute_kline": {"futures_code": "CN2612", "market_id": 8232, "since_ts_millis": 1797296400000, "until_ts_millis": 1797296700000, "limit": 5, "interval_value": 1},
+    "options_daily": {"security_id": None, "trade_date": "20261218", "start_date": None, "end_date": None, "exchange": "SSE", "page": 1, "page_size": 5},
+    "options_greeks": {"trade_date": "20261218", "symbol": None, "symbols": None, "underlying": None, "exchange": "SSE", "call_put": None, "since_date": None, "until_date": None, "page": 1, "page_size": 5},
+    "options_member_volume_position_rankings": {"series": None, "exchange": "CFFEX", "trade_date": "20261218"},
 })

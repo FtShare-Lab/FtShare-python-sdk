@@ -1103,3 +1103,57 @@ class FuturesApiMixin:
             as_dataframe=as_dataframe,
             **params,
         )
+
+    def a50_history_minute_kline(
+        self,
+        futures_code: Any | None = None,
+        market_id: int | None = None,
+        since_ts_millis: Any | None = None,
+        until_ts_millis: Any | None = None,
+        limit: int | None = None,
+        interval_value: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """A50历史分钟K线.
+
+        Endpoint: ``api/v2/market/data/a50-history-minute-kline``.
+        Method: ``GET``.
+        Documented endpoint: ``a50_history_minute_kline``.
+
+        Args:
+            futures_code: 期货合约代码，品种代码加 4 位年月，例如 ``CN2612`` (type: string; required: Y).
+            market_id: 交易所编号，例如 ``8232``；省略时不限制 (type: integer; required: N).
+            since_ts_millis: 开始时间戳（毫秒，闭区间） (type: integer; required: Y).
+            until_ts_millis: 结束时间戳（毫秒，闭区间）；不得早于 ``since_ts_millis``，与 ``since_ts_millis`` 的北京时间自然日跨度不超过 30 天 (type: integer; required: Y).
+            limit: 返回区间内最新的 N 根 K 线，范围 1～1000；缺省时返回范围内全部记录 (type: integer; required: N).
+            interval_value: 分钟周期，仅支持 ``1``（1 分钟 K 线）；缺省或传 ``1`` (type: integer; required: N).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, or raw JSON when ``raw=True``. 服务端返回
+            按分钟升序排列的历史分钟 K 线数组，无记录时为空数组。
+        """
+        params = {
+            'futures_code': futures_code,
+            'market_id': market_id,
+            'since_ts_millis': since_ts_millis,
+            'until_ts_millis': until_ts_millis,
+            'limit': limit,
+            'interval_value': interval_value,
+        }
+        params.update(kwargs)
+        return self._call_endpoint(
+            'a50_history_minute_kline',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )

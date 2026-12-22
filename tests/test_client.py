@@ -385,6 +385,12 @@ def test_requested_endpoint_api_versions():
         "eastmoney_etf_flow": "api/v1/market/data/eastmoney-etf-flow",
         "stock_candlesticks_daily": "api/v1/market/data/stock-candlesticks-daily",
         "ths_board_constituents": "api/v1/market/data/ths-board-constituents",
+        "a50_history_minute_kline": "api/v2/market/data/a50-history-minute-kline",
+        "options_daily": "options/daily-kline",
+        "options_greeks": "options/greeks",
+        "options_member_volume_position_rankings": "options/member-volume-position-rankings",
+        "us_bbo_all": "api/v3/market/data/us-bbo/all",
+        "us_bbo_batch": "api/v3/market/data/us-bbo/batch",
     }
 
     assert {name: ENDPOINTS[name].path for name in expected_paths} == expected_paths
@@ -2868,6 +2874,130 @@ def test_a50_realtime_minute_kline_calls_v4_endpoint():
     assert rows == bars
     assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v4/market/data/a50-realtime-minute-kline"
     assert session.calls[0]["params"] == {"futures_code": "CN2612", "market_id": 8232}
+
+
+def test_a50_history_minute_kline_uses_v2_route_and_params():
+    bars = [{
+        "futures_code": "CN2612",
+        "product_code": "CN",
+        "market_id": 8232,
+        "trade_date": 20261215,
+        "minute": "2026-12-15 09:01",
+        "ts_ms": 1797296460000,
+        "ts_open_ms": 1797296400000,
+        "open": "12596",
+        "high": "12604",
+        "low": "12588",
+        "close": "12591",
+        "turnover": "16413164",
+        "volume": 1303,
+    }]
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": bars})])
+    client = FtshareClient(session=session)
+
+    rows = client.a50_history_minute_kline(
+        futures_code="CN2612",
+        market_id=8232,
+        since_ts_millis=1797296400000,
+        until_ts_millis=1797296700000,
+        limit=5,
+        interval_value=1,
+        as_dataframe=False,
+    )
+
+    assert rows == bars
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/a50-history-minute-kline"
+    assert session.calls[0]["params"] == {
+        "futures_code": "CN2612",
+        "market_id": 8232,
+        "since_ts_millis": 1797296400000,
+        "until_ts_millis": 1797296700000,
+        "limit": 5,
+        "interval_value": 1,
+    }
+
+
+def test_options_endpoints_use_public_paths_and_pagination():
+    records = [{"security_id": "10011425.SH", "close": 0.1045}]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = client.options_daily(
+        trade_date="20261218",
+        exchange="SSE",
+        page=1,
+        page_size=5,
+        as_dataframe=False,
+    )
+
+    assert rows == records
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/options/daily-kline"
+    assert session.calls[0]["params"] == {
+        "trade_date": "20261218",
+        "exchange": "SSE",
+        "page": 1,
+        "page_size": 5,
+    }
+    with pytest.raises(ValueError, match="page_size must be between 1 and 10000"):
+        FtshareClient(session=FakeSession([])).options_greeks(page_size=10001)
+
+
+def test_options_member_ranking_returns_items_and_raw_summaries():
+    items = [{"series": "HO2612.CFFEX", "call_put": "ALL", "metric": "volume", "rank": 1}]
+    summaries = [{"series": "HO2612.CFFEX", "metric": "volume", "source": "derived"}]
+    payload = {
+        "code": 200,
+        "message": "success",
+        "data": {
+            "trade_date": "20261218",
+            "exchange": "CFFEX",
+            "opt_type": "指数期权",
+            "unit": "手",
+            "items": items,
+            "summaries": summaries,
+        },
+    }
+    session = FakeSession([FakeResponse(payload=payload), FakeResponse(payload=payload)])
+    client = FtshareClient(session=session)
+
+    rows = client.options_member_volume_position_rankings(
+        exchange="CFFEX",
+        trade_date="20261218",
+        as_dataframe=False,
+    )
+    raw = client.options_member_volume_position_rankings(
+        exchange="CFFEX",
+        trade_date="20261218",
+        raw=True,
+    )
+
+    assert rows == items
+    assert raw == payload
+    assert [call["url"] for call in session.calls] == [
+        "https://market.ft.tech/gateway/options/member-volume-position-rankings",
+        "https://market.ft.tech/gateway/options/member-volume-position-rankings",
+    ]
+    assert session.calls[0]["params"] == {"exchange": "CFFEX", "trade_date": "20261218"}
+
+
+def test_us_bbo_endpoints_return_snapshots_and_forward_symbols():
+    quotes = [
+        {"symbol": "AAPL", "ts_millis": 1797949275000, "last_price": "343.5000"},
+        {"symbol": "MSFT", "ts_millis": 1797949275000, "last_price": "461.2000"},
+    ]
+    payload = {"code": 200, "message": "success", "data": quotes}
+    session = FakeSession([FakeResponse(payload=payload), FakeResponse(payload=payload)])
+    client = FtshareClient(session=session)
+
+    all_rows = client.us_bbo_all(as_dataframe=False)
+    batch_rows = client.us_bbo_batch(symbols="AAPL,MSFT", as_dataframe=False)
+
+    assert all_rows == quotes
+    assert batch_rows == quotes
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/us-bbo/all"
+    assert session.calls[0]["params"] == {}
+    assert session.calls[1]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/us-bbo/batch"
+    assert session.calls[1]["params"] == {"symbols": "AAPL,MSFT"}
 
 
 @pytest.mark.parametrize("method_name", ["fut_wsr", "fut_weekly_detail"])
