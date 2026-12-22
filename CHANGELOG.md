@@ -38,6 +38,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ashare_rating_factor_snapshot` referenced the non-existent doc `A股相关性Top-K.md`; corrected to `A股相关性 Top-K.md`.
 - `goodwill_industry` declared `page`/`page_size` although the service ignores both and returns every industry in one response, which made `all_pages=True` re-fetch the same rows forever. The endpoint now exposes only its documented `date` parameter.
 
+## [1.0.19] - 2026-12-22
+
+### Fixed
+- `stock_realtime_list` now validates `board` against the service-supported `star`, `chi-next`, and `new` routes, rejecting unsupported values before sending a request.
+- Distinguish the DAEC realtime stock list from the fixed-board stock list in endpoint titles and API documentation.
+- Remove the duplicate `limit_up_briefs` endpoint definition and add AST checks for duplicate dictionary keys across endpoint registries.
+
 ## [0.1.1] - 2026-06-29
 
 ### Changed
