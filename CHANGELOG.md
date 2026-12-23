@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.20] - 2026-12-23
 
 ### Added
 - New US stock latest-price endpoints: `us_lastprice_all` (美股最新价全市场行情, `GET /api/v1/market/data/us-lastprice/all`) and `us_lastprice_batch` (美股最新价批量行情, `GET /api/v1/market/data/us-lastprice/batch`).
