@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.21] - 2026-12-24
 
 ### Added
 - New LOF endpoints: `lof_candlesticks` (LOFK线, `GET /api/v1/market/data/lof-candlesticks`), `lof_candlesticks_batch` (批量LOFK线, `GET /api/v2/market/data/lof-candlesticks/batch`), `lof_realtime_minute_kline` (LOF实时分钟K线, `GET /api/v4/market/data/lof-realtime-minute-kline`), and `lof_realtime_day_kline` (LOF实时日K线, `GET /api/v4/market/data/lof-realtime-day-kline`), including a new `LofApiMixin` and `lof` endpoint registry.
