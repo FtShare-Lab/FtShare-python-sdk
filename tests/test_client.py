@@ -3011,3 +3011,159 @@ def test_futures_wsr_and_weekly_allow_4000_and_reject_4001_page_size(method_name
     with pytest.raises(ValueError, match="page_size must be between 1 and 4000"):
         getattr(client, method_name)(page_size=4001)
 
+
+def test_lof_endpoints_forward_documented_parameters():
+    candles = [{"open": "0.5470", "close": "0.5380", "ts_millis": 1784876400000}]
+    groups = [{"symbol": "161725.SZ", "items": candles, "total": 1}]
+    session = FakeSession([
+        FakeResponse(payload={"code": 200, "message": "success", "data": candles}),
+        FakeResponse(payload={"code": 200, "message": "success", "data": groups}),
+        FakeResponse(payload={"code": 200, "message": "success", "data": groups}),
+        FakeResponse(payload={"code": 200, "message": "success", "data": groups}),
+    ])
+    client = FtshareClient(session=session)
+
+    rows = client.lof_candlesticks(
+        symbol="161725.SZ",
+        interval_unit="day",
+        adjust_kind="forward",
+        since_ts_millis=1782748800000,
+        until_ts_millis=1785427200000,
+        limit=5,
+        as_dataframe=False,
+    )
+    batch_rows = client.lof_candlesticks_batch(
+        symbols=["161725.SZ", "501018.SH"],
+        interval_unit="day",
+        adjust_kind="forward",
+        since_ts_millis=1782748800000,
+        until_ts_millis=1785427200000,
+        limit=5,
+        as_dataframe=False,
+    )
+    minute_rows = client.lof_realtime_minute_kline(
+        symbols=["161725.SZ", "501018.SH"],
+        as_dataframe=False,
+    )
+    day_rows = client.lof_realtime_day_kline(
+        symbols=["161725.SZ", "501018.SH"],
+        as_dataframe=False,
+    )
+
+    assert rows == candles
+    assert batch_rows == groups
+    assert minute_rows == groups
+    assert day_rows == groups
+    assert [call["url"] for call in session.calls] == [
+        "https://ftai.chat/ftshare-gateway/api/v1/market/data/lof-candlesticks",
+        "https://ftai.chat/ftshare-gateway/api/v2/market/data/lof-candlesticks/batch",
+        "https://ftai.chat/ftshare-gateway/api/v4/market/data/lof-realtime-minute-kline",
+        "https://ftai.chat/ftshare-gateway/api/v4/market/data/lof-realtime-day-kline",
+    ]
+    assert session.calls[0]["params"] == {
+        "symbol": "161725.SZ",
+        "interval_unit": "day",
+        "adjust_kind": "forward",
+        "since_ts_millis": 1782748800000,
+        "until_ts_millis": 1785427200000,
+        "limit": 5,
+    }
+    assert session.calls[1]["params"] == {
+        "symbols": "161725.SZ,501018.SH",
+        "interval_unit": "day",
+        "adjust_kind": "forward",
+        "since_ts_millis": 1782748800000,
+        "until_ts_millis": 1785427200000,
+        "limit": 5,
+    }
+    assert session.calls[2]["params"] == {"symbols": "161725.SZ,501018.SH"}
+    assert session.calls[3]["params"] == {"symbols": "161725.SZ,501018.SH"}
+
+
+@pytest.mark.parametrize(
+    ("method_name", "kwargs", "expected_path", "expected_params"),
+    [
+        (
+            "options_institution_volume_ranking",
+            {"trade_date": "20261218", "page": 1, "page_size": 5},
+            "options/institution-volume-ranking",
+            {"trade_date": "20261218", "page": 1, "page_size": 5},
+        ),
+        (
+            "options_institution_position_ranking",
+            {"security_id": "510050.SH", "start_date": "20261201", "end_date": "20261218", "page": 1, "page_size": 5},
+            "options/institution-position-ranking",
+            {"security_id": "510050.SH", "start_date": "20261201", "end_date": "20261218", "page": 1, "page_size": 5},
+        ),
+        (
+            "options_market_daily",
+            {"trade_date": "20261218", "exchange": "SSE", "page": 1, "page_size": 5},
+            "options/market-daily",
+            {"trade_date": "20261218", "exchange": "SSE", "page": 1, "page_size": 5},
+        ),
+        (
+            "options_market_monthly",
+            {"month": "202611", "page": 1, "page_size": 5},
+            "options/market-monthly",
+            {"month": "202611", "page": 1, "page_size": 5},
+        ),
+    ],
+)
+def test_new_options_market_endpoints_use_public_paths_and_pagination(
+    method_name, kwargs, expected_path, expected_params,
+):
+    records = [{"security_id": "510300.SH", "trade_date": "20261218"}]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = getattr(client, method_name)(as_dataframe=False, **kwargs)
+
+    assert rows == records
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + expected_path
+    assert session.calls[0]["params"] == expected_params
+    with pytest.raises(ValueError, match="page_size must be between 1 and 10000"):
+        getattr(client, method_name)(page_size=10001)
+
+
+def test_futures_kline_pattern_annotations_paginates_with_4000_page_cap():
+    records = [{
+        "date": "2026-12-18",
+        "futures_code": "A2705.DCE",
+        "futures_name": "黄大豆1号",
+        "pattern": "上升三角形",
+        "status": "confirmed",
+        "confidence": 0.68,
+        "key_points": [{"label": "左底", "time": "2026-12-15 11:00", "price": 5128.0}],
+        "image_hash": None,
+    }]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = client.futures_kline_pattern_annotations(
+        date="20261218",
+        futures_code="A2705.DCE",
+        pattern="上升三角形",
+        version="v1_0",
+        page=1,
+        page_size=5,
+        as_dataframe=False,
+    )
+
+    assert rows == records
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v3/market/data/futures/kline-pattern-annotations"
+    assert session.calls[0]["params"] == {
+        "date": "20261218",
+        "futures_code": "A2705.DCE",
+        "pattern": "上升三角形",
+        "version": "v1_0",
+        "page": 1,
+        "page_size": 5,
+    }
+
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+    client.futures_kline_pattern_annotations(page=1, page_size=4000, as_dataframe=False)
+    assert session.calls[0]["params"] == {"page": 1, "page_size": 4000}
+    with pytest.raises(ValueError, match="page_size must be between 1 and 4000"):
+        client.futures_kline_pattern_annotations(page_size=4001)
+

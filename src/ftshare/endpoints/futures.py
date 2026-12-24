@@ -192,5 +192,13 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'original_api': 'a50_history_minute_kline',
         'params': ('futures_code', 'market_id', 'since_ts_millis', 'until_ts_millis', 'limit', 'interval_value'),
     },
+    'futures_kline_pattern_annotations': {
+        'path': 'api/v3/market/data/futures/kline-pattern-annotations',
+        'title': '期货K线形态标注',
+        'doc_file': '期货K线形态标注.md',
+        'original_api': 'futures_kline_pattern_annotations',
+        'params': ('date', 'futures_code', 'pattern', 'version', 'page', 'page_size'),
+        'max_page_size': 4000,
+    },
 
 })

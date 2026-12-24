@@ -201,3 +201,275 @@ class OptionsApiMixin:
             as_dataframe=as_dataframe,
             **request_params,
         )
+
+    def options_institution_volume_ranking(
+        self,
+        security_id: Any | None = None,
+        exchange: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权机构成交量排名.
+
+        Endpoint: ``options/institution-volume-ranking``.
+        Method: ``GET``.
+        Documented endpoint: ``options_institution_volume_ranking``.
+
+        Args:
+            security_id: 标的 ETF 代码，如 ``510300.SH``；仅接受 6 位代码加 ``.SH`` 或 ``.SZ`` 后缀 (type: string; required: N).
+            exchange: 交易所过滤：``SSE`` 或 ``SZSE``；不能单独作为过滤条件 (type: string; required: N).
+            trade_date: 单个交易日，``YYYYMMDD`` 或 ``YYYY-MM-DD``；与日期区间互斥 (type: string; required: N).
+            start_date: 起始交易日（含）；必须与 ``end_date`` 成对传入 (type: string; required: N).
+            end_date: 结束交易日（含）；必须与 ``start_date`` 成对传入 (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: Rows per page. The SDK validates this against the endpoint-specific maximum of 10000.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+            payloads when multi-page fetching is used with ``raw=True``.
+        """
+        request_params = {
+            'security_id': security_id,
+            'exchange': exchange,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+        }
+        request_params.update(kwargs)
+        path = ENDPOINTS['options_institution_volume_ranking'].path
+        return self.get_paginated(
+            path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=10000,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )
+
+    def options_institution_position_ranking(
+        self,
+        security_id: Any | None = None,
+        exchange: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权机构持仓量排名.
+
+        Endpoint: ``options/institution-position-ranking``.
+        Method: ``GET``.
+        Documented endpoint: ``options_institution_position_ranking``.
+
+        Args:
+            security_id: 标的 ETF 代码，如 ``510050.SH``；仅接受 6 位代码加 ``.SH`` 或 ``.SZ`` 后缀 (type: string; required: N).
+            exchange: 交易所过滤：``SSE`` 或 ``SZSE``；不能单独作为过滤条件 (type: string; required: N).
+            trade_date: 单个交易日，``YYYYMMDD`` 或 ``YYYY-MM-DD``；与日期区间互斥 (type: string; required: N).
+            start_date: 起始交易日（含）；必须与 ``end_date`` 成对传入 (type: string; required: N).
+            end_date: 结束交易日（含）；必须与 ``start_date`` 成对传入 (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: Rows per page. The SDK validates this against the endpoint-specific maximum of 10000.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+            payloads when multi-page fetching is used with ``raw=True``.
+        """
+        request_params = {
+            'security_id': security_id,
+            'exchange': exchange,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+        }
+        request_params.update(kwargs)
+        path = ENDPOINTS['options_institution_position_ranking'].path
+        return self.get_paginated(
+            path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=10000,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )
+
+    def options_market_daily(
+        self,
+        security_id: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        exchange: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权标的日成交持仓汇总.
+
+        Endpoint: ``options/market-daily``.
+        Method: ``GET``.
+        Documented endpoint: ``options_market_daily``.
+
+        Args:
+            security_id: ETF 标的代码，如 ``510050.SH``、``159915.SZ``；仅接受 6 位代码加 ``.SH`` 或 ``.SZ`` 后缀 (type: string; required: N).
+            trade_date: 单个交易日，``YYYYMMDD`` 或 ``YYYY-MM-DD``；与日期区间互斥 (type: string; required: N).
+            start_date: 起始交易日（含）；可单独传入 (type: string; required: N).
+            end_date: 结束交易日（含）；可单独传入 (type: string; required: N).
+            exchange: 交易所过滤：``SSE`` 或 ``SZSE``；不能单独作为过滤条件 (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: Rows per page. The SDK validates this against the endpoint-specific maximum of 10000.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+            payloads when multi-page fetching is used with ``raw=True``.
+        """
+        request_params = {
+            'security_id': security_id,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'exchange': exchange,
+        }
+        request_params.update(kwargs)
+        path = ENDPOINTS['options_market_daily'].path
+        return self.get_paginated(
+            path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=10000,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )
+
+    def options_market_monthly(
+        self,
+        month: Any | None = None,
+        start_month: Any | None = None,
+        end_month: Any | None = None,
+        security_id: Any | None = None,
+        exchange: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权标的月成交持仓汇总.
+
+        Endpoint: ``options/market-monthly``.
+        Method: ``GET``.
+        Documented endpoint: ``options_market_monthly``.
+
+        Args:
+            month: 单个统计月份，``YYYYMM``；与 ``start_month``、``end_month`` 互斥 (type: string; required: N).
+            start_month: 起始月份（含），``YYYYMM``；可单独传入 (type: string; required: N).
+            end_month: 结束月份（含），``YYYYMM``；可单独传入 (type: string; required: N).
+            security_id: ETF 标的代码，如 ``510050.SH``、``159915.SZ``；仅接受 6 位代码加 ``.SH`` 或 ``.SZ`` 后缀 (type: string; required: N).
+            exchange: 交易所过滤：``SSE`` 或 ``SZSE``；不能单独作为过滤条件 (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: Rows per page. The SDK validates this against the endpoint-specific maximum of 10000.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+            payloads when multi-page fetching is used with ``raw=True``.
+        """
+        request_params = {
+            'month': month,
+            'start_month': start_month,
+            'end_month': end_month,
+            'security_id': security_id,
+            'exchange': exchange,
+        }
+        request_params.update(kwargs)
+        path = ENDPOINTS['options_market_monthly'].path
+        return self.get_paginated(
+            path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=10000,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )

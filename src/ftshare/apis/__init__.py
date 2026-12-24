@@ -6,6 +6,7 @@ from .us import UsApiMixin
 from .usdark import UsdarkApiMixin
 from .index import IndexApiMixin
 from .etf import EtfApiMixin
+from .lof import LofApiMixin
 from .fund import FundApiMixin
 from .futures import FuturesApiMixin
 from .options import OptionsApiMixin
@@ -22,6 +23,7 @@ __all__ = [
     'UsdarkApiMixin',
     'IndexApiMixin',
     'EtfApiMixin',
+    'LofApiMixin',
     'FundApiMixin',
     'FuturesApiMixin',
     'OptionsApiMixin',

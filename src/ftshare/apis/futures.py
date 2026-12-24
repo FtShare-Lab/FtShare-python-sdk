@@ -1157,3 +1157,68 @@ class FuturesApiMixin:
             as_dataframe=as_dataframe,
             **params,
         )
+
+    def futures_kline_pattern_annotations(
+        self,
+        date: Any | None = None,
+        futures_code: Any | None = None,
+        pattern: Any | None = None,
+        version: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期货K线形态标注.
+
+        Endpoint: ``api/v3/market/data/futures/kline-pattern-annotations``.
+        Method: ``GET``.
+        Documented endpoint: ``futures_kline_pattern_annotations``.
+
+        Args:
+            date: 快照日期，格式 ``YYYYMMDD``；缺省为当天，按 CST 自然日计算 (type: string; required: N).
+            futures_code: 合约代码，可带交易所后缀（如 ``A2705.DCE``）或裸合约代码（如 ``A2705``） (type: string; required: N).
+            pattern: 形态名等值筛选，如 ``箱体整理``、``双重顶``、``W底`` (type: string; required: N).
+            version: 数据版本，默认 ``v1_0`` (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: Rows per page, default 50. The SDK validates this against the endpoint-specific maximum of 4000.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+            payloads when multi-page fetching is used with ``raw=True``.
+        """
+        request_params = {
+            'date': date,
+            'futures_code': futures_code,
+            'pattern': pattern,
+            'version': version,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['futures_kline_pattern_annotations']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )

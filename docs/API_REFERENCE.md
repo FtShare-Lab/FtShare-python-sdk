@@ -6,7 +6,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 279 |
+| SDK 方法总数 | 288 |
 
 ## 专题分布
 
@@ -18,9 +18,10 @@
 | 暗盘数据 | 4 | `ftshare.apis.usdark` | `ftshare.endpoints.usdark` |
 | 指数专题 | 16 | `ftshare.apis.index` | `ftshare.endpoints.index` |
 | ETF专题 | 17 | `ftshare.apis.etf` | `ftshare.endpoints.etf` |
+| LOF专题 | 4 | `ftshare.apis.lof` | `ftshare.endpoints.lof` |
 | 公募基金 | 18 | `ftshare.apis.fund` | `ftshare.endpoints.fund` |
-| 期货数据 | 25 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
-| 期权数据 | 3 | `ftshare.apis.options` | `ftshare.endpoints.options` |
+| 期货数据 | 26 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
+| 期权数据 | 7 | `ftshare.apis.options` | `ftshare.endpoints.options` |
 | 债券专题 | 9 | `ftshare.apis.bond` | `ftshare.endpoints.bond` |
 | 宏观经济 | 23 | `ftshare.apis.economic` | `ftshare.endpoints.economic` |
 | 大模型语料 | 13 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
@@ -250,6 +251,15 @@
 | [`etf_realtime_day_kline`](#api-etf-realtime-day-kline) | ETF实时日K线 | `GET` | `api/v4/market/data/etf-realtime-day-kline` | `symbols` | `ETF实时日K线.md` |
 | [`etf_realtime_minute_kline`](#api-etf-realtime-minute-kline) | ETF实时分钟K线 | `GET` | `api/v4/market/data/etf-realtime-minute-kline` | `symbols` | `ETF实时分钟K线.md` |
 
+### LOF专题
+
+| SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
+|---|---|---|---|---|---|
+| [`lof_candlesticks`](#api-lof-candlesticks) | LOFK线 | `GET` | `api/v1/market/data/lof-candlesticks` | `symbol`, `interval_unit`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit` | `LOFK线.md` |
+| [`lof_candlesticks_batch`](#api-lof-candlesticks-batch) | 批量LOFK线 | `GET` | `api/v2/market/data/lof-candlesticks/batch` | `symbols`, `interval_unit`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit` | `批量LOFK线.md` |
+| [`lof_realtime_minute_kline`](#api-lof-realtime-minute-kline) | LOF实时分钟K线 | `GET` | `api/v4/market/data/lof-realtime-minute-kline` | `symbols` | `LOF实时分钟K线.md` |
+| [`lof_realtime_day_kline`](#api-lof-realtime-day-kline) | LOF实时日K线 | `GET` | `api/v4/market/data/lof-realtime-day-kline` | `symbols` | `LOF实时日K线.md` |
+
 ### 公募基金
 
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
@@ -294,6 +304,7 @@
 | [`futures_dominant_mapping`](#api-futures-dominant-mapping) | 期货主力合约映射 | `GET` | `api/v1/market/data/futures/dominant-mapping` | `trade_date`, `rule_version` | `期货主力合约映射.md` |
 | [`futures_kline`](#api-futures-kline) | 期货合约历史K线 | `GET` | `api/v1/market/data/futures/kline` | `symbol`, `interval`, `start`, `end`, `limit` | `期货合约历史K线.md` |
 | [`futures_kline_batch`](#api-futures-kline-batch) | 批量期货合约历史K线 | `GET` | `api/v2/market/data/futures/kline/batch` | `symbols`, `interval`, `start`, `end`, `limit` | `批量期货合约历史K线.md` |
+| [`futures_kline_pattern_annotations`](#api-futures-kline-pattern-annotations) | 期货K线形态标注 | `GET` | `api/v3/market/data/futures/kline-pattern-annotations` | `date`, `futures_code`, `pattern`, `version`, `page`, `page_size` | `期货K线形态标注.md` |
 | [`futures_minutes`](#api-futures-minutes) | 期货历史分钟K线 | `GET` | `api/v2/market/data/futures_minutes` | `symbol`, `symbols`, `interval`, `start`, `end`, `limit` | `期货历史分钟K线.md` |
 | [`futures_minutes_single`](#api-futures-minutes-single) | 期货历史分钟K线单合约 | `GET` | `api/v2/market/data/futures_minutes/single` | `symbol`, `interval`, `start`, `end`, `limit` | `期货历史分钟K线单合约.md` |
 | [`futures_minutes_realtime`](#api-futures-minutes-realtime) | 期货实时分钟K线 | `GET` | `api/v4/market/data/futures_minutes/realtime` | `symbols` | `期货实时分钟K线.md` |
@@ -310,6 +321,10 @@
 |---|---|---|---|---|---|
 | [`options_daily`](#api-options-daily) | 期权日线行情 | `GET` | `options/daily-kline` | `security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size` | `期权日线行情.md` |
 | [`options_greeks`](#api-options-greeks) | 期权风险指标 | `GET` | `options/greeks` | `trade_date`, `symbol`, `symbols`, `underlying`, `exchange`, `call_put`, `since_date`, `until_date`, `page`, `page_size` | `期权风险指标.md` |
+| [`options_institution_position_ranking`](#api-options-institution-position-ranking) | 期权机构持仓量排名 | `GET` | `options/institution-position-ranking` | `security_id`, `exchange`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `期权机构持仓量排名.md` |
+| [`options_institution_volume_ranking`](#api-options-institution-volume-ranking) | 期权机构成交量排名 | `GET` | `options/institution-volume-ranking` | `security_id`, `exchange`, `trade_date`, `start_date`, `end_date`, `page`, `page_size` | `期权机构成交量排名.md` |
+| [`options_market_daily`](#api-options-market-daily) | 期权标的日成交持仓汇总 | `GET` | `options/market-daily` | `security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size` | `期权标的日成交持仓汇总.md` |
+| [`options_market_monthly`](#api-options-market-monthly) | 期权标的月成交持仓汇总 | `GET` | `options/market-monthly` | `month`, `start_month`, `end_month`, `security_id`, `exchange`, `page`, `page_size` | `期权标的月成交持仓汇总.md` |
 | [`options_member_volume_position_rankings`](#api-options-member-volume-position-rankings) | 期权会员成交持仓排名 | `GET` | `options/member-volume-position-rankings` | `series`, `exchange`, `trade_date` | `期权会员成交持仓排名.md` |
 
 ### 债券专题
@@ -4964,6 +4979,47 @@ ETF实时日K线.
 ETF实时分钟K线.
 ```
 
+### LOF专题
+
+<h4 id="api-lof-candlesticks"><code>lof_candlesticks</code></h4>
+
+- 接口名称：LOFK线
+- HTTP：`GET`
+- Path：`api/v1/market/data/lof-candlesticks`
+- 参数：`symbol`, `interval_unit`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit`
+- 来源文档：`LOFK线.md`
+- 原始接口：`lof_candlesticks`
+
+<h4 id="api-lof-candlesticks-batch"><code>lof_candlesticks_batch</code></h4>
+
+- 接口名称：批量LOFK线
+- HTTP：`GET`
+- Path：`api/v2/market/data/lof-candlesticks/batch`
+- 参数：`symbols`, `interval_unit`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit`
+- 来源文档：`批量LOFK线.md`
+- 原始接口：`lof_candlesticks_batch`
+- 说明：`symbols` 支持 list/tuple（SDK 自动序列化为逗号分隔字符串）或已是逗号分隔/JSON 字符串的代码列表。
+
+<h4 id="api-lof-realtime-minute-kline"><code>lof_realtime_minute_kline</code></h4>
+
+- 接口名称：LOF实时分钟K线
+- HTTP：`GET`
+- Path：`api/v4/market/data/lof-realtime-minute-kline`
+- 参数：`symbols`
+- 来源文档：`LOF实时分钟K线.md`
+- 原始接口：`lof_realtime_minute_kline`
+- 说明：`symbols` 支持 list/tuple（SDK 自动序列化为逗号分隔字符串）或已是逗号分隔/JSON 字符串的代码列表。
+
+<h4 id="api-lof-realtime-day-kline"><code>lof_realtime_day_kline</code></h4>
+
+- 接口名称：LOF实时日K线
+- HTTP：`GET`
+- Path：`api/v4/market/data/lof-realtime-day-kline`
+- 参数：`symbols`
+- 来源文档：`LOF实时日K线.md`
+- 原始接口：`lof_realtime_day_kline`
+- 说明：`symbols` 支持 list/tuple（SDK 自动序列化为逗号分隔字符串）或已是逗号分隔/JSON 字符串的代码列表。
+
 ### 公募基金
 
 <h4 id="api-fund-asset-allocation"><code>fund_asset_allocation</code></h4>
@@ -8078,3 +8134,53 @@ Raises:
 - 来源文档：`期权会员成交持仓排名.md`
 - 原始接口：`options_member_volume_position_rankings`
 - 说明：默认提取 `data.items`；`raw=True` 返回含 `items` 与 `summaries` 的完整响应。
+
+<h4 id="api-options-institution-volume-ranking"><code>options_institution_volume_ranking</code></h4>
+
+- 接口名称：期权机构成交量排名
+- HTTP：`GET`
+- Path：`options/institution-volume-ranking`
+- 参数：`security_id`, `exchange`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 来源文档：`期权机构成交量排名.md`
+- 原始接口：`options_institution_volume_ranking`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000。
+
+<h4 id="api-options-institution-position-ranking"><code>options_institution_position_ranking</code></h4>
+
+- 接口名称：期权机构持仓量排名
+- HTTP：`GET`
+- Path：`options/institution-position-ranking`
+- 参数：`security_id`, `exchange`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 来源文档：`期权机构持仓量排名.md`
+- 原始接口：`options_institution_position_ranking`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000。
+
+<h4 id="api-options-market-daily"><code>options_market_daily</code></h4>
+
+- 接口名称：期权标的日成交持仓汇总
+- HTTP：`GET`
+- Path：`options/market-daily`
+- 参数：`security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `page`, `page_size`
+- 来源文档：`期权标的日成交持仓汇总.md`
+- 原始接口：`options_market_daily`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000。
+
+<h4 id="api-options-market-monthly"><code>options_market_monthly</code></h4>
+
+- 接口名称：期权标的月成交持仓汇总
+- HTTP：`GET`
+- Path：`options/market-monthly`
+- 参数：`month`, `start_month`, `end_month`, `security_id`, `exchange`, `page`, `page_size`
+- 来源文档：`期权标的月成交持仓汇总.md`
+- 原始接口：`options_market_monthly`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000。
+
+<h4 id="api-futures-kline-pattern-annotations"><code>futures_kline_pattern_annotations</code></h4>
+
+- 接口名称：期货K线形态标注
+- HTTP：`GET`
+- Path：`api/v3/market/data/futures/kline-pattern-annotations`
+- 参数：`date`, `futures_code`, `pattern`, `version`, `page`, `page_size`
+- 来源文档：`期货K线形态标注.md`
+- 原始接口：`futures_kline_pattern_annotations`
+- 说明：分页返回 `data.records`，`page_size` 上限 4000；不包含图片下载接口。

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- New LOF endpoints: `lof_candlesticks` (LOFK线, `GET /api/v1/market/data/lof-candlesticks`), `lof_candlesticks_batch` (批量LOFK线, `GET /api/v2/market/data/lof-candlesticks/batch`), `lof_realtime_minute_kline` (LOF实时分钟K线, `GET /api/v4/market/data/lof-realtime-minute-kline`), and `lof_realtime_day_kline` (LOF实时日K线, `GET /api/v4/market/data/lof-realtime-day-kline`), including a new `LofApiMixin` and `lof` endpoint registry.
+- New options endpoints: `options_institution_volume_ranking` (期权机构成交量排名, `GET /options/institution-volume-ranking`), `options_institution_position_ranking` (期权机构持仓量排名, `GET /options/institution-position-ranking`), `options_market_daily` (期权标的日成交持仓汇总, `GET /options/market-daily`), and `options_market_monthly` (期权标的月成交持仓汇总, `GET /options/market-monthly`) with pagination up to 10000 rows per page.
+- New futures endpoint: `futures_kline_pattern_annotations` (期货K线形态标注, `GET /api/v3/market/data/futures/kline-pattern-annotations`) with pagination up to 4000 rows per page.
+
 ## [1.0.20] - 2026-12-23
 
 ### Added
