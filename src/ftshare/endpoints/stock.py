@@ -1064,4 +1064,83 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('trade_date',),
     },
 
+    'fzt_supply_chain_chains': {
+        'path': 'fzt/data/supply-chain/chains',
+        'title': '产业链目录与节点',
+        'doc_file': '产业链目录与节点.md',
+        'original_api': 'fzt_supply_chain_chains',
+        'params': ('view', 'category_name', 'chain_name', 'segment', 'snapshot_date', 'page', 'page_size'),
+        'max_page_size': 500,
+    },
+
+    'fzt_supply_chain_industries': {
+        'path': 'fzt/data/supply-chain/industries',
+        'title': '行业检索与上下游',
+        'doc_file': '行业检索与上下游.md',
+        'original_api': 'fzt_supply_chain_industries',
+        'params': (
+            'view', 'keyword', 'industry_name', 'industry_path',
+            'parent_name', 'parent_path', 'side', 'snapshot_date', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+
+    'fzt_supply_chain_companies': {
+        'path': 'fzt/data/supply-chain/companies',
+        'title': '公司与行业关联',
+        'doc_file': '公司与行业关联.md',
+        'original_api': 'fzt_supply_chain_companies',
+        'params': (
+            'industry_name', 'keyword', 'industry_path', 'stock_code',
+            'company_name', 'role', 'snapshot_date', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+
+    'fzt_supply_chain_products': {
+        'path': 'fzt/data/supply-chain/products',
+        'title': '公司主营产品',
+        'doc_file': '公司主营产品.md',
+        'original_api': 'fzt_supply_chain_products',
+        'params': ('stock_code', 'company_name', 'snapshot_date', 'page', 'page_size'),
+        'max_page_size': 500,
+    },
+
+    'fzt_supply_chain_statistics': {
+        'path': 'fzt/data/supply-chain/statistics',
+        'title': '每日统计与成分结构',
+        'doc_file': '每日统计与成分结构.md',
+        'original_api': 'fzt_supply_chain_statistics',
+        'params': (
+            'level', 'chain_name', 'segment', 'trade_date',
+            'start_date', 'end_date', 'snapshot_date', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+
+    'fzt_supply_chain_heat': {
+        'path': 'fzt/data/supply-chain/heat',
+        'title': '产业链热度、环节异动与排行榜',
+        'doc_file': '产业链热度、环节异动与排行榜.md',
+        'original_api': 'fzt_supply_chain_heat',
+        'params': (
+            'level', 'ranking', 'chain_name', 'segment', 'trade_date',
+            'start_date', 'end_date', 'category_name', 'sort_by', 'order',
+            'snapshot_date', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+
+    'fzt_supply_chain_exposure': {
+        'path': 'fzt/data/supply-chain/exposure',
+        'title': '个股产业链暴露与关联企业',
+        'doc_file': '个股产业链暴露与关联企业.md',
+        'original_api': 'fzt_supply_chain_exposure',
+        'params': (
+            'view', 'stock_code', 'chain_name', 'segment', 'group_by',
+            'direction', 'trade_date', 'snapshot_date', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+
 })

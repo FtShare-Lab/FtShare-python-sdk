@@ -175,4 +175,13 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'max_page_size': 1000,
     },
 
+    'fzt_macro_reserves': {
+        'path': 'fzt/data/macro/reserves',
+        'title': '中国黄金与外汇储备',
+        'doc_file': '中国黄金与外汇储备.md',
+        'original_api': 'fzt_macro_reserves',
+        'params': ('reserve_type', 'period', 'start_period', 'end_period', 'page', 'page_size'),
+        'max_page_size': 500,
+    },
+
 })

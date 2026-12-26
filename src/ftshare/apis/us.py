@@ -185,3 +185,245 @@ class UsApiMixin:
             as_dataframe=as_dataframe,
             **request_params,
         )
+
+    def fzt_congress_trades(
+        self,
+        member_name: Any | None = None,
+        stock_code: Any | None = None,
+        chamber: Any | None = None,
+        owner_type: Any | None = None,
+        transaction_type: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        filing_date: Any | None = None,
+        filing_start_date: Any | None = None,
+        filing_end_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """美国国会议员交易披露明细.
+
+        Endpoint: ``fzt/data/congress/trades``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_congress_trades``.
+        """
+        request_params = {
+            'member_name': member_name,
+            'stock_code': stock_code,
+            'chamber': chamber,
+            'owner_type': owner_type,
+            'transaction_type': transaction_type,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'filing_date': filing_date,
+            'filing_start_date': filing_start_date,
+            'filing_end_date': filing_end_date,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_congress_trades']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )
+
+    def fzt_us_financials_income_statement(
+        self,
+        stock_code: Any | None = None,
+        fiscal_year: Any | None = None,
+        report_type: Any | None = None,
+        period_end: Any | None = None,
+        basis: Any | None = None,
+        period_end_from: Any | None = None,
+        period_end_to: Any | None = None,
+        filed_through: Any | None = None,
+        report_currency: Any | None = None,
+        revision: Any | None = None,
+        fields: Sequence[str] | str | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """美股SEC利润表.
+
+        Endpoint: ``fzt/data/us-financials/income-statement``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_us_financials_income_statement``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter
+        so requested financial metrics are returned alongside common report fields.
+        """
+        request_params = {
+            'stock_code': stock_code,
+            'fiscal_year': fiscal_year,
+            'report_type': report_type,
+            'period_end': period_end,
+            'basis': basis,
+            'period_end_from': period_end_from,
+            'period_end_to': period_end_to,
+            'filed_through': filed_through,
+            'report_currency': report_currency,
+            'revision': revision,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_us_financials_income_statement']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def fzt_us_financials_cash_flow(
+        self,
+        stock_code: Any | None = None,
+        fiscal_year: Any | None = None,
+        report_type: Any | None = None,
+        period_end: Any | None = None,
+        basis: Any | None = None,
+        period_end_from: Any | None = None,
+        period_end_to: Any | None = None,
+        filed_through: Any | None = None,
+        report_currency: Any | None = None,
+        revision: Any | None = None,
+        fields: Sequence[str] | str | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """美股SEC现金流量表.
+
+        Endpoint: ``fzt/data/us-financials/cash-flow``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_us_financials_cash_flow``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter
+        so requested financial metrics are returned alongside common report fields.
+        """
+        request_params = {
+            'stock_code': stock_code,
+            'fiscal_year': fiscal_year,
+            'report_type': report_type,
+            'period_end': period_end,
+            'basis': basis,
+            'period_end_from': period_end_from,
+            'period_end_to': period_end_to,
+            'filed_through': filed_through,
+            'report_currency': report_currency,
+            'revision': revision,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_us_financials_cash_flow']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def fzt_us_financials_balance_sheet(
+        self,
+        stock_code: Any | None = None,
+        fiscal_year: Any | None = None,
+        report_type: Any | None = None,
+        period_end: Any | None = None,
+        basis: Any | None = None,
+        period_end_from: Any | None = None,
+        period_end_to: Any | None = None,
+        filed_through: Any | None = None,
+        report_currency: Any | None = None,
+        revision: Any | None = None,
+        fields: Sequence[str] | str | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """美股SEC资产负债表.
+
+        Endpoint: ``fzt/data/us-financials/balance-sheet``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_us_financials_balance_sheet``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter
+        so requested financial metrics are returned alongside common report fields.
+        """
+        request_params = {
+            'stock_code': stock_code,
+            'fiscal_year': fiscal_year,
+            'report_type': report_type,
+            'period_end': period_end,
+            'basis': basis,
+            'period_end_from': period_end_from,
+            'period_end_to': period_end_to,
+            'filed_through': filed_through,
+            'report_currency': report_currency,
+            'revision': revision,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_us_financials_balance_sheet']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )

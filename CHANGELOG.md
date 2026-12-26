@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- New US congress & SEC financial endpoints: `fzt_congress_trades` (`GET /fzt/data/congress/trades`), `fzt_us_financials_income_statement` (`GET /fzt/data/us-financials/income-statement`), `fzt_us_financials_cash_flow` (`GET /fzt/data/us-financials/cash-flow`), and `fzt_us_financials_balance_sheet` (`GET /fzt/data/us-financials/balance-sheet`) with `page_size` cap 500. Added `forward_fields` support on `BaseClient` so server-side `fields` query projection works while preserving common report fields.
+- New supply-chain endpoints: `fzt_supply_chain_chains`, `fzt_supply_chain_industries`, `fzt_supply_chain_companies`, `fzt_supply_chain_products`, `fzt_supply_chain_statistics`, `fzt_supply_chain_heat`, and `fzt_supply_chain_exposure` under `/fzt/data/supply-chain/*` with `page_size` cap 500.
+- New macro reserves endpoint: `fzt_macro_reserves` (`GET /fzt/data/macro/reserves`) with `page_size` cap 500.
+
 ## [1.0.21] - 2026-12-24
 
 ### Added
