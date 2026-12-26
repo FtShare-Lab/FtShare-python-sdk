@@ -93,6 +93,7 @@ class BaseClient:
         fields: Sequence[str] | str | None = None,
         as_dataframe: bool = True,
         unwrap_bare_data: bool = False,
+        forward_fields: bool = False,
         **params: Any,
     ) -> Any:
         """Send a GET request and normalize the response.
@@ -129,6 +130,7 @@ class BaseClient:
             fields=fields,
             as_dataframe=as_dataframe,
             unwrap_bare_data=unwrap_bare_data,
+            forward_fields=forward_fields,
             **params,
         )
 
@@ -159,11 +161,16 @@ class BaseClient:
         fields: Sequence[str] | str | None = None,
         as_dataframe: bool = True,
         unwrap_bare_data: bool = False,
+        forward_fields: bool = False,
         **params: Any,
     ) -> Any:
         """Send an HTTP request and normalize the response."""
         url = self._url_for(path)
         clean_params = {key: value for key, value in params.items() if value is not None}
+        if forward_fields and fields is not None:
+            normalized_fields = self._normalize_fields(fields)
+            if normalized_fields:
+                clean_params["fields"] = ",".join(normalized_fields)
         request_method = method.upper()
         if request_method != "GET":
             raise ValueError(f"Unsupported HTTP method: {method}")
@@ -191,7 +198,8 @@ class BaseClient:
             return payload
 
         result = self._extract_tabular(payload, unwrap_bare_data=unwrap_bare_data)
-        result = self._select_fields(result, fields)
+        if not forward_fields:
+            result = self._select_fields(result, fields)
         if as_dataframe:
             return self._to_dataframe(result)
         return result
@@ -263,6 +271,7 @@ class BaseClient:
         fields: Sequence[str] | str | None = None,
         as_dataframe: bool = True,
         unwrap_bare_data: bool = False,
+        forward_fields: bool = False,
         **params: Any,
     ) -> Any:
         """Send a request to an endpoint that supports page/page_size.
@@ -305,6 +314,7 @@ class BaseClient:
                 fields=fields,
                 as_dataframe=as_dataframe,
                 unwrap_bare_data=unwrap_bare_data,
+                forward_fields=forward_fields,
                 **params,
             )
 
@@ -331,6 +341,8 @@ class BaseClient:
                 page=effective_page,
                 page_size=request_page_size,
                 raw=True,
+                fields=fields if forward_fields else None,
+                forward_fields=forward_fields,
                 **params,
             )
             payloads.append(payload)
@@ -372,7 +384,7 @@ class BaseClient:
 
         if limit is not None:
             rows = rows[:limit]
-        result = self._select_fields(rows, fields)
+        result = rows if forward_fields else self._select_fields(rows, fields)
         if as_dataframe:
             return self._to_dataframe(result)
         return result

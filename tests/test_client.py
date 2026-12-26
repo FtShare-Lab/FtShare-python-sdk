@@ -3167,3 +3167,129 @@ def test_futures_kline_pattern_annotations_paginates_with_4000_page_cap():
     with pytest.raises(ValueError, match="page_size must be between 1 and 4000"):
         client.futures_kline_pattern_annotations(page_size=4001)
 
+
+
+@pytest.mark.parametrize(
+    ("method_name", "expected_path", "metric_fields"),
+    [
+        (
+            "fzt_us_financials_income_statement",
+            "fzt/data/us-financials/income-statement",
+            ["operating_revenue", "consolidated_net_income"],
+        ),
+        (
+            "fzt_us_financials_cash_flow",
+            "fzt/data/us-financials/cash-flow",
+            ["operating_cash_flow", "capital_expenditures"],
+        ),
+        (
+            "fzt_us_financials_balance_sheet",
+            "fzt/data/us-financials/balance-sheet",
+            ["total_assets", "total_equity"],
+        ),
+    ],
+)
+def test_fzt_us_financials_forwards_fields_and_preserves_common_columns(
+    method_name,
+    expected_path,
+    metric_fields,
+):
+    records = [{
+        "stock_code": "AAPL.US",
+        "fiscal_year": 2024,
+        "report_type": "FY",
+        metric_fields[0]: "100.0000000000",
+        metric_fields[1]: "50.0000000000",
+    }]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = getattr(client, method_name)(
+        stock_code="AAPL.US",
+        fiscal_year=2024,
+        fields=metric_fields,
+        page=1,
+        page_size=5,
+        as_dataframe=False,
+    )
+
+    assert rows == records
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/" + expected_path
+    assert session.calls[0]["params"] == {
+        "stock_code": "AAPL.US",
+        "fiscal_year": 2024,
+        "fields": ",".join(metric_fields),
+        "page": 1,
+        "page_size": 5,
+    }
+    with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
+        getattr(client, method_name)(page_size=501)
+
+
+def test_fzt_supply_chain_heat_forwards_boolean_ranking_and_page_cap():
+    records = [{"chain_name": "3D打印", "rank": 1, "heat_rank": 1, "heat_score": 95.2}]
+    session = FakeSession([FakeResponse(payload=paginated_records(records))])
+    client = FtshareClient(session=session)
+
+    rows = client.fzt_supply_chain_heat(
+        ranking=True,
+        trade_date=20261214,
+        sort_by="heat_score",
+        order="desc",
+        page=1,
+        page_size=5,
+        as_dataframe=False,
+    )
+
+    assert rows == records
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/supply-chain/heat"
+    assert session.calls[0]["params"] == {
+        "ranking": "true",
+        "trade_date": 20261214,
+        "sort_by": "heat_score",
+        "order": "desc",
+        "page": 1,
+        "page_size": 5,
+    }
+    with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
+        client.fzt_supply_chain_heat(page_size=501)
+
+
+def test_fzt_congress_and_macro_reserves_contracts():
+    session = FakeSession([
+        FakeResponse(payload=paginated_records([{"stock_code": "AAPL.US", "filing_date": 20261027}])),
+        FakeResponse(payload=paginated_records([{"period": "2026-11", "frequency": "monthly"}])),
+    ])
+    client = FtshareClient(session=session)
+
+    client.fzt_congress_trades(
+        stock_code="AAPL.US",
+        filing_start_date=20260801,
+        filing_end_date=20261027,
+        page_size=3,
+        as_dataframe=False,
+    )
+    client.fzt_macro_reserves(
+        reserve_type="gold",
+        start_period="2026-09",
+        end_period="2026-11",
+        page_size=3,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/congress/trades"
+    assert session.calls[0]["params"] == {
+        "stock_code": "AAPL.US",
+        "filing_start_date": 20260801,
+        "filing_end_date": 20261027,
+        "page_size": 3,
+    }
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/macro/reserves"
+    assert session.calls[1]["params"] == {
+        "reserve_type": "gold",
+        "start_period": "2026-09",
+        "end_period": "2026-11",
+        "page_size": 3,
+    }
+    with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
+        client.fzt_macro_reserves(reserve_type="gold", page_size=501)

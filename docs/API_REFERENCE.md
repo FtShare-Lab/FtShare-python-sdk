@@ -8184,3 +8184,123 @@ Raises:
 - 来源文档：`期货K线形态标注.md`
 - 原始接口：`futures_kline_pattern_annotations`
 - 说明：分页返回 `data.records`，`page_size` 上限 4000；不包含图片下载接口。
+
+<h4 id="api-fzt-congress-trades"><code>fzt_congress_trades</code></h4>
+
+- 接口名称：美国国会议员交易披露明细
+- HTTP：`GET`
+- Path：`fzt/data/congress/trades`
+- 参数：`member_name`, `stock_code`, `chamber`, `owner_type`, `transaction_type`, `trade_date`, `start_date`, `end_date`, `filing_date`, `filing_start_date`, `filing_end_date`, `page`, `page_size`
+- 来源文档：`美国国会议员交易披露明细.md`
+- 原始接口：`fzt_congress_trades`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-us-financials-income-statement"><code>fzt_us_financials_income_statement</code></h4>
+
+- 接口名称：美股SEC利润表
+- HTTP：`GET`
+- Path：`fzt/data/us-financials/income-statement`
+- 参数：`stock_code`, `fiscal_year`, `report_type`, `period_end`, `basis`, `period_end_from`, `period_end_to`, `filed_through`, `report_currency`, `revision`, `fields`, `page`, `page_size`
+- 来源文档：`美股SEC利润表.md`
+- 原始接口：`fzt_us_financials_income_statement`
+- 说明：分页返回 `data.records`，`page_size` 上限 500；`fields` 透传给服务端选列。
+
+<h4 id="api-fzt-us-financials-cash-flow"><code>fzt_us_financials_cash_flow</code></h4>
+
+- 接口名称：美股SEC现金流量表
+- HTTP：`GET`
+- Path：`fzt/data/us-financials/cash-flow`
+- 参数：`stock_code`, `fiscal_year`, `report_type`, `period_end`, `basis`, `period_end_from`, `period_end_to`, `filed_through`, `report_currency`, `revision`, `fields`, `page`, `page_size`
+- 来源文档：`美股SEC现金流量表.md`
+- 原始接口：`fzt_us_financials_cash_flow`
+- 说明：分页返回 `data.records`，`page_size` 上限 500；`fields` 透传给服务端选列。
+
+<h4 id="api-fzt-us-financials-balance-sheet"><code>fzt_us_financials_balance_sheet</code></h4>
+
+- 接口名称：美股SEC资产负债表
+- HTTP：`GET`
+- Path：`fzt/data/us-financials/balance-sheet`
+- 参数：`stock_code`, `fiscal_year`, `report_type`, `period_end`, `basis`, `period_end_from`, `period_end_to`, `filed_through`, `report_currency`, `revision`, `fields`, `page`, `page_size`
+- 来源文档：`美股SEC资产负债表.md`
+- 原始接口：`fzt_us_financials_balance_sheet`
+- 说明：分页返回 `data.records`，`page_size` 上限 500；`fields` 透传给服务端选列。
+
+<h4 id="api-fzt-supply-chain-chains"><code>fzt_supply_chain_chains</code></h4>
+
+- 接口名称：产业链目录与节点
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/chains`
+- 参数：`view`, `category_name`, `chain_name`, `segment`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`产业链目录与节点.md`
+- 原始接口：`fzt_supply_chain_chains`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-supply-chain-industries"><code>fzt_supply_chain_industries</code></h4>
+
+- 接口名称：行业检索与上下游
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/industries`
+- 参数：`view`, `keyword`, `industry_name`, `industry_path`, `parent_name`, `parent_path`, `side`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`行业检索与上下游.md`
+- 原始接口：`fzt_supply_chain_industries`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-supply-chain-companies"><code>fzt_supply_chain_companies</code></h4>
+
+- 接口名称：公司与行业关联
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/companies`
+- 参数：`industry_name`, `keyword`, `industry_path`, `stock_code`, `company_name`, `role`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`公司与行业关联.md`
+- 原始接口：`fzt_supply_chain_companies`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-supply-chain-products"><code>fzt_supply_chain_products</code></h4>
+
+- 接口名称：公司主营产品
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/products`
+- 参数：`stock_code`, `company_name`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`公司主营产品.md`
+- 原始接口：`fzt_supply_chain_products`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-supply-chain-statistics"><code>fzt_supply_chain_statistics</code></h4>
+
+- 接口名称：每日统计与成分结构
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/statistics`
+- 参数：`level`, `chain_name`, `segment`, `trade_date`, `start_date`, `end_date`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`每日统计与成分结构.md`
+- 原始接口：`fzt_supply_chain_statistics`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-supply-chain-heat"><code>fzt_supply_chain_heat</code></h4>
+
+- 接口名称：产业链热度、环节异动与排行榜
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/heat`
+- 参数：`level`, `ranking`, `chain_name`, `segment`, `trade_date`, `start_date`, `end_date`, `category_name`, `sort_by`, `order`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`产业链热度、环节异动与排行榜.md`
+- 原始接口：`fzt_supply_chain_heat`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-supply-chain-exposure"><code>fzt_supply_chain_exposure</code></h4>
+
+- 接口名称：个股产业链暴露与关联企业
+- HTTP：`GET`
+- Path：`fzt/data/supply-chain/exposure`
+- 参数：`view`, `stock_code`, `chain_name`, `segment`, `group_by`, `direction`, `trade_date`, `snapshot_date`, `page`, `page_size`
+- 来源文档：`个股产业链暴露与关联企业.md`
+- 原始接口：`fzt_supply_chain_exposure`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-fzt-macro-reserves"><code>fzt_macro_reserves</code></h4>
+
+- 接口名称：中国黄金与外汇储备
+- HTTP：`GET`
+- Path：`fzt/data/macro/reserves`
+- 参数：`reserve_type`, `period`, `start_period`, `end_period`, `page`, `page_size`
+- 来源文档：`中国黄金与外汇储备.md`
+- 原始接口：`fzt_macro_reserves`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。

@@ -1052,3 +1052,48 @@ class EconomicApiMixin:
             as_dataframe=as_dataframe,
             **request_params,
         )
+
+    def fzt_macro_reserves(
+        self,
+        reserve_type: Any | None = None,
+        period: Any | None = None,
+        start_period: Any | None = None,
+        end_period: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """中国黄金与外汇储备.
+
+        Endpoint: ``fzt/data/macro/reserves``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_macro_reserves``.
+        """
+        request_params = {
+            'reserve_type': reserve_type,
+            'period': period,
+            'start_period': start_period,
+            'end_period': end_period,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_macro_reserves']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )

@@ -5387,3 +5387,325 @@ class StockApiMixin:
             as_dataframe=as_dataframe,
             **params,
         )
+
+    def fzt_supply_chain_chains(
+        self,
+        view: Any | None = None,
+        category_name: Any | None = None,
+        chain_name: Any | None = None,
+        segment: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """产业链目录与节点."""
+        params = {
+            'view': view,
+            'category_name': category_name,
+            'chain_name': chain_name,
+            'segment': segment,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_chains']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def fzt_supply_chain_industries(
+        self,
+        view: Any | None = None,
+        keyword: Any | None = None,
+        industry_name: Any | None = None,
+        industry_path: Any | None = None,
+        parent_name: Any | None = None,
+        parent_path: Any | None = None,
+        side: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """行业检索与上下游."""
+        params = {
+            'view': view,
+            'keyword': keyword,
+            'industry_name': industry_name,
+            'industry_path': industry_path,
+            'parent_name': parent_name,
+            'parent_path': parent_path,
+            'side': side,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_industries']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def fzt_supply_chain_companies(
+        self,
+        industry_name: Any | None = None,
+        keyword: Any | None = None,
+        industry_path: Any | None = None,
+        stock_code: Any | None = None,
+        company_name: Any | None = None,
+        role: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """公司与行业关联."""
+        params = {
+            'industry_name': industry_name,
+            'keyword': keyword,
+            'industry_path': industry_path,
+            'stock_code': stock_code,
+            'company_name': company_name,
+            'role': role,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_companies']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def fzt_supply_chain_products(
+        self,
+        stock_code: Any | None = None,
+        company_name: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """公司主营产品."""
+        params = {
+            'stock_code': stock_code,
+            'company_name': company_name,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_products']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def fzt_supply_chain_statistics(
+        self,
+        level: Any | None = None,
+        chain_name: Any | None = None,
+        segment: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """每日统计与成分结构."""
+        params = {
+            'level': level,
+            'chain_name': chain_name,
+            'segment': segment,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_statistics']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def fzt_supply_chain_heat(
+        self,
+        level: Any | None = None,
+        ranking: Any | None = None,
+        chain_name: Any | None = None,
+        segment: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        category_name: Any | None = None,
+        sort_by: Any | None = None,
+        order: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """产业链热度、环节异动与排行榜."""
+        params = {
+            'level': level,
+            'ranking': ranking,
+            'chain_name': chain_name,
+            'segment': segment,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'category_name': category_name,
+            'sort_by': sort_by,
+            'order': order,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_heat']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def fzt_supply_chain_exposure(
+        self,
+        view: Any | None = None,
+        stock_code: Any | None = None,
+        chain_name: Any | None = None,
+        segment: Any | None = None,
+        group_by: Any | None = None,
+        direction: Any | None = None,
+        trade_date: Any | None = None,
+        snapshot_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """个股产业链暴露与关联企业."""
+        params = {
+            'view': view,
+            'stock_code': stock_code,
+            'chain_name': chain_name,
+            'segment': segment,
+            'group_by': group_by,
+            'direction': direction,
+            'trade_date': trade_date,
+            'snapshot_date': snapshot_date,
+        }
+        params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_supply_chain_exposure']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
