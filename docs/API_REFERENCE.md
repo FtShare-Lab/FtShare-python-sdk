@@ -8187,13 +8187,13 @@ Raises:
 
 <h4 id="api-fzt-congress-trades"><code>fzt_congress_trades</code></h4>
 
-- 接口名称：美国国会议员交易披露明细
+- 接口名称：美国国会议员交易精选
 - HTTP：`GET`
 - Path：`fzt/data/congress/trades`
 - 参数：`member_name`, `stock_code`, `chamber`, `owner_type`, `transaction_type`, `trade_date`, `start_date`, `end_date`, `filing_date`, `filing_start_date`, `filing_end_date`, `page`, `page_size`
-- 来源文档：`美国国会议员交易披露明细.md`
+- 来源文档：`美国国会议员交易精选.md`
 - 原始接口：`fzt_congress_trades`
-- 说明：分页返回 `data.records`，`page_size` 上限 500。
+- 说明：仅覆盖固定十名精选议员，分页返回 `data.records`，`page_size` 上限 500；至少需传一个业务筛选条件。
 
 <h4 id="api-fzt-us-financials-income-statement"><code>fzt_us_financials_income_statement</code></h4>
 
