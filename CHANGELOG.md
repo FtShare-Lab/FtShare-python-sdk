@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Noted Nasdaq 100 / S&P 500 constituent coverage in `fzt_us_financials_income_statement`, `fzt_us_financials_cash_flow`, and `fzt_us_financials_balance_sheet` docstrings.
+- Updated `fzt_congress_trades` metadata and documentation title from `美国国会议员交易披露明细` to `美国国会议员交易精选` (`美国国会议员交易精选.md`), clarifying that the endpoint covers a fixed 10-member curated list.
 
 ## [1.0.22] - 2026-12-26
 
