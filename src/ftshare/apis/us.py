@@ -274,6 +274,7 @@ class UsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``fzt_us_financials_income_statement``.
 
+        Coverage: Nasdaq 100 or S&P 500 constituents.
         ``fields`` is forwarded to the server as a comma-separated query parameter
         so requested financial metrics are returned alongside common report fields.
         """
@@ -335,6 +336,7 @@ class UsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``fzt_us_financials_cash_flow``.
 
+        Coverage: Nasdaq 100 or S&P 500 constituents.
         ``fields`` is forwarded to the server as a comma-separated query parameter
         so requested financial metrics are returned alongside common report fields.
         """
@@ -396,6 +398,7 @@ class UsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``fzt_us_financials_balance_sheet``.
 
+        Coverage: Nasdaq 100 or S&P 500 constituents.
         ``fields`` is forwarded to the server as a comma-separated query parameter
         so requested financial metrics are returned alongside common report fields.
         """

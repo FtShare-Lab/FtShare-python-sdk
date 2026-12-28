@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- New LOF historical minute endpoints: `lof_minutes` (`GET /api/v2/market/data/lof_minutes`) and `lof_minutes_batch` (`GET /api/v2/market/data/lof_minutes/batch`).
+- New options exercise endpoints: `options_exercise_expiry` (`GET /options/exercise-expiry`), `options_exercise_daily` (`GET /options/exercise-daily`), and `options_exercise_monthly` (`GET /options/exercise-monthly`) with `page_size` cap 10000 and server-side `fields` forwarding.
+
+### Changed
+- Noted Nasdaq 100 / S&P 500 constituent coverage in `fzt_us_financials_income_statement`, `fzt_us_financials_cash_flow`, and `fzt_us_financials_balance_sheet` docstrings.
+
 ## [1.0.22] - 2026-12-26
 
 ### Added

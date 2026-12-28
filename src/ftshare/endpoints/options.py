@@ -61,4 +61,28 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('month', 'start_month', 'end_month', 'security_id', 'exchange', 'page', 'page_size'),
         'max_page_size': 10000,
     },
+    'options_exercise_expiry': {
+        'path': 'options/exercise-expiry',
+        'title': '期权到期行权数据',
+        'doc_file': '期权到期行权数据.md',
+        'original_api': 'options_exercise_expiry',
+        'params': ('expiry_date', 'start_date', 'end_date', 'source_date', 'security_id', 'exchange', 'call_put', 'min_exercise_volume', 'page', 'page_size', 'fields'),
+        'max_page_size': 10000,
+    },
+    'options_exercise_daily': {
+        'path': 'options/exercise-daily',
+        'title': '期权行权日度数据',
+        'doc_file': '期权行权日度数据.md',
+        'original_api': 'options_exercise_daily',
+        'params': ('trade_date', 'start_date', 'end_date', 'security_id', 'series', 'product', 'exchange', 'call_put', 'min_exercise_volume', 'page', 'page_size', 'fields'),
+        'max_page_size': 10000,
+    },
+    'options_exercise_monthly': {
+        'path': 'options/exercise-monthly',
+        'title': '期权行权月度汇总',
+        'doc_file': '期权行权月度汇总.md',
+        'original_api': 'options_exercise_monthly',
+        'params': ('month', 'start_month', 'end_month', 'series', 'exchange', 'product', 'min_exercise_volume', 'page', 'page_size', 'fields'),
+        'max_page_size': 10000,
+    },
 })

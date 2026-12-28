@@ -20,6 +20,20 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'original_api': 'lof_candlesticks_batch',
         'params': ('symbols', 'interval_unit', 'adjust_kind', 'since_ts_millis', 'until_ts_millis', 'limit'),
     },
+    'lof_minutes': {
+        'path': 'api/v2/market/data/lof_minutes',
+        'title': 'LOF历史分钟行情',
+        'doc_file': 'LOF历史分钟行情.md',
+        'original_api': 'lof_minutes',
+        'params': ('symbol', 'interval_value', 'adjust_kind', 'since_ts_millis', 'until_ts_millis', 'limit'),
+    },
+    'lof_minutes_batch': {
+        'path': 'api/v2/market/data/lof_minutes/batch',
+        'title': '批量LOF历史分钟行情',
+        'doc_file': '批量LOF历史分钟行情.md',
+        'original_api': 'lof_minutes_batch',
+        'params': ('symbols', 'interval_value', 'adjust_kind', 'since_ts_millis', 'until_ts_millis', 'limit'),
+    },
     'lof_realtime_minute_kline': {
         'path': 'api/v4/market/data/lof-realtime-minute-kline',
         'title': 'LOF实时分钟K线',

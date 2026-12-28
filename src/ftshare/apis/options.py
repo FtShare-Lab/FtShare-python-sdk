@@ -473,3 +473,171 @@ class OptionsApiMixin:
             as_dataframe=as_dataframe,
             **request_params,
         )
+
+    def options_exercise_expiry(
+        self,
+        expiry_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        source_date: Any | None = None,
+        security_id: Any | None = None,
+        exchange: Any | None = None,
+        call_put: Any | None = None,
+        min_exercise_volume: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权到期行权数据.
+
+        Endpoint: ``options/exercise-expiry``.
+        Method: ``GET``.
+        Documented endpoint: ``options_exercise_expiry``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        """
+        request_params = {
+            'expiry_date': expiry_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'source_date': source_date,
+            'security_id': security_id,
+            'exchange': exchange,
+            'call_put': call_put,
+            'min_exercise_volume': min_exercise_volume,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['options_exercise_expiry']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def options_exercise_daily(
+        self,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        security_id: Any | None = None,
+        series: Any | None = None,
+        product: Any | None = None,
+        exchange: Any | None = None,
+        call_put: Any | None = None,
+        min_exercise_volume: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权行权日度数据.
+
+        Endpoint: ``options/exercise-daily``.
+        Method: ``GET``.
+        Documented endpoint: ``options_exercise_daily``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        """
+        request_params = {
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'security_id': security_id,
+            'series': series,
+            'product': product,
+            'exchange': exchange,
+            'call_put': call_put,
+            'min_exercise_volume': min_exercise_volume,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['options_exercise_daily']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def options_exercise_monthly(
+        self,
+        month: Any | None = None,
+        start_month: Any | None = None,
+        end_month: Any | None = None,
+        series: Any | None = None,
+        exchange: Any | None = None,
+        product: Any | None = None,
+        min_exercise_volume: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权行权月度汇总.
+
+        Endpoint: ``options/exercise-monthly``.
+        Method: ``GET``.
+        Documented endpoint: ``options_exercise_monthly``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        """
+        request_params = {
+            'month': month,
+            'start_month': start_month,
+            'end_month': end_month,
+            'series': series,
+            'exchange': exchange,
+            'product': product,
+            'min_exercise_volume': min_exercise_volume,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['options_exercise_monthly']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
