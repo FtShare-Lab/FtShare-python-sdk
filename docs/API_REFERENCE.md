@@ -5020,6 +5020,26 @@ ETF实时分钟K线.
 - 原始接口：`lof_realtime_day_kline`
 - 说明：`symbols` 支持 list/tuple（SDK 自动序列化为逗号分隔字符串）或已是逗号分隔/JSON 字符串的代码列表。
 
+<h4 id="api-lof-minutes"><code>lof_minutes</code></h4>
+
+- 接口名称：LOF历史分钟行情
+- HTTP：`GET`
+- Path：`api/v2/market/data/lof_minutes`
+- 参数：`symbol`, `interval_value`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit`
+- 来源文档：`LOF历史分钟行情.md`
+- 原始接口：`lof_minutes`
+- 说明：返回单只 LOF 历史分钟 K 线（1/5/15/30/60 分钟），时间跨度不超过 30 个北京时间自然日，`limit` 取值 1–1000。
+
+<h4 id="api-lof-minutes-batch"><code>lof_minutes_batch</code></h4>
+
+- 接口名称：批量LOF历史分钟行情
+- HTTP：`GET`
+- Path：`api/v2/market/data/lof_minutes/batch`
+- 参数：`symbols`, `interval_value`, `adjust_kind`, `since_ts_millis`, `until_ts_millis`, `limit`
+- 来源文档：`批量LOF历史分钟行情.md`
+- 原始接口：`lof_minutes_batch`
+- 说明：`symbols` 支持 list/tuple（SDK 自动序列化为逗号分隔字符串）或逗号分隔/JSON 字符串，去重后 1–20 个；`limit` 取值 1–1000。
+
 ### 公募基金
 
 <h4 id="api-fund-asset-allocation"><code>fund_asset_allocation</code></h4>
@@ -8175,6 +8195,36 @@ Raises:
 - 原始接口：`options_market_monthly`
 - 说明：分页返回 `data.records`，`page_size` 上限 10000。
 
+<h4 id="api-options-exercise-expiry"><code>options_exercise_expiry</code></h4>
+
+- 接口名称：期权到期行权数据
+- HTTP：`GET`
+- Path：`options/exercise-expiry`
+- 参数：`expiry_date`, `start_date`, `end_date`, `source_date`, `security_id`, `exchange`, `call_put`, `min_exercise_volume`, `page`, `page_size`, `fields`
+- 来源文档：`期权到期行权数据.md`
+- 原始接口：`options_exercise_expiry`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+
+<h4 id="api-options-exercise-daily"><code>options_exercise_daily</code></h4>
+
+- 接口名称：期权行权日度数据
+- HTTP：`GET`
+- Path：`options/exercise-daily`
+- 参数：`trade_date`, `start_date`, `end_date`, `security_id`, `series`, `product`, `exchange`, `call_put`, `min_exercise_volume`, `page`, `page_size`, `fields`
+- 来源文档：`期权行权日度数据.md`
+- 原始接口：`options_exercise_daily`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+
+<h4 id="api-options-exercise-monthly"><code>options_exercise_monthly</code></h4>
+
+- 接口名称：期权行权月度汇总
+- HTTP：`GET`
+- Path：`options/exercise-monthly`
+- 参数：`month`, `start_month`, `end_month`, `series`, `exchange`, `product`, `min_exercise_volume`, `page`, `page_size`, `fields`
+- 来源文档：`期权行权月度汇总.md`
+- 原始接口：`options_exercise_monthly`
+- 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+
 <h4 id="api-futures-kline-pattern-annotations"><code>futures_kline_pattern_annotations</code></h4>
 
 - 接口名称：期货K线形态标注
@@ -8187,13 +8237,13 @@ Raises:
 
 <h4 id="api-fzt-congress-trades"><code>fzt_congress_trades</code></h4>
 
-- 接口名称：美国国会议员交易披露明细
+- 接口名称：美国国会议员交易精选
 - HTTP：`GET`
 - Path：`fzt/data/congress/trades`
 - 参数：`member_name`, `stock_code`, `chamber`, `owner_type`, `transaction_type`, `trade_date`, `start_date`, `end_date`, `filing_date`, `filing_start_date`, `filing_end_date`, `page`, `page_size`
-- 来源文档：`美国国会议员交易披露明细.md`
+- 来源文档：`美国国会议员交易精选.md`
 - 原始接口：`fzt_congress_trades`
-- 说明：分页返回 `data.records`，`page_size` 上限 500。
+- 说明：仅覆盖固定十名精选议员，分页返回 `data.records`，`page_size` 上限 500；至少需传一个业务筛选条件。
 
 <h4 id="api-fzt-us-financials-income-statement"><code>fzt_us_financials_income_statement</code></h4>
 

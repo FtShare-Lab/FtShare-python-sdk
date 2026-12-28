@@ -210,7 +210,7 @@ class UsApiMixin:
         as_dataframe: bool = True,
         **kwargs: Any,
     ) -> Any:
-        """美国国会议员交易披露明细.
+        """美国国会议员交易精选（仅覆盖固定十人精选名单）.
 
         Endpoint: ``fzt/data/congress/trades``.
         Method: ``GET``.
@@ -274,6 +274,7 @@ class UsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``fzt_us_financials_income_statement``.
 
+        Coverage: Nasdaq 100 or S&P 500 constituents.
         ``fields`` is forwarded to the server as a comma-separated query parameter
         so requested financial metrics are returned alongside common report fields.
         """
@@ -335,6 +336,7 @@ class UsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``fzt_us_financials_cash_flow``.
 
+        Coverage: Nasdaq 100 or S&P 500 constituents.
         ``fields`` is forwarded to the server as a comma-separated query parameter
         so requested financial metrics are returned alongside common report fields.
         """
@@ -396,6 +398,7 @@ class UsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``fzt_us_financials_balance_sheet``.
 
+        Coverage: Nasdaq 100 or S&P 500 constituents.
         ``fields`` is forwarded to the server as a comma-separated query parameter
         so requested financial metrics are returned alongside common report fields.
         """

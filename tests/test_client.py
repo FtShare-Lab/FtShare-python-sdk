@@ -3293,3 +3293,120 @@ def test_fzt_congress_and_macro_reserves_contracts():
     }
     with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
         client.fzt_macro_reserves(reserve_type="gold", page_size=501)
+
+
+def test_lof_minutes_and_batch_serialize_symbols():
+    session = FakeSession(
+        [
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": [{"close": "0.6130", "volume": 401900}],
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": [
+                        {"symbol": "161725.SZ", "items": [], "total": 0},
+                        {"symbol": "501018.SH", "items": [], "total": 0},
+                    ],
+                },
+            ),
+        ]
+    )
+    client = FtshareClient(api_key="test-key", session=session)
+    client.lof_minutes(
+        symbol="161725.SZ",
+        interval_value=5,
+        since_ts_millis=1798075800000,
+        until_ts_millis=1798095600000,
+        limit=5,
+        as_dataframe=False,
+    )
+    client.lof_minutes_batch(
+        symbols=["161725.SZ", "501018.SH"],
+        interval_value=5,
+        since_ts_millis=1798075800000,
+        until_ts_millis=1798095600000,
+        limit=3,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/lof_minutes"
+    assert session.calls[0]["params"]["symbol"] == "161725.SZ"
+    assert session.calls[0]["params"]["interval_value"] == 5
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/lof_minutes/batch"
+    assert session.calls[1]["params"]["symbols"] == "161725.SZ,501018.SH"
+
+
+def test_options_exercise_endpoints_forward_fields_and_page_cap():
+    session = FakeSession(
+        [
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {
+                        "pageNum": 1,
+                        "pageSize": 2,
+                        "total": 2,
+                        "pages": 1,
+                        "records": [
+                            {"security_id": "510050.SH", "call_put": "C", "exercise_volume": 5443, "unit": "张"}
+                        ],
+                    },
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {"pageNum": 1, "pageSize": 2, "total": 0, "pages": 0, "records": []},
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {"pageNum": 1, "pageSize": 2, "total": 0, "pages": 0, "records": []},
+                },
+            ),
+        ]
+    )
+    client = FtshareClient(api_key="test-key", session=session)
+    rows = client.options_exercise_expiry(
+        expiry_date="20261125",
+        fields=["security_id", "call_put", "exercise_volume", "unit"],
+        page_size=2,
+        as_dataframe=False,
+    )
+    client.options_exercise_daily(
+        trade_date="20261215",
+        fields="trade_date,security_id,exercise_volume,unit",
+        page_size=2,
+        as_dataframe=False,
+    )
+    client.options_exercise_monthly(
+        month="202611",
+        fields="month,series,exercise_volume,unit",
+        page_size=2,
+        as_dataframe=False,
+    )
+
+    assert len(rows) == 1
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/options/exercise-expiry"
+    assert session.calls[0]["params"]["fields"] == "security_id,call_put,exercise_volume,unit"
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/options/exercise-daily"
+    assert session.calls[1]["params"]["fields"] == "trade_date,security_id,exercise_volume,unit"
+    assert session.calls[2]["url"] == "https://ftai.chat/ftshare-gateway/options/exercise-monthly"
+    assert session.calls[2]["params"]["fields"] == "month,series,exercise_volume,unit"
+    with pytest.raises(ValueError, match="page_size must be between 1 and 10000"):
+        client.options_exercise_expiry(expiry_date="20261125", page_size=10001)

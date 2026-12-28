@@ -36,8 +36,8 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
     },
     'fzt_congress_trades': {
         'path': 'fzt/data/congress/trades',
-        'title': '美国国会议员交易披露明细',
-        'doc_file': '美国国会议员交易披露明细.md',
+        'title': '美国国会议员交易精选',
+        'doc_file': '美国国会议员交易精选.md',
         'original_api': 'fzt_congress_trades',
         'params': (
             'member_name', 'stock_code', 'chamber', 'owner_type', 'transaction_type',
