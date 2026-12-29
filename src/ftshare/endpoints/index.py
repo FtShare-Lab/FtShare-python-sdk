@@ -127,4 +127,14 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('symbols', 'interval_unit', 'adjust_kind', 'since_ts_millis', 'until_ts_millis', 'limit'),
     },
 
+
+    'fzt_index_open_weights': {
+        'path': 'fzt/data/index/open-weights',
+        'title': '指数成分股开盘权重估算',
+        'doc_file': '指数成分股开盘权重估算.md',
+        'original_api': 'fzt_index_open_weights',
+        'params': ('index_code', 'stock_code', 'trade_date', 'start_date', 'end_date', 'page', 'page_size'),
+        'max_page_size': 500,
+    },
+
 })

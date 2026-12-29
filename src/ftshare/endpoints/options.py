@@ -85,4 +85,12 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('month', 'start_month', 'end_month', 'series', 'exchange', 'product', 'min_exercise_volume', 'page', 'page_size', 'fields'),
         'max_page_size': 10000,
     },
+    'options_minutes_kline': {
+        'path': 'options/minutes-kline',
+        'title': '期权历史分钟K线',
+        'doc_file': '期权历史分钟K线.md',
+        'original_api': 'options_minutes_kline',
+        'params': ('security_id', 'trade_date', 'start_date', 'end_date', 'exchange', 'interval', 'only_traded', 'page', 'page_size', 'fields'),
+        'max_page_size': 10000,
+    },
 })

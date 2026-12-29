@@ -6,7 +6,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 288 |
+| SDK 方法总数 | 290 |
 
 ## 专题分布
 
@@ -16,12 +16,12 @@
 | 港股数据 | 5 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
 | 美股数据 | 4 | `ftshare.apis.us` | `ftshare.endpoints.us` |
 | 暗盘数据 | 4 | `ftshare.apis.usdark` | `ftshare.endpoints.usdark` |
-| 指数专题 | 16 | `ftshare.apis.index` | `ftshare.endpoints.index` |
+| 指数专题 | 17 | `ftshare.apis.index` | `ftshare.endpoints.index` |
 | ETF专题 | 17 | `ftshare.apis.etf` | `ftshare.endpoints.etf` |
 | LOF专题 | 4 | `ftshare.apis.lof` | `ftshare.endpoints.lof` |
 | 公募基金 | 18 | `ftshare.apis.fund` | `ftshare.endpoints.fund` |
 | 期货数据 | 26 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
-| 期权数据 | 7 | `ftshare.apis.options` | `ftshare.endpoints.options` |
+| 期权数据 | 8 | `ftshare.apis.options` | `ftshare.endpoints.options` |
 | 债券专题 | 9 | `ftshare.apis.bond` | `ftshare.endpoints.bond` |
 | 宏观经济 | 23 | `ftshare.apis.economic` | `ftshare.endpoints.economic` |
 | 大模型语料 | 13 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
@@ -8203,7 +8203,7 @@ Raises:
 - 参数：`expiry_date`, `start_date`, `end_date`, `source_date`, `security_id`, `exchange`, `call_put`, `min_exercise_volume`, `page`, `page_size`, `fields`
 - 来源文档：`期权到期行权数据.md`
 - 原始接口：`options_exercise_expiry`
-- 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+- 说明：分页返回 `data.records`（含 `data_status`/`warnings`），`page_size` 上限 10000；`fields` 透传给服务端选列（支持 `*`）。
 
 <h4 id="api-options-exercise-daily"><code>options_exercise_daily</code></h4>
 
@@ -8213,7 +8213,7 @@ Raises:
 - 参数：`trade_date`, `start_date`, `end_date`, `security_id`, `series`, `product`, `exchange`, `call_put`, `min_exercise_volume`, `page`, `page_size`, `fields`
 - 来源文档：`期权行权日度数据.md`
 - 原始接口：`options_exercise_daily`
-- 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+- 说明：分页返回 `data.records`（含 `data_status`/`warnings`），`page_size` 上限 10000；`fields` 透传给服务端选列（支持 `*`）。
 
 <h4 id="api-options-exercise-monthly"><code>options_exercise_monthly</code></h4>
 
@@ -8223,7 +8223,27 @@ Raises:
 - 参数：`month`, `start_month`, `end_month`, `series`, `exchange`, `product`, `min_exercise_volume`, `page`, `page_size`, `fields`
 - 来源文档：`期权行权月度汇总.md`
 - 原始接口：`options_exercise_monthly`
+- 说明：分页返回 `data.records`（含 `data_status`/`warnings`），`page_size` 上限 10000；`fields` 透传给服务端选列（支持 `*`）。
+
+<h4 id="api-options-minutes-kline"><code>options_minutes_kline</code></h4>
+
+- 接口名称：期权历史分钟K线
+- HTTP：`GET`
+- Path：`options/minutes-kline`
+- 参数：`security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `interval`, `only_traded`, `page`, `page_size`, `fields`
+- 来源文档：`期权历史分钟K线.md`
+- 原始接口：`options_minutes_kline`
 - 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+
+<h4 id="api-fzt-index-open-weights"><code>fzt_index_open_weights</code></h4>
+
+- 接口名称：指数成分股开盘权重估算
+- HTTP：`GET`
+- Path：`fzt/data/index/open-weights`
+- 参数：`index_code`, `stock_code`, `trade_date`, `start_date`, `end_date`, `page`, `page_size`
+- 来源文档：`指数成分股开盘权重估算.md`
+- 原始接口：`fzt_index_open_weights`
+- 说明：分页返回 `data.records`，`page_size` 上限 500。
 
 <h4 id="api-futures-kline-pattern-annotations"><code>futures_kline_pattern_annotations</code></h4>
 
