@@ -564,3 +564,50 @@ class IndexApiMixin:
         params = {'symbols': symbols_to_csv_string(symbols), 'interval_unit': interval_unit, 'adjust_kind': adjust_kind, 'since_ts_millis': since_ts_millis, 'until_ts_millis': until_ts_millis, 'limit': limit}
         params.update(kwargs)
         return self._call_endpoint('index_candlesticks_batch', raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+
+    def fzt_index_open_weights(
+        self,
+        index_code: Any | None = None,
+        stock_code: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """指数成分股开盘权重估算.
+
+        Endpoint: ``fzt/data/index/open-weights``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_index_open_weights``.
+        """
+        request_params = {
+            'index_code': index_code,
+            'stock_code': stock_code,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_index_open_weights']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )

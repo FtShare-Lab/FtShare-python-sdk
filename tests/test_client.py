@@ -3410,3 +3410,111 @@ def test_options_exercise_endpoints_forward_fields_and_page_cap():
     assert session.calls[2]["params"]["fields"] == "month,series,exercise_volume,unit"
     with pytest.raises(ValueError, match="page_size must be between 1 and 10000"):
         client.options_exercise_expiry(expiry_date="20261125", page_size=10001)
+
+
+def test_options_minutes_kline_and_index_open_weights():
+    session = FakeSession(
+        [
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {
+                        "pageNum": 1,
+                        "pageSize": 2,
+                        "total": 240,
+                        "pages": 120,
+                        "records": [
+                            {
+                                "security_id": "IO2701-C-4200.CFX",
+                                "symbol": "IO2701-C-4200",
+                                "exchange": "CFFEX",
+                                "trade_date": "20261225",
+                                "bar_interval": "1min",
+                                "datetime": 1798162200000,
+                                "open": 4.2,
+                                "high": 4.2,
+                                "low": 4.2,
+                                "close": 4.2,
+                                "volume": 2,
+                                "amount": 840.0,
+                                "vwap": 4.2,
+                            }
+                        ],
+                    },
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {
+                        "pageNum": 1,
+                        "pageSize": 1,
+                        "total": 300,
+                        "pages": 300,
+                        "records": [
+                            {
+                                "index_code": "000300.SH",
+                                "trade_date": 20261229,
+                                "stock_code": "000001.SZ",
+                                "weight": 0.00514548548158,
+                            }
+                        ],
+                    },
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {
+                        "pageNum": 1,
+                        "pageSize": 1,
+                        "total": 18,
+                        "pages": 18,
+                        "data_status": "ok",
+                        "warnings": [],
+                        "records": [],
+                    },
+                },
+            ),
+        ]
+    )
+    client = FtshareClient(api_key="test-key", session=session)
+    mk_rows = client.options_minutes_kline(
+        security_id="IO2701-C-4200.CFX",
+        trade_date="20261225",
+        only_traded=True,
+        fields=["datetime", "close", "volume", "amount"],
+        page_size=2,
+        as_dataframe=False,
+    )
+    ow_rows = client.fzt_index_open_weights(
+        index_code="000300.SH",
+        trade_date=20261229,
+        page_size=1,
+        as_dataframe=False,
+    )
+    client.options_exercise_expiry(
+        expiry_date="20261125",
+        fields="*",
+        page_size=1,
+        as_dataframe=False,
+    )
+
+    assert len(mk_rows) == 1
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/options/minutes-kline"
+    assert session.calls[0]["params"]["only_traded"] == "true"
+    assert session.calls[0]["params"]["fields"] == "datetime,close,volume,amount"
+    assert len(ow_rows) == 1
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/index/open-weights"
+    assert session.calls[1]["params"]["index_code"] == "000300.SH"
+    assert session.calls[2]["params"]["fields"] == "*"
+    with pytest.raises(ValueError, match="page_size must be between 1 and 10000"):
+        client.options_minutes_kline(security_id="IO2701-C-4200.CFX", trade_date="20261225", page_size=10001)
+    with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
+        client.fzt_index_open_weights(index_code="000300.SH", trade_date=20261229, page_size=501)

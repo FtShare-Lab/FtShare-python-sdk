@@ -501,7 +501,8 @@ class OptionsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``options_exercise_expiry``.
 
-        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        ``fields`` is forwarded to the server (supports ``*`` for all columns; omitted returns default 7 columns).
+        Response ``data`` includes ``data_status`` and ``warnings``.
         """
         request_params = {
             'expiry_date': expiry_date,
@@ -558,7 +559,8 @@ class OptionsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``options_exercise_daily``.
 
-        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        ``fields`` is forwarded to the server (supports ``*`` for all columns; omitted returns default 10 columns).
+        Response ``data`` includes ``data_status`` and ``warnings``.
         """
         request_params = {
             'trade_date': trade_date,
@@ -614,7 +616,8 @@ class OptionsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``options_exercise_monthly``.
 
-        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        ``fields`` is forwarded to the server (supports ``*`` for all columns; omitted returns default 8 columns).
+        Response ``data`` includes ``data_status`` and ``warnings``.
         """
         request_params = {
             'month': month,
@@ -627,6 +630,60 @@ class OptionsApiMixin:
         }
         request_params.update(kwargs)
         endpoint = ENDPOINTS['options_exercise_monthly']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def options_minutes_kline(
+        self,
+        security_id: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        exchange: Any | None = None,
+        interval: Any | None = None,
+        only_traded: bool | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权历史分钟K线.
+
+        Endpoint: ``options/minutes-kline``.
+        Method: ``GET``.
+        Documented endpoint: ``options_minutes_kline``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter.
+        """
+        request_params = {
+            'security_id': security_id,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'exchange': exchange,
+            'interval': interval,
+            'only_traded': only_traded,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['options_minutes_kline']
         return self.get_paginated(
             endpoint.path,
             page=page,
