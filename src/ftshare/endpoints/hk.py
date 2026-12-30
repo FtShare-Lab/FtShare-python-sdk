@@ -45,4 +45,41 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'max_page_size': 1000,
     },
 
+    'fzt_hk_financials_income_statement': {
+        'path': 'fzt/data/hk-financials/income-statement',
+        'title': '港股利润表',
+        'doc_file': '港股利润表.md',
+        'original_api': 'fzt_hk_financials_income_statement',
+        'params': (
+            'stock_code', 'fiscal_year', 'announcement_type', 'period_end', 'basis',
+            'period_end_from', 'period_end_to', 'filed_through', 'report_currency',
+            'revision', 'fields', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+    'fzt_hk_financials_cash_flow': {
+        'path': 'fzt/data/hk-financials/cash-flow',
+        'title': '港股现金流量表',
+        'doc_file': '港股现金流量表.md',
+        'original_api': 'fzt_hk_financials_cash_flow',
+        'params': (
+            'stock_code', 'fiscal_year', 'announcement_type', 'period_end', 'basis',
+            'period_end_from', 'period_end_to', 'filed_through', 'report_currency',
+            'revision', 'fields', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+    'fzt_hk_financials_balance_sheet': {
+        'path': 'fzt/data/hk-financials/balance-sheet',
+        'title': '港股资产负债表',
+        'doc_file': '港股资产负债表.md',
+        'original_api': 'fzt_hk_financials_balance_sheet',
+        'params': (
+            'stock_code', 'fiscal_year', 'announcement_type', 'period_end', 'basis',
+            'period_end_from', 'period_end_to', 'filed_through', 'report_currency',
+            'revision', 'fields', 'page', 'page_size',
+        ),
+        'max_page_size': 500,
+    },
+
 })

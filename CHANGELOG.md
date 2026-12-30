@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add HK financials endpoints: `fzt_hk_financials_income_statement` (`GET /fzt/data/hk-financials/income-statement`), `fzt_hk_financials_cash_flow` (`GET /fzt/data/hk-financials/cash-flow`), and `fzt_hk_financials_balance_sheet` (`GET /fzt/data/hk-financials/balance-sheet`) with `max_page_size=500` and server-side `fields` forwarding.
+- Add options realtime endpoints: `options_realtime_minutes_kline` (`GET /options/realtime-minutes-kline`) and `options_realtime_daily_kline` (`GET /options/realtime-daily-kline`).
+
+### Changed
+
+- Update `options_minutes_kline` docstring and `docs/API_REFERENCE.md` to reflect all 8 exchanges (including SSE/SZSE) and `open_interest` (14 fields).
+
 ## [1.0.24] - 2026-12-29
 
 ### Added

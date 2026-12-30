@@ -6,14 +6,14 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 290 |
+| SDK 方法总数 | 295 |
 
 ## 专题分布
 
 | ftshare-doc 专题 | SDK 方法数 | API mixin 模块 | Endpoint 模块 |
 |---|---:|---|---|
 | 股票数据 | 140 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
-| 港股数据 | 5 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
+| 港股数据 | 8 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
 | 美股数据 | 4 | `ftshare.apis.us` | `ftshare.endpoints.us` |
 | 暗盘数据 | 4 | `ftshare.apis.usdark` | `ftshare.endpoints.usdark` |
 | 指数专题 | 17 | `ftshare.apis.index` | `ftshare.endpoints.index` |
@@ -21,7 +21,7 @@
 | LOF专题 | 4 | `ftshare.apis.lof` | `ftshare.endpoints.lof` |
 | 公募基金 | 18 | `ftshare.apis.fund` | `ftshare.endpoints.fund` |
 | 期货数据 | 26 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
-| 期权数据 | 8 | `ftshare.apis.options` | `ftshare.endpoints.options` |
+| 期权数据 | 10 | `ftshare.apis.options` | `ftshare.endpoints.options` |
 | 债券专题 | 9 | `ftshare.apis.bond` | `ftshare.endpoints.bond` |
 | 宏观经济 | 23 | `ftshare.apis.economic` | `ftshare.endpoints.economic` |
 | 大模型语料 | 13 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
@@ -8233,7 +8233,57 @@ Raises:
 - 参数：`security_id`, `trade_date`, `start_date`, `end_date`, `exchange`, `interval`, `only_traded`, `page`, `page_size`, `fields`
 - 来源文档：`期权历史分钟K线.md`
 - 原始接口：`options_minutes_kline`
-- 说明：分页返回 `data.records`，`page_size` 上限 10000；`fields` 透传给服务端选列。
+- 说明：覆盖全部 8 个交易所（含 SSE/SZSE），分页返回 `data.records`（14 列含 `open_interest`），`page_size` 上限 10000；`fields` 透传给服务端选列。
+
+<h4 id="api-options-realtime-minutes-kline"><code>options_realtime_minutes_kline</code></h4>
+
+- 接口名称：期权实时分钟K线
+- HTTP：`GET`
+- Path：`options/realtime-minutes-kline`
+- 参数：`symbols`
+- 来源文档：`期权实时分钟K线.md`
+- 原始接口：`options_realtime_minutes_kline`
+- 说明：批量查询 1～20 个合约当日实时 1 分钟 K 线（非分页分组数组，含 `open_interest`）。
+
+<h4 id="api-options-realtime-daily-kline"><code>options_realtime_daily_kline</code></h4>
+
+- 接口名称：期权实时日K线
+- HTTP：`GET`
+- Path：`options/realtime-daily-kline`
+- 参数：`symbols`
+- 来源文档：`期权实时日K线.md`
+- 原始接口：`options_realtime_daily_kline`
+- 说明：批量查询 1～20 个合约当日实时日 K 快照（非分页分组数组，含 `open_interest`）。
+
+<h4 id="api-fzt-hk-financials-income-statement"><code>fzt_hk_financials_income_statement</code></h4>
+
+- 接口名称：港股利润表
+- HTTP：`GET`
+- Path：`fzt/data/hk-financials/income-statement`
+- 参数：`stock_code`, `fiscal_year`, `announcement_type`, `period_end`, `basis`, `period_end_from`, `period_end_to`, `filed_through`, `report_currency`, `revision`, `fields`, `page`, `page_size`
+- 来源文档：`港股利润表.md`
+- 原始接口：`fzt_hk_financials_income_statement`
+- 说明：分页返回 `data.records`，`page_size` 上限 500；`fields` 透传服务端选列（144 个可选指标）。
+
+<h4 id="api-fzt-hk-financials-cash-flow"><code>fzt_hk_financials_cash_flow</code></h4>
+
+- 接口名称：港股现金流量表
+- HTTP：`GET`
+- Path：`fzt/data/hk-financials/cash-flow`
+- 参数：`stock_code`, `fiscal_year`, `announcement_type`, `period_end`, `basis`, `period_end_from`, `period_end_to`, `filed_through`, `report_currency`, `revision`, `fields`, `page`, `page_size`
+- 来源文档：`港股现金流量表.md`
+- 原始接口：`fzt_hk_financials_cash_flow`
+- 说明：分页返回 `data.records`，`page_size` 上限 500；`fields` 透传服务端选列（111 个可选指标）。
+
+<h4 id="api-fzt-hk-financials-balance-sheet"><code>fzt_hk_financials_balance_sheet</code></h4>
+
+- 接口名称：港股资产负债表
+- HTTP：`GET`
+- Path：`fzt/data/hk-financials/balance-sheet`
+- 参数：`stock_code`, `fiscal_year`, `announcement_type`, `period_end`, `basis`, `period_end_from`, `period_end_to`, `filed_through`, `report_currency`, `revision`, `fields`, `page`, `page_size`
+- 来源文档：`港股资产负债表.md`
+- 原始接口：`fzt_hk_financials_balance_sheet`
+- 说明：分页返回 `data.records`，`page_size` 上限 500；`fields` 透传服务端选列（224 个可选指标）。
 
 <h4 id="api-fzt-index-open-weights"><code>fzt_index_open_weights</code></h4>
 

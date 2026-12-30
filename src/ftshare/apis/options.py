@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from ..endpoints import ENDPOINTS
+from ..params import symbols_to_csv_string
 
 
 class OptionsApiMixin:
@@ -671,6 +672,8 @@ class OptionsApiMixin:
         Method: ``GET``.
         Documented endpoint: ``options_minutes_kline``.
 
+        Coverage: all 8 exchanges (SSE, SZSE, CFFEX, SHFE, DCE, CZCE, GFEX, INE);
+        default response includes 14 fields including ``open_interest``.
         ``fields`` is forwarded to the server as a comma-separated query parameter.
         """
         request_params = {
@@ -696,5 +699,69 @@ class OptionsApiMixin:
             fields=fields,
             as_dataframe=as_dataframe,
             forward_fields=True,
+            **request_params,
+        )
+
+    def options_realtime_minutes_kline(
+        self,
+        symbols: Any | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权实时分钟K线.
+
+        Endpoint: ``options/realtime-minutes-kline``.
+        Method: ``GET``.
+        Documented endpoint: ``options_realtime_minutes_kline``.
+
+        Args:
+            symbols: 期权合约代码列表（1～20 个，带交易所后缀），支持字符串或序列 (type: array; required: Y).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+        """
+        request_params = {'symbols': symbols_to_csv_string(symbols)}
+        request_params.update(kwargs)
+        return self._call_endpoint(
+            'options_realtime_minutes_kline',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )
+
+    def options_realtime_daily_kline(
+        self,
+        symbols: Any | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """期权实时日K线.
+
+        Endpoint: ``options/realtime-daily-kline``.
+        Method: ``GET``.
+        Documented endpoint: ``options_realtime_daily_kline``.
+
+        Args:
+            symbols: 期权合约代码列表（1～20 个，带交易所后缀），支持字符串或序列 (type: array; required: Y).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+        """
+        request_params = {'symbols': symbols_to_csv_string(symbols)}
+        request_params.update(kwargs)
+        return self._call_endpoint(
+            'options_realtime_daily_kline',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
             **request_params,
         )
