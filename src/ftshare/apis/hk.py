@@ -180,3 +180,186 @@ class HkApiMixin:
         params = {'trade_date': trade_date, 'start_date': start_date, 'end_date': end_date, 'index_slug': index_slug, 'stock_code': stock_code}
         params.update(kwargs)
         return self.get_paginated(ENDPOINTS['hsi_daily_weight'].path, page=page, page_size=page_size, limit=limit, all_pages=all_pages, max_pages=max_pages, raw=raw, fields=fields, as_dataframe=as_dataframe, **params)
+
+    def fzt_hk_financials_income_statement(
+        self,
+        stock_code: Any | None = None,
+        fiscal_year: Any | None = None,
+        announcement_type: Any | None = None,
+        period_end: Any | None = None,
+        basis: Any | None = None,
+        period_end_from: Any | None = None,
+        period_end_to: Any | None = None,
+        filed_through: Any | None = None,
+        report_currency: Any | None = None,
+        revision: Any | None = None,
+        fields: Sequence[str] | str | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """港股利润表.
+
+        Endpoint: ``fzt/data/hk-financials/income-statement``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_hk_financials_income_statement``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter
+        (144 个可选财务指标, returned alongside 10 common report fields).
+        """
+        request_params = {
+            'stock_code': stock_code,
+            'fiscal_year': fiscal_year,
+            'announcement_type': announcement_type,
+            'period_end': period_end,
+            'basis': basis,
+            'period_end_from': period_end_from,
+            'period_end_to': period_end_to,
+            'filed_through': filed_through,
+            'report_currency': report_currency,
+            'revision': revision,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_hk_financials_income_statement']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def fzt_hk_financials_cash_flow(
+        self,
+        stock_code: Any | None = None,
+        fiscal_year: Any | None = None,
+        announcement_type: Any | None = None,
+        period_end: Any | None = None,
+        basis: Any | None = None,
+        period_end_from: Any | None = None,
+        period_end_to: Any | None = None,
+        filed_through: Any | None = None,
+        report_currency: Any | None = None,
+        revision: Any | None = None,
+        fields: Sequence[str] | str | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """港股现金流量表.
+
+        Endpoint: ``fzt/data/hk-financials/cash-flow``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_hk_financials_cash_flow``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter
+        (111 个可选财务指标, returned alongside 10 common report fields).
+        """
+        request_params = {
+            'stock_code': stock_code,
+            'fiscal_year': fiscal_year,
+            'announcement_type': announcement_type,
+            'period_end': period_end,
+            'basis': basis,
+            'period_end_from': period_end_from,
+            'period_end_to': period_end_to,
+            'filed_through': filed_through,
+            'report_currency': report_currency,
+            'revision': revision,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_hk_financials_cash_flow']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )
+
+    def fzt_hk_financials_balance_sheet(
+        self,
+        stock_code: Any | None = None,
+        fiscal_year: Any | None = None,
+        announcement_type: Any | None = None,
+        period_end: Any | None = None,
+        basis: Any | None = None,
+        period_end_from: Any | None = None,
+        period_end_to: Any | None = None,
+        filed_through: Any | None = None,
+        report_currency: Any | None = None,
+        revision: Any | None = None,
+        fields: Sequence[str] | str | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """港股资产负债表.
+
+        Endpoint: ``fzt/data/hk-financials/balance-sheet``.
+        Method: ``GET``.
+        Documented endpoint: ``fzt_hk_financials_balance_sheet``.
+
+        ``fields`` is forwarded to the server as a comma-separated query parameter
+        (224 个可选财务指标, returned alongside 10 common report fields).
+        """
+        request_params = {
+            'stock_code': stock_code,
+            'fiscal_year': fiscal_year,
+            'announcement_type': announcement_type,
+            'period_end': period_end,
+            'basis': basis,
+            'period_end_from': period_end_from,
+            'period_end_to': period_end_to,
+            'filed_through': filed_through,
+            'report_currency': report_currency,
+            'revision': revision,
+        }
+        request_params.update(kwargs)
+        endpoint = ENDPOINTS['fzt_hk_financials_balance_sheet']
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            forward_fields=True,
+            **request_params,
+        )

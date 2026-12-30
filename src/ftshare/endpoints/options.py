@@ -93,4 +93,18 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'params': ('security_id', 'trade_date', 'start_date', 'end_date', 'exchange', 'interval', 'only_traded', 'page', 'page_size', 'fields'),
         'max_page_size': 10000,
     },
+    'options_realtime_minutes_kline': {
+        'path': 'options/realtime-minutes-kline',
+        'title': '期权实时分钟K线',
+        'doc_file': '期权实时分钟K线.md',
+        'original_api': 'options_realtime_minutes_kline',
+        'params': ('symbols',),
+    },
+    'options_realtime_daily_kline': {
+        'path': 'options/realtime-daily-kline',
+        'title': '期权实时日K线',
+        'doc_file': '期权实时日K线.md',
+        'original_api': 'options_realtime_daily_kline',
+        'params': ('symbols',),
+    },
 })

@@ -3518,3 +3518,112 @@ def test_options_minutes_kline_and_index_open_weights():
         client.options_minutes_kline(security_id="IO2701-C-4200.CFX", trade_date="20261225", page_size=10001)
     with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
         client.fzt_index_open_weights(index_code="000300.SH", trade_date=20261229, page_size=501)
+
+
+def test_hk_financials_and_options_realtime():
+    session = FakeSession(
+        [
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {
+                        "pageNum": 1,
+                        "pageSize": 1,
+                        "total": 3,
+                        "pages": 3,
+                        "records": [{"stock_code": "00700.HK", "operating_revenue": "751766000000.0000000000"}],
+                    },
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {"pageNum": 1, "pageSize": 1, "total": 0, "pages": 0, "records": []},
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {"pageNum": 1, "pageSize": 1, "total": 0, "pages": 0, "records": []},
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": [
+                        {
+                            "security_id": "HO2701-C-2450.CFX",
+                            "symbol": "HO2701-C-2450",
+                            "exchange": "CFFEX",
+                            "trade_date": "20261230",
+                            "total": 1,
+                            "items": [{"datetime": 1798594200000, "close": 12.0, "open_interest": 100}],
+                        }
+                    ],
+                },
+            ),
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": [
+                        {
+                            "security_id": "HO2701-C-2450.CFX",
+                            "symbol": "HO2701-C-2450",
+                            "exchange": "CFFEX",
+                            "trade_date": "20261230",
+                            "total": 1,
+                            "items": [{"datetime": 1798560000000, "close": 12.0, "open_interest": 100}],
+                        }
+                    ],
+                },
+            ),
+        ]
+    )
+    client = FtshareClient(api_key="test-key", session=session)
+    inc = client.fzt_hk_financials_income_statement(
+        stock_code="00700.HK",
+        fields=["operating_revenue", "operating_profit"],
+        page_size=1,
+        as_dataframe=False,
+    )
+    client.fzt_hk_financials_cash_flow(
+        stock_code="00700.HK",
+        fields="operating_cash_flow,investing_cash_flow",
+        page_size=1,
+        as_dataframe=False,
+    )
+    client.fzt_hk_financials_balance_sheet(
+        stock_code="00700.HK",
+        fields="total_assets,total_liabilities,total_equity",
+        page_size=1,
+        as_dataframe=False,
+    )
+    client.options_realtime_minutes_kline(
+        symbols=["HO2701-C-2450.CFX", "AG2702C11000.SHF"],
+        as_dataframe=False,
+    )
+    client.options_realtime_daily_kline(
+        symbols=["HO2701-C-2450.CFX", "AG2702C11000.SHF"],
+        as_dataframe=False,
+    )
+
+    assert len(inc) == 1
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/hk-financials/income-statement"
+    assert session.calls[0]["params"]["fields"] == "operating_revenue,operating_profit"
+    assert session.calls[1]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/hk-financials/cash-flow"
+    assert session.calls[2]["url"] == "https://ftai.chat/ftshare-gateway/fzt/data/hk-financials/balance-sheet"
+    assert session.calls[3]["url"] == "https://ftai.chat/ftshare-gateway/options/realtime-minutes-kline"
+    assert session.calls[3]["params"]["symbols"] == "HO2701-C-2450.CFX,AG2702C11000.SHF"
+    assert session.calls[4]["url"] == "https://ftai.chat/ftshare-gateway/options/realtime-daily-kline"
+    with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
+        client.fzt_hk_financials_income_statement(stock_code="00700.HK", page_size=501)
