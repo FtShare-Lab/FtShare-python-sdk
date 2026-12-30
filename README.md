@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FtShare-Lab/FtShare-python-sdk/releases/tag/v1.0.24"><img src="https://img.shields.io/badge/release-v1.0.24-3563E9" alt="FtShare Python SDK v1.0.24"></a>
+  <a href="https://github.com/FtShare-Lab/FtShare-python-sdk/releases/tag/v1.0.25"><img src="https://img.shields.io/badge/release-v1.0.25-3563E9" alt="FtShare Python SDK v1.0.25"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-111827" alt="Python 3.9 or later"></a>
   <a href="https://github.com/FtShare-Lab/FtShare-python-sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-667085" alt="MIT License"></a>
 </p>
