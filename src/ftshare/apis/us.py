@@ -210,7 +210,7 @@ class UsApiMixin:
         as_dataframe: bool = True,
         **kwargs: Any,
     ) -> Any:
-        """美国国会议员交易精选（仅覆盖固定十人精选名单）.
+        """美国国会议员交易披露明细（覆盖当前已收录的全部非空议员姓名）.
 
         Endpoint: ``fzt/data/congress/trades``.
         Method: ``GET``.
