@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Updated `fzt_congress_trades` metadata, docstring, and API reference from `美国国会议员交易精选` (`美国国会议员交易精选.md`, 10-member curated list) to `美国国会议员交易披露明细` (`美国国会议员交易披露明细.md`, all currently collected non-empty member names).
+
 ## [1.0.26] - 2026-12-31
 
 ### Added
