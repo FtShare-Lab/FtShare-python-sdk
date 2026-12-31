@@ -3627,3 +3627,66 @@ def test_hk_financials_and_options_realtime():
     assert session.calls[4]["url"] == "https://ftai.chat/ftshare-gateway/options/realtime-daily-kline"
     with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
         client.fzt_hk_financials_income_statement(stock_code="00700.HK", page_size=501)
+
+
+def test_alpha_factors_json_and_csv():
+    session = FakeSession(
+        [
+            FakeResponse(
+                200,
+                {
+                    "code": 200,
+                    "message": "success",
+                    "data": {
+                        "family": "alpha101",
+                        "variant": "recommended_v1.1",
+                        "pageNum": 1,
+                        "pageSize": 1,
+                        "total": 1,
+                        "pages": 1,
+                        "records": [
+                            {
+                                "trade_date": "20261225",
+                                "symbol": "000001.SZ",
+                                "alpha101_001": 0.28357271095152603,
+                            }
+                        ],
+                    },
+                },
+            ),
+            FakeResponse(
+                200,
+                text="trade_date,symbol,alpha101_001\n20261225,000001.SZ,0.28357271095152603\n",
+                json_error=True,
+            ),
+        ]
+    )
+    client = FtshareClient(api_key="test-key", session=session)
+    rows = client.alpha_factors(
+        family="alpha101",
+        variant="recommended_v1.1",
+        trade_date="20261225",
+        symbol=["000001.SZ"],
+        factors=["alpha101_001"],
+        page_size=1,
+        as_dataframe=False,
+    )
+    csv_text = client.alpha_factors(
+        family="alpha101",
+        trade_date="20261225",
+        symbol="000001.SZ",
+        factors="alpha101_001",
+        format="csv",
+    )
+
+    assert len(rows) == 1
+    assert rows[0]["alpha101_001"] == 0.28357271095152603
+    assert session.calls[0]["url"] == "https://ftai.chat/ftshare-gateway/api/v2/market/data/alpha-factors"
+    assert session.calls[0]["params"]["symbol"] == "000001.SZ"
+    assert session.calls[0]["params"]["factors"] == "alpha101_001"
+    assert csv_text.startswith("trade_date,symbol,alpha101_001\n")
+    assert session.calls[1]["params"]["format"] == "csv"
+    with pytest.raises(ValueError, match="page_size must be between 1 and 2000"):
+        client.alpha_factors(family="alpha101", trade_date="20261225", page_size=2001)
+    with pytest.raises(ValueError, match="does not support all_pages or limit"):
+        client.alpha_factors(family="alpha101", trade_date="20261225", format="csv", all_pages=True)

@@ -428,5 +428,6 @@ SPECIAL_CALLS.update({
     "fzt_supply_chain_statistics": {"level": "chain", "chain_name": None, "segment": None, "trade_date": 20261214, "start_date": None, "end_date": None, "snapshot_date": None, "page": 1, "page_size": 4},
     "fzt_supply_chain_heat": {"level": "chain", "ranking": False, "chain_name": None, "segment": None, "trade_date": 20261214, "start_date": None, "end_date": None, "category_name": None, "sort_by": None, "order": None, "snapshot_date": None, "page": 1, "page_size": 4},
     "fzt_supply_chain_exposure": {"view": "chains", "stock_code": "300750.SZ", "chain_name": None, "segment": None, "group_by": None, "direction": None, "trade_date": 20261214, "snapshot_date": None, "page": 1, "page_size": 4},
+    "alpha_factors": {"family": "alpha101", "variant": "recommended_v1.1", "trade_date": "20261225", "start_date": None, "end_date": None, "symbol": "000001.SZ", "factors": "alpha101_001", "page": 1, "page_size": 200, "full": None, "format": "json"},
     "fzt_macro_reserves": {"reserve_type": "gold", "period": None, "start_period": "2026-09", "end_period": "2026-11", "page": 1, "page_size": 3},
 })
