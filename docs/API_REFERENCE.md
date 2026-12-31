@@ -6,13 +6,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 295 |
+| SDK 方法总数 | 296 |
 
 ## 专题分布
 
 | ftshare-doc 专题 | SDK 方法数 | API mixin 模块 | Endpoint 模块 |
 |---|---:|---|---|
-| 股票数据 | 140 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
+| 股票数据 | 141 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
 | 港股数据 | 8 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
 | 美股数据 | 4 | `ftshare.apis.us` | `ftshare.endpoints.us` |
 | 暗盘数据 | 4 | `ftshare.apis.usdark` | `ftshare.endpoints.usdark` |
@@ -8404,6 +8404,16 @@ Raises:
 - 来源文档：`产业链热度、环节异动与排行榜.md`
 - 原始接口：`fzt_supply_chain_heat`
 - 说明：分页返回 `data.records`，`page_size` 上限 500。
+
+<h4 id="api-alpha-factors"><code>alpha_factors</code></h4>
+
+- 接口名称：Alpha101与Alpha191因子数据
+- HTTP：`GET`
+- Path：`api/v2/market/data/alpha-factors`
+- 参数：`family`, `variant`, `trade_date`, `start_date`, `end_date`, `symbol`, `factors`, `page`, `page_size`, `full`, `format`
+- 来源文档：`Alpha101与Alpha191因子数据.md`
+- 原始接口：`market_v2_alpha_factors`
+- 说明：支持 Alpha101（101 个因子）与 Alpha191（191 个因子）单日或同年区间查询，分页上限 2000；`format="csv"` 返回原始 CSV 文本。
 
 <h4 id="api-fzt-supply-chain-exposure"><code>fzt_supply_chain_exposure</code></h4>
 

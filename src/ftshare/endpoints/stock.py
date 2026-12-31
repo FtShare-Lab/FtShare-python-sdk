@@ -1143,4 +1143,16 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'max_page_size': 500,
     },
 
+    'alpha_factors': {
+        'path': 'api/v2/market/data/alpha-factors',
+        'title': 'Alpha101与Alpha191因子数据',
+        'doc_file': 'Alpha101与Alpha191因子数据.md',
+        'original_api': 'market_v2_alpha_factors',
+        'params': (
+            'family', 'variant', 'trade_date', 'start_date', 'end_date',
+            'symbol', 'factors', 'page', 'page_size', 'full', 'format',
+        ),
+        'max_page_size': 2000,
+    },
+
 })

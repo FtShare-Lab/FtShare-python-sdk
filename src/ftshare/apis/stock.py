@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from ..endpoints import ENDPOINTS
+from ..exceptions import FtshareHTTPError
 from ..params import symbols_to_csv_string
 
 
@@ -5708,4 +5709,112 @@ class StockApiMixin:
             fields=fields,
             as_dataframe=as_dataframe,
             **params,
+        )
+
+    def alpha_factors(
+        self,
+        family: Any | None = None,
+        variant: Any | None = None,
+        trade_date: Any | None = None,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        symbol: Any | None = None,
+        factors: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        full: Any | None = None,
+        format: str | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """Alpha101与Alpha191因子数据.
+
+        Endpoint: ``api/v2/market/data/alpha-factors``.
+        Method: ``GET``.
+        Documented endpoint: ``market_v2_alpha_factors``.
+
+        Args:
+            family: 因子族：``alpha101`` 或 ``alpha191`` (type: string; required: Y).
+            variant: 数据版本；alpha101 默认 ``recommended_v1.1``，alpha191 默认 ``recommended_v1.0``，模拟版为 ``sim_v1.0`` (type: string; required: N).
+            trade_date: 按天查询的交易日 ``YYYYMMDD``，与区间互斥 (type: string; required: N).
+            start_date: 区间开始日期 ``YYYYMMDD``，与 ``end_date`` 同传且必须同年 (type: string; required: N).
+            end_date: 区间结束日期 ``YYYYMMDD``，与 ``start_date`` 同传且必须同年 (type: string; required: N).
+            symbol: 股票代码（带 ``.SH``/``.SZ``/``.BJ`` 后缀）；按天查询支持字符串或序列，区间查询仅支持单个 (type: string; required: N).
+            factors: 逗号分隔的因子字段名或序列；不传或 ``all`` 返回全部因子列 (type: string; required: N).
+            page: 页码，从 1 开始；传入后启用分页 (type: integer; required: N).
+            page_size: 每页数量，默认 200，上限 2000；传入后启用分页 (type: integer; required: N).
+            full: ``true``/``1`` 忽略分页并返回全量；``false``/``0`` 按普通分页处理 (type: string; required: N).
+            format: 输出格式：``json``（默认）或 ``csv``（返回原始 CSV 文本） (type: string; required: N).
+            limit: Maximum number of rows to return across pages (JSON mode only).
+            all_pages: Fetch and combine all pages until exhausted (JSON mode only).
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional client-side field selection applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or CSV text when
+            ``format="csv"``.
+        """
+        endpoint = ENDPOINTS['alpha_factors']
+        normalized_symbol = symbols_to_csv_string(symbol) if isinstance(symbol, (list, tuple, set)) else symbol
+        normalized_factors = symbols_to_csv_string(factors) if isinstance(factors, (list, tuple, set)) else factors
+        request_params = {
+            'family': family,
+            'variant': variant,
+            'trade_date': trade_date,
+            'start_date': start_date,
+            'end_date': end_date,
+            'symbol': normalized_symbol,
+            'factors': normalized_factors,
+            'full': full,
+            'format': format,
+        }
+        request_params.update(kwargs)
+
+        if format is not None and str(format).lower() == 'csv':
+            if all_pages or limit is not None:
+                raise ValueError("format='csv' does not support all_pages or limit")
+            effective_page = 1 if page is None else page
+            self._validate_pagination(effective_page, page_size, max_pages, endpoint.max_page_size, limit=limit)
+            query_params = {k: v for k, v in request_params.items() if v is not None}
+            if page is not None:
+                query_params['page'] = effective_page
+            if page_size is not None:
+                query_params['page_size'] = page_size
+            query_params = {
+                k: str(v).lower() if isinstance(v, bool) else v
+                for k, v in query_params.items()
+            }
+            url = self._url_for(endpoint.path)
+            response = self.session.get(
+                url,
+                params=query_params,
+                timeout=self.timeout,
+                headers=self.headers or None,
+            )
+            if not 200 <= response.status_code < 300:
+                raise FtshareHTTPError(response.status_code, url, response.text)
+            return response.text
+
+        return self.get_paginated(
+            endpoint.path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=endpoint.max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
         )
